@@ -31,6 +31,18 @@ PRIOR_SCORE = 70.0       # our score leans toward this when there is only one re
 PRIOR_WEIGHT = 0.5
 
 
+def describe(exc: Exception) -> str:
+    """Error text, with the start of the server's reply for HTTP errors."""
+    text = str(exc)
+    body = getattr(exc, "read", None)
+    if body:
+        try:
+            text += " | " + body()[:300].decode("utf-8", "replace")
+        except Exception:
+            pass
+    return text[:400]
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -94,7 +106,7 @@ def collect_musicbrainz(store: Store, cfg: dict, status: list) -> None:
             store.upsert(rel["artist"], rel["title"], type=rel["type"], date=rel["date"], tags=rel["tags"], musicbrainz_id=rel["musicbrainz_id"])
         status.append({"name": "MusicBrainz", "ok": True, "items": len(found)})
     except Exception as exc:  # keep going if one source fails
-        status.append({"name": "MusicBrainz", "ok": False, "error": str(exc)[:200]})
+        status.append({"name": "MusicBrainz", "ok": False, "error": describe(exc)})
 
 
 def load_feed(src: dict, status_entry: dict) -> list[dict]:
@@ -141,7 +153,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
         if items is None:
             items = load_feed(src, entry)
     except Exception as exc:
-        status.append({"name": src["name"], "ok": False, "error": str(exc)[:200]})
+        status.append({"name": src["name"], "ok": False, "error": describe(exc)})
         return
     used = scored = 0
     known_urls = {x["url"]: x for r in store.all() for x in r["reviews"]} if read_pages else {}
@@ -159,10 +171,16 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
         page = None
         if read_pages and page_budget > 0 and it["link"]:
             page_budget -= 1
+            entry["page_reads"] = entry.get("page_reads", 0) + 1
             try:
                 page = reviews.read(it["link"])
-            except Exception:
+                if page:
+                    entry["page_hits"] = entry.get("page_hits", 0) + 1
+                else:
+                    entry.setdefault("page_miss_example", it["link"])
+            except Exception as exc:
                 page = None
+                entry.setdefault("page_error", f"{it['link']}: {describe(exc)}")
             time.sleep(1)
 
         if page and page.get("artist") and page.get("title"):

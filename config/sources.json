@@ -16,7 +16,7 @@
     {"name": "Paste", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.pastemagazine.com/music/rss", "site": "https://www.pastemagazine.com/", "kind": "review", "weight": 1.1},
     {"name": "The Line of Best Fit", "url": "https://www.thelineofbestfit.com/feeds/reviews", "site": "https://www.thelineofbestfit.com/", "kind": "review", "weight": 1.1},
     {"name": "Exclaim!", "url": "https://exclaim.ca/music/reviews/rss", "site": "https://exclaim.ca/", "kind": "review", "weight": 1.0},
-    {"name": "Under the Radar", "url": "https://www.undertheradarmag.com/reviews/rss", "site": "https://www.undertheradarmag.com/", "kind": "review", "weight": 1.0},
+    {"name": "Under the Radar", "url": "https://www.undertheradarmag.com/site/rss", "site": "https://www.undertheradarmag.com/", "kind": "news", "weight": 1.0},
     {"name": "Treble", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.treblezine.com/feed/", "site": "https://www.treblezine.com/", "kind": "review", "weight": 1.0},
     {"name": "Sputnikmusic", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.sputnikmusic.com/feed/reviews", "site": "https://www.sputnikmusic.com/", "kind": "review", "weight": 0.9},
 
