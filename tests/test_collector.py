@@ -109,7 +109,7 @@ def test_deezer_enrichment(monkeypatch):
     store = collect.Store([])
     r = store.upsert("Wet Leg", "Moisturizer", date=None)
     r["date"], r["date_source"] = "2026-12-16", "review"
-    monkeypatch.setattr(deezer, "find_album", lambda a, t: {
+    monkeypatch.setattr(deezer, "find_album", lambda a, t, i=None: {
         "cover": "https://x/cover.jpg", "release_date": "2026-12-11", "record_type": "album",
         "genres": ["Alternative"], "fans": 12000, "deezer_url": "https://deezer/a"})
     status = []

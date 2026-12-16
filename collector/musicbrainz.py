@@ -30,6 +30,10 @@ def _get(params: dict, tries: int = 8, api: str = API) -> dict:
             if exc.code != 503 or attempt == tries - 1:
                 raise
             time.sleep(5 + 5 * attempt)
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            if attempt == tries - 1:
+                raise
+            time.sleep(5 + 5 * attempt)
     return {}
 
 

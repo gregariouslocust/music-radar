@@ -2,7 +2,7 @@
   "_comment": "kind: 'review' feeds count toward our score when a score can be read from the feed; 'news' feeds count toward buzz. weight: how much an outlet counts in our score (bigger outlets a bit more). genre: a hint used when an item carries no genre tags. Set enabled to false to switch a source off.",
   "read_review_pages": true,
   "_read_review_pages": "Open each new review page once to read the score and album name it publishes for search engines (schema.org). Nothing else from the page is kept.",
-  "deezer": {"enabled": true, "max_lookups": 300},
+  "deezer": {"enabled": true, "new_releases": true, "days_back": 7, "include_singles": false, "max_lookups": 500},
   "audience": {
     "_note": "Spotify doesn't publish monthly listeners through its API, so we use the artist's Deezer fan count as a stand-in. Deezer fans run roughly a tenth of Spotify monthly listeners, so 2,500 to 50,000 fans is about 25,000 to 500,000 monthly listeners. Adjust if the Emerging view looks too big or too small.",
     "emerging_min_fans": 2500,

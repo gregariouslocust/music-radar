@@ -37,8 +37,10 @@ def _same(a: str, b: str) -> bool:
     return bool(a and b) and (a == b or a.startswith(b + " ") or b.startswith(a + " "))
 
 
-def find_album(artist: str, title: str) -> dict | None:
+def find_album(artist: str, title: str, album_id: int | None = None) -> dict | None:
     """Best Deezer match for artist + album, with details, or None."""
+    if album_id:
+        return album_details(album_id)
     queries = [f'artist:"{artist}" album:"{title}"', f"{artist} {title}"]
     for q in queries:
         data = _get("/search/album", {"q": q, "limit": 10})
@@ -68,3 +70,34 @@ def album_details(album_id: int) -> dict | None:
         "genres": [g.get("name") for g in (alb.get("genres") or {}).get("data", []) if g.get("name")],
         "fans": fans,
     }
+
+
+# Deezer's editorial "new releases" lists, one per genre.
+GENRES = {0: None, 132: "Pop", 116: "Hip-Hop", 152: "Rock", 113: "Electronic", 106: "Electronic",
+          165: "R&B / Soul", 85: "Rock", 466: "Country / Folk", 144: "Global / Afro", 129: "Jazz",
+          84: "Country / Folk", 98: "Classical", 197: "Latin", 464: "Metal", 169: "R&B / Soul",
+          2: "Global / Afro", 153: "Country / Folk"}
+
+
+def editorial_releases(limit: int = 100) -> list[dict]:
+    out, seen = [], set()
+    for gid, hint in GENRES.items():
+        try:
+            data = _get(f"/editorial/{gid}/releases", {"limit": limit})
+        except Exception:
+            continue
+        for a in data.get("data", []):
+            if a.get("id") in seen or not a.get("artist"):
+                continue
+            seen.add(a["id"])
+            out.append({
+                "artist": a["artist"].get("name", ""),
+                "title": a.get("title", ""),
+                "date": a.get("release_date"),
+                "type": {"ep": "EP", "single": "Single"}.get(a.get("record_type"), "Album"),
+                "deezer_id": a["id"],
+                "deezer_url": a.get("link"),
+                "cover": a.get("cover_big") or a.get("cover_medium"),
+                "genre_hint": hint,
+            })
+    return out
