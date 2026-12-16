@@ -88,3 +88,17 @@ def test_headline_verbs_and_known_match():
 def test_broken_xml_is_repaired():
     items = feeds.parse(b"<rss><channel><item><title>Rock & Roll &nbsp;&mdash; yes</title><link>u</link></item></channel></rss>")
     assert items[0]["title"] == "Rock & Roll — yes"
+
+
+def test_scores_from_page_markup():
+    import reviews
+    nme = '<div aria-label="Rated 4 out of 5" class="x" role="img"><svg class="lucide-star"></svg></div>'
+    assert reviews.from_html(nme)["score"] == 80.0
+    star = '<div class="c-svg article-review__star--active"></div>'
+    rs = ('<div class="article-review article-review__stars lrv-u-flex">' + star * 3 +
+          '<div class="c-svg article-review__star--half"></div><div class="c-svg article-review__star"></div></div>')
+    assert reviews.from_html(rs)["score"] == 70.0
+    pf = ('<script type="application/ld+json">{"@type":"Review","itemReviewed":{"@type":"MusicRecording","name":"Don Toliver: NITROUS"}}</script>'
+          '<script>window.x={"rating":5.7,"recircs":[]}</script>')
+    got = reviews.from_html(pf, r'"rating":\s*([0-9]+(?:\.[0-9])?)\b', 10)
+    assert got == {"title": "NITROUS", "artist": "Don Toliver", "score": 57.0, "raw": "5.7/10"}

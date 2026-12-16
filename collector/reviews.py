@@ -36,8 +36,48 @@ def _name(value) -> str:
     return html.unescape(str(value or "")).strip()
 
 
-def from_html(page: str) -> dict | None:
+_ARIA = re.compile(r'aria-label="(?:Rated\s+)?(\d+(?:\.\d+)?)\s+(?:out of|/)\s+(\d+)(?:\s+stars?)?"', re.I)
+_STAR_BLOCK = re.compile(r'class="[^"]*\b[\w-]*stars\b[^"]*"', re.I)
+_STAR = re.compile(r'class="[^"]*\b[\w-]*star(--active|--half|--full|--empty)?\b', re.I)
+
+
+def score_from_markup(page: str, pattern: str | None = None, scale: float = 10.0) -> tuple[float, str] | None:
+    """Scores shown on the page rather than in structured data."""
+    if pattern:
+        m = re.search(pattern, page)
+        if m:
+            value = float(m.group(1))
+            if 0 < value <= scale:
+                return round(value / scale * 100, 1), f"{m.group(1)}/{scale:g}"
+    m = _ARIA.search(page)
+    if m:
+        value, best = float(m.group(1)), float(m.group(2))
+        if 0 < best <= 100 and 0 <= value <= best:
+            return round(value / best * 100, 1), f"{m.group(1)}/{m.group(2)}"
+    m = _STAR_BLOCK.search(page)
+    if m:
+        window = page[m.end(): m.end() + 6000]
+        stars = _STAR.findall(window)[:5]
+        if len(stars) == 5 and any(stars):
+            value = sum(1 for s in stars if s.lower() in ("--active", "--full")) + 0.5 * sum(1 for s in stars if s.lower() == "--half")
+            return round(value / 5 * 100, 1), f"{value:g}/5"
+    return None
+
+
+def from_html(page: str, pattern: str | None = None, scale: float = 10.0) -> dict | None:
     """Return {score (0-100), raw, artist, title} or None."""
+    out = _from_json_ld(page) or {}
+    if out.get("score") is None:
+        found = score_from_markup(page, pattern, scale)
+        if found:
+            out["score"], out["raw"] = found
+    if out.get("title") and not out.get("artist") and ": " in out["title"]:
+        # Pitchfork names the item "Artist: Album".
+        out["artist"], out["title"] = [x.strip() for x in out["title"].split(": ", 1)]
+    return out if (out.get("score") is not None or out.get("artist")) else None
+
+
+def _from_json_ld(page: str) -> dict | None:
     for block in _LD.findall(page):
         try:
             data = json.loads(block.strip())
@@ -63,10 +103,10 @@ def from_html(page: str) -> dict | None:
             if isinstance(item, dict):
                 out["title"] = _name(item)
                 out["artist"] = _name(item.get("byArtist") or item.get("author") or "")
-            if out.get("score") is not None or out.get("artist"):
+            if out.get("score") is not None or out.get("artist") or out.get("title"):
                 return out
     return None
 
 
-def read(url: str) -> dict | None:
-    return from_html(fetch(url, "text/html").decode("utf-8", "replace"))
+def read(url: str, pattern: str | None = None, scale: float = 10.0) -> dict | None:
+    return from_html(fetch(url, "text/html").decode("utf-8", "replace"), pattern, scale)

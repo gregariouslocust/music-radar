@@ -5,14 +5,14 @@
   "musicbrainz": {
     "enabled": true,
     "days_back": 3,
-    "max_pages": 8,
+    "max_pages": 10,
     "types": ["album", "ep"]
   },
   "feeds": [
-    {"name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-album-reviews/rss", "site": "https://pitchfork.com/", "kind": "review", "weight": 1.5},
+    {"name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-album-reviews/rss", "site": "https://pitchfork.com/", "kind": "review", "weight": 1.5, "score_pattern": "\"rating\":\\s*([0-9]+(?:\\.[0-9])?)\\b", "score_scale": 10},
     {"name": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-album-reviews/feed/", "site": "https://www.rollingstone.com/", "kind": "review", "weight": 1.3},
     {"name": "NME", "url": "https://www.nme.com/reviews/album/feed", "site": "https://www.nme.com/", "kind": "review", "weight": 1.2},
-    {"name": "Slant", "url": "https://www.slantmagazine.com/music/feed/", "site": "https://www.slantmagazine.com/", "kind": "review", "weight": 1.1},
+    {"name": "Slant", "enabled": false, "note": "feed address now serves a web page", "url": "https://www.slantmagazine.com/music/feed/", "site": "https://www.slantmagazine.com/", "kind": "review", "weight": 1.1},
     {"name": "Paste", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.pastemagazine.com/music/rss", "site": "https://www.pastemagazine.com/", "kind": "review", "weight": 1.1},
     {"name": "The Line of Best Fit", "url": "https://www.thelineofbestfit.com/feeds/reviews", "site": "https://www.thelineofbestfit.com/", "kind": "review", "weight": 1.1},
     {"name": "Exclaim!", "url": "https://exclaim.ca/music/reviews/rss", "site": "https://exclaim.ca/", "kind": "review", "weight": 1.0},

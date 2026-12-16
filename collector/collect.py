@@ -173,7 +173,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             page_budget -= 1
             entry["page_reads"] = entry.get("page_reads", 0) + 1
             try:
-                page = reviews.read(it["link"])
+                page = reviews.read(it["link"], src.get("score_pattern"), src.get("score_scale", 10.0))
                 if page:
                     entry["page_hits"] = entry.get("page_hits", 0) + 1
                 else:

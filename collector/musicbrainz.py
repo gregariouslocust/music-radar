@@ -17,7 +17,7 @@ USER_AGENT = "MusicRadar/0.2 ( https://github.com/gregariouslocust/music-radar )
 SKIP_SECONDARY = {"compilation", "dj-mix", "live", "remix", "demo", "spokenword", "audiobook", "interview"}
 
 
-def _get(params: dict, tries: int = 4) -> dict:
+def _get(params: dict, tries: int = 8) -> dict:
     url = API + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     for attempt in range(tries):
@@ -28,7 +28,7 @@ def _get(params: dict, tries: int = 4) -> dict:
             # 503 means "slow down" at MusicBrainz: wait and try again.
             if exc.code != 503 or attempt == tries - 1:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(5 + 5 * attempt)
     return {}
 
 
@@ -43,10 +43,14 @@ def recent_release_groups(days_back: int = 3, max_pages: int = 8, types: list[st
     for page in range(max_pages):
         data = _get({"query": query, "fmt": "json", "limit": 100, "offset": page * 100})
         groups = data.get("release-groups", [])
-        out.extend(to_release(g) for g in groups)
+        # The date search also matches releases dated only "2026": keep exact days in range.
+        for g in groups:
+            d = g.get("first-release-date") or ""
+            if len(d) == 10 and start.isoformat() <= d <= today.isoformat():
+                out.append(to_release(g))
         if len(groups) < 100:
             break
-        time.sleep(1.1)
+        time.sleep(2)
     return [r for r in out if r]
 
 
