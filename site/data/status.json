@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T22:03:11+00:00",
+  "generated_at": "2026-12-16T23:06:30+00:00",
   "buzz_matches": 0,
   "sources": [
     {
@@ -10,11 +10,9 @@
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 14,
-      "page_hits": 14,
       "items": 29,
-      "used": 14,
-      "scored": 14
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Rolling Stone",
@@ -106,8 +104,8 @@
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 14,
-      "used": 8
+      "items": 0,
+      "used": 0
     }
   ]
 }
