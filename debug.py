@@ -1,25 +1,27 @@
-import re, sys, time, urllib.request, json
+import re, sys, time, urllib.request, urllib.parse, json
 sys.path.insert(0, "collector")
 import feeds
-urls = sys.argv[1:]
-for u in urls:
+for u in sys.argv[1:]:
     print("=" * 30, u)
-    try:
-        page = feeds.fetch(u, "text/html").decode("utf-8", "replace")
-    except Exception as e:
-        print("ERR", e); continue
-    print("len", len(page))
+    page = feeds.fetch(u, "text/html").decode("utf-8", "replace")
     for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page, re.S | re.I):
-        print("LD:", m.group(1)[:1200].replace("\n", " "))
-    for m in re.finditer(r'.{0,120}(ratingValue|"rating"|"score"|score-box|ScoreCircle|data-rating).{0,160}', page):
-        print("HIT:", m.group(0)[:300].replace("\n", " "))
-        break
-    for m in re.finditer(r'<meta[^>]+(?:rating|score)[^>]*>', page, re.I):
-        print("META:", m.group(0)[:200])
+        b = m.group(1)
+        i = b.find("itemReviewed"); j = b.find("reviewRating")
+        print("LD itemReviewed:", b[i:i+500] if i >= 0 else None)
+        print("LD reviewRating:", b[j:j+200] if j >= 0 else None)
+        try: json.loads(b.strip()); print("json ok")
+        except Exception as e: print("json ERR", e)
+    for pat in [r'.{0,200}(?:star-rating|rating-stars|stars?--|data-rating|aria-label="[0-9.]+ (?:out of|stars)|Rating:).{0,200}', r'.{0,100}ScoreCircle.{0,300}</', r'"rating":\s*[0-9.]+.{0,100}', r'"score":\s*"?[0-9.]+.{0,100}']:
+        for m in list(re.finditer(pat, page, re.I))[:2]:
+            print("HIT:", re.sub(r"\s+", " ", m.group(0))[:400])
     time.sleep(1)
-for attempt in range(3):
-    try:
-        req = urllib.request.Request("https://musicbrainz.org/ws/2/release-group/?query=firstreleasedate:2026-12-11%20AND%20primarytype:album&fmt=json&limit=5", headers={"User-Agent": "MusicRadar/0.2 ( https://github.com/gregariouslocust/music-radar )", "Accept": "application/json"})
-        print("MB:", urllib.request.urlopen(req, timeout=30).read()[:500]); break
-    except Exception as e:
-        print("MB ERR", e, getattr(e, "headers", {}).get("Retry-After") if hasattr(e, "headers") else ""); time.sleep(10)
+ua = {"User-Agent": "MusicRadar/0.2 ( https://github.com/gregariouslocust/music-radar )", "Accept": "application/json"}
+for q in ["firstreleasedate:[2026-12-13 TO 2026-12-16] AND (primarytype:album OR primarytype:ep)", "firstreleasedate:[2026-12-13 TO 2026-12-16] AND primarytype:album"]:
+    for attempt in range(4):
+        try:
+            url = "https://musicbrainz.org/ws/2/release-group/?" + urllib.parse.urlencode({"query": q, "fmt": "json", "limit": 3})
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=30).read())
+            print("MB OK", q, d.get("count"), [(g["title"], g.get("first-release-date"), [t["name"] for t in g.get("tags", [])]) for g in d["release-groups"]]); break
+        except urllib.error.HTTPError as e:
+            print("MB ERR", q, e.code, e.read()[:200]); time.sleep(8)
+    time.sleep(2)
