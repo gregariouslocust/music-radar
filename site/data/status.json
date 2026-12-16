@@ -1,39 +1,37 @@
 {
-  "generated_at": "2026-12-16T21:52:37+00:00",
+  "generated_at": "2026-12-16T22:03:11+00:00",
   "buzz_matches": 0,
   "sources": [
     {
       "name": "MusicBrainz",
-      "ok": false,
-      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
+      "ok": true,
+      "items": 35
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 15,
-      "page_hits": 15,
+      "page_reads": 14,
+      "page_hits": 14,
       "items": 29,
-      "used": 16,
-      "scored": 15
+      "used": 14,
+      "scored": 14
     },
     {
       "name": "Rolling Stone",
       "ok": true,
-      "page_reads": 10,
+      "page_reads": 8,
       "page_miss_example": "https://www.rollingstone.com/music/music-album-reviews/slayyyter-worst-man-in-america-album-review-1235669767/",
-      "page_hits": 5,
+      "page_hits": 3,
       "items": 10,
-      "used": 5,
-      "scored": 2
+      "used": 3,
+      "scored": 0
     },
     {
       "name": "NME",
       "ok": true,
-      "page_reads": 10,
-      "page_hits": 10,
       "items": 10,
-      "used": 10,
-      "scored": 10
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Under the Radar",
@@ -100,14 +98,16 @@
     },
     {
       "name": "Decibel",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><title>Checking your browser...</title><noscript><p>Javascript required</p></noscript><meta content=\"width=device-width\"name=viewport><link href=\"data:;base64,=\"rel=icon><script src=\"/__challenge/probes.js?v=c3301fdb5ac5\"></script><script>window.HASHCASH_CONFIG={prefix:\"0000\",minTime:"
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 20,
-      "used": 12
+      "items": 14,
+      "used": 8
     }
   ]
 }
