@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-16T21:18:28+00:00",
+  "buzz_matches": 0,
+  "sources": [
+    {
+      "name": "MusicBrainz",
+      "ok": false,
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    {
+      "name": "Pitchfork",
+      "ok": true,
+      "items": 29,
+      "used": 2
+    },
+    {
+      "name": "Rolling Stone",
+      "ok": true,
+      "items": 10,
+      "used": 7
+    },
+    {
+      "name": "NME",
+      "ok": true,
+      "items": 10,
+      "used": 10
+    },
+    {
+      "name": "Slant",
+      "ok": false,
+      "error": "not well-formed (invalid token): line 7, column 18"
+    },
+    {
+      "name": "Paste",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "The Line of Best Fit",
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "Exclaim!",
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "Under the Radar",
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "Treble",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Sputnikmusic",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "Stereogum",
+      "ok": true,
+      "items": 40,
+      "used": 40
+    },
+    {
+      "name": "Brooklyn Vegan",
+      "ok": true,
+      "items": 15,
+      "used": 15
+    },
+    {
+      "name": "Consequence",
+      "ok": true,
+      "items": 15,
+      "used": 15
+    },
+    {
+      "name": "The Quietus",
+      "ok": true,
+      "items": 32,
+      "used": 32
+    },
+    {
+      "name": "Gorilla vs. Bear",
+      "ok": true,
+      "items": 35,
+      "used": 35
+    },
+    {
+      "name": "Bandcamp Daily",
+      "ok": true,
+      "items": 39,
+      "used": 39
+    },
+    {
+      "name": "Resident Advisor",
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "HotNewHipHop",
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "HipHopDX",
+      "ok": false,
+      "error": "HTTP Error 410: Gone"
+    },
+    {
+      "name": "Invisible Oranges",
+      "ok": true,
+      "items": 9,
+      "used": 9
+    },
+    {
+      "name": "Decibel",
+      "ok": true,
+      "items": 10,
+      "used": 10
+    }
+  ]
+}
