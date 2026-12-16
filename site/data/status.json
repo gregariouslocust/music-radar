@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-16T23:28:36+00:00",
+  "generated_at": "2026-12-16T23:36:27+00:00",
   "buzz_matches": 0,
   "sources": [
     {
       "name": "MusicBrainz",
-      "ok": false,
-      "error": "<urlopen error [Errno 104] Connection reset by peer>"
+      "ok": true,
+      "items": 35
     },
     {
       "name": "Pitchfork",
@@ -102,10 +102,16 @@
       "scored": 0
     },
     {
+      "name": "Deezer new releases",
+      "ok": true,
+      "items": 0,
+      "used": 0
+    },
+    {
       "name": "Deezer (covers, dates, audience)",
       "ok": true,
-      "items": 78,
-      "used": 45
+      "items": 1,
+      "used": 1
     },
     {
       "name": "MusicBrainz artist genres",
