@@ -15,7 +15,7 @@ specific view.
 | Genres | `config/genres.json` | 12 main genres and their biggest subgenres, with the tag aliases that map onto them. |
 | Collector | `collector/` | Python, standard library only (no installs). Writes `site/data/releases.json` and `site/data/status.json`. |
 | Web page | `site/` | Plain HTML/CSS/JS. Loads the JSON and filters in the browser. |
-| Schedule | `.github/workflows/update.yml` | Runs the collector daily at 06:15 UTC, commits the new data and publishes the site to GitHub Pages. |
+| Schedule | `.github/workflows/update.yml` | Runs the collector daily at 06:15 UTC, commits the new data; Netlify then redeploys the site. |
 
 ### Our score
 
@@ -49,10 +49,10 @@ run. If a feed URL has moved, fix it in `config/sources.json`.
 
 ## Publishing
 
-The workflow publishes `site/` with GitHub Pages. Turn it on once under
-**Settings → Pages → Source: GitHub Actions**. GitHub Pages on a private repo
-needs a paid GitHub plan; on the free plan either make the repo public or host
-`site/` on Netlify or Cloudflare Pages instead.
+The site is hosted on Netlify (free), which keeps this repo private.
+`netlify.toml` tells Netlify to publish the `site/` folder. Netlify redeploys on
+every push to `main`, so the daily data commit from GitHub Actions updates the
+live site automatically.
 
 ## Ideas for later
 

@@ -1,0 +1,10 @@
+# Netlify publishes the site/ folder as-is (no build step).
+# Every push to main, including the daily data update, triggers a new deploy.
+[build]
+  publish = "site"
+  command = ""
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"
