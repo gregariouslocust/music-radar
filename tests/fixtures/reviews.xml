@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Test Reviews</title>
+<item><title>Album Review: Wet Leg – Moisturizer</title><link>https://example.com/r/1</link>
+<pubDate>Mon, 14 Dec 2026 10:00:00 +0000</pubDate><category>Indie Rock</category>
+<description><![CDATA[<p>A sharp second record. <strong>Rating: 8/10</strong></p>]]></description></item>
+<item><title>Turnstile's 'Never Enough' Is a Hardcore Triumph</title><link>https://example.com/r/2</link>
+<pubDate>Tue, 15 Dec 2026 10:00:00 +0000</pubDate><category>Punk</category>
+<description>★★★★½ Big riffs, bigger hooks.</description></item>
+<item><title>Some general opinion column</title><link>https://example.com/r/3</link>
+<pubDate>Tue, 15 Dec 2026 11:00:00 +0000</pubDate><description>No album here.</description></item>
+</channel></rss>

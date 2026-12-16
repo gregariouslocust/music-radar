@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Test News</title>
+<entry><title>Wet Leg share video from new album Moisturizer</title><link rel="alternate" href="https://example.com/n/1"/>
+<updated>2026-12-15T09:00:00Z</updated><summary>The duo return.</summary><category term="Indie"/></entry>
+<entry><title>Unrelated tour news</title><link rel="alternate" href="https://example.com/n/2"/><updated>2026-12-15T09:00:00Z</updated></entry>
+</feed>
