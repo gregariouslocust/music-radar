@@ -38,8 +38,8 @@
   function sizeOf(r) {
     const a = data.audience || {};
     if (r.fans == null) return "unknown";
-    if (r.fans < (a.emerging_min_fans ?? 2500)) return "small";
-    if (r.fans > (a.emerging_max_fans ?? 50000)) return "big";
+    if (r.fans < (a.emerging_min_fans ?? 300)) return "small";
+    if (r.fans > (a.emerging_max_fans ?? 5000)) return "big";
     return "emerging";
   }
 
