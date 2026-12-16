@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import feeds  # noqa: E402
+import deezer  # noqa: E402
 import musicbrainz  # noqa: E402
 import reviews  # noqa: E402
 from genres import Taxonomy  # noqa: E402
@@ -42,6 +43,51 @@ def describe(exc: Exception) -> str:
         except Exception:
             pass
     return text[:400]
+
+
+def blurb(text: str, limit: int = 240) -> str:
+    """A short excerpt of the outlet's own summary, cut at a sentence or word."""
+    text = (text or "").strip()
+    text = re.sub(r"\s*(The post .*? appeared first on .*|Read more.*|Continue reading.*)$", "", text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[: end + 1] if end > 80 else cut.rsplit(" ", 1)[0] + "…"
+
+
+def enrich_deezer(store: Store, cfg: dict, status: list) -> None:
+    """Cover art, real release date, genres and artist audience from Deezer."""
+    if not cfg.get("enabled", True):
+        return
+    budget = cfg.get("max_lookups", 300)
+    todo = [r for r in store.all() if not r.get("deezer_checked")]
+    # Reviewed and talked-about releases first, then the newest.
+    todo.sort(key=lambda r: r.get("date") or "", reverse=True)
+    todo.sort(key=lambda r: len(r["reviews"]) + len(r["buzz"]), reverse=True)
+    looked = found = 0
+    try:
+        for r in todo[:budget]:
+            looked += 1
+            info = deezer.find_album(r["artist"], r["title"])
+            r["deezer_checked"] = True
+            if not info:
+                continue
+            found += 1
+            for k in ("cover", "cover_small", "deezer_url", "label", "fans"):
+                if info.get(k) is not None:
+                    r[k] = info[k]
+            rd = info.get("release_date")
+            if rd and rd != "0000-00-00" and (r.get("date_source") != "release" or not r.get("musicbrainz_id")):
+                r["date"], r["date_source"] = rd, "release"
+            if info.get("record_type") in ("ep", "single") and r.get("type") == "Album" and not r.get("musicbrainz_id"):
+                r["type"] = "EP" if info["record_type"] == "ep" else "Single"
+            for g in info.get("genres", []):
+                if g.lower() not in {t.lower() for t in r["tags"]}:
+                    r["tags"].append(g)
+        status.append({"name": "Deezer (covers, dates, audience)", "ok": True, "items": looked, "used": found})
+    except Exception as exc:
+        status.append({"name": "Deezer (covers, dates, audience)", "ok": False, "items": looked, "used": found, "error": describe(exc)})
 
 
 def now_iso() -> str:
@@ -78,7 +124,8 @@ class Store:
         if fields.get("musicbrainz_id"):
             # MusicBrainz is the authority on release date and type.
             r["musicbrainz_id"] = fields["musicbrainz_id"]
-            r["date"] = fields.get("date") or r.get("date")
+            if fields.get("date"):
+                r["date"], r["date_source"] = fields["date"], "release"
             r["type"] = fields.get("type") or r["type"]
         elif fields.get("date") and not r.get("date"):
             r["date"] = fields["date"]
@@ -194,7 +241,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             artist, title = pair
         r = store.upsert(artist, title, date=None, first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
         if not r.get("date"):
-            r["date"] = published[:10]
+            r["date"], r["date_source"] = published[:10], "review"
         score = (page["score"], page["raw"]) if page and page.get("score") is not None else extract_score(it["title"], it["summary"])
         add_once(r["reviews"], {
             "source": src["name"],
@@ -204,7 +251,11 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             "raw": score[1] if score else None,
             "weight": src.get("weight", 1.0),
             "checked": page is not None or not read_pages,
+            "blurb": blurb(it["summary"]),
         })
+        for x in r["reviews"]:  # fill in quotes on reviews saved before we kept them
+            if x["url"] == it["link"] and not x.get("blurb"):
+                x["blurb"] = blurb(it["summary"])
         used += 1
         scored += 1 if score else 0
     entry.update({"items": len(items), "used": used, "scored": scored})
@@ -310,6 +361,7 @@ def main() -> None:
         for src in sources["feeds"]:
             if src.get("enabled", True):
                 collect_feed(store, src, news, status, read_pages=sources.get("read_review_pages", False))
+        enrich_deezer(store, sources.get("deezer", {}), status)
         fill_artist_genres(store, taxonomy, sources.get("artist_genres", {}), status)
     buzz_hits = attach_buzz(store, news)
     releases = finalize(store, taxonomy, date.today())
@@ -318,6 +370,7 @@ def main() -> None:
     DATA.write_text(json.dumps({
         "generated_at": now_iso(),
         "genres": taxonomy.tree,
+        "audience": sources.get("audience", {}),
         "releases": releases,
     }, separators=(",", ":"), ensure_ascii=False))
     STATUS.write_text(json.dumps({"generated_at": now_iso(), "buzz_matches": buzz_hits, "sources": status}, indent=2))

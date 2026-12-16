@@ -23,12 +23,14 @@
   <section class="filters">
     <div class="chips" id="genres" aria-label="Genres"></div>
     <div class="chips subs" id="subgenres" aria-label="Subgenres"></div>
+    <div class="chips audience" id="audience" aria-label="Artist size"></div>
     <div class="controls">
       <input id="search" type="search" placeholder="Search artist or album" aria-label="Search">
       <select id="type" aria-label="Release type">
         <option value="">Albums and EPs</option>
         <option value="Album">Albums only</option>
         <option value="EP">EPs only</option>
+        <option value="Single">Singles only</option>
       </select>
       <select id="sort" aria-label="Sort">
         <option value="date">Newest first</option>
@@ -41,13 +43,13 @@
 
   <main>
     <p class="count" id="count"></p>
-    <ol class="list" id="list"></ol>
+    <ol class="grid" id="list"></ol>
     <button class="more" id="more" hidden>Show more</button>
     <p class="empty" id="empty" hidden>Nothing matches these filters yet.</p>
   </main>
 
   <footer>
-    Scores are our own: a weighted average of critic scores found in each outlet's feed. Reviews and news link back to the original sites.
+    Scores are our own: a weighted average of critic scores, linked to the original reviews. Covers, release dates and artist size come from Deezer and MusicBrainz. Artist size is estimated from Deezer fans, because Spotify doesn't share monthly listeners.
   </footer>
   <script src="app.js"></script>
 </body>

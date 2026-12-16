@@ -1,8 +1,8 @@
 // Music Radar front end: loads data/releases.json and filters it in the browser.
 // Filters live in the URL hash, so a link you send a friend opens the same view.
 (() => {
-  const PAGE = 100;
-  const state = { period: "week", genre: "", sub: "", q: "", type: "", sort: "date", covered: false, shown: PAGE };
+  const PAGE = 60;
+  const state = { period: "week", genre: "", sub: "", size: "emerging", q: "", type: "", sort: "date", covered: false, shown: PAGE };
   let data = { releases: [], genres: {} };
 
   const $ = (id) => document.getElementById(id);
@@ -10,26 +10,37 @@
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    for (const k of ["period", "genre", "sub", "q", "type", "sort"]) if (p.has(k)) state[k] = p.get(k);
+    for (const k of ["period", "genre", "sub", "size", "q", "type", "sort"]) if (p.has(k)) state[k] = p.get(k);
     state.covered = p.get("covered") === "1";
   }
   function writeHash() {
     const p = new URLSearchParams();
-    for (const k of ["period", "genre", "sub", "q", "type", "sort"]) if (state[k]) p.set(k, state[k]);
+    for (const k of ["period", "genre", "sub", "size", "q", "type", "sort"]) if (state[k]) p.set(k, state[k]);
     if (state.covered) p.set("covered", "1");
     history.replaceState(null, "", "#" + p.toString());
   }
 
   const dayOf = (r) => (r.date || r.first_seen || "").slice(0, 10);
+  // Dates in the visitor's own time zone, not UTC.
+  const localIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
   function inPeriod(r) {
     if (state.period === "all") return true;
     const d = dayOf(r);
     if (d.length < 10) return false; // year-only or month-only dates
+    // "Today" means released today: a review date isn't a release date.
+    if (state.period === "today" && r.date_source === "review") return false;
     const today = new Date();
-    const iso = (dt) => dt.toISOString().slice(0, 10);
     const days = { today: 0, week: 6, month: 29 }[state.period] ?? 6;
     const start = new Date(today); start.setDate(today.getDate() - days);
-    return d >= iso(start) && d <= iso(today);
+    return d >= localIso(start) && d <= localIso(today);
+  }
+
+  function sizeOf(r) {
+    const a = data.audience || {};
+    if (r.fans == null) return "unknown";
+    if (r.fans < (a.emerging_min_fans ?? 2500)) return "small";
+    if (r.fans > (a.emerging_max_fans ?? 50000)) return "big";
+    return "emerging";
   }
 
   function baseFiltered() {
@@ -38,6 +49,7 @@
       inPeriod(r) &&
       (!state.type || r.type === state.type) &&
       (!state.covered || r.coverage > 0) &&
+      (!state.size || state.size === "all" || sizeOf(r) === state.size) &&
       (!q || r.artist.toLowerCase().includes(q) || r.title.toLowerCase().includes(q))
     );
   }
@@ -56,34 +68,60 @@
       ["YouTube", `https://music.youtube.com/search?q=${q}`],
       ["AOTY", `https://www.albumoftheyear.org/search/?q=${q}`],
     ];
+    if (r.deezer_url) links.push(["Deezer", r.deezer_url]);
     if (r.musicbrainz_id) links.push(["MusicBrainz", `https://musicbrainz.org/release-group/${r.musicbrainz_id}`]);
     return links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
   }
 
-  function row(r) {
+  const fmtNum = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(n);
+  const fmtDate = (d) => {
+    if (!d || d.length < 10) return d || "";
+    const [y, m, day] = d.split("-").map(Number);
+    return new Date(y, m - 1, day).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  };
+
+  function coverHtml(r) {
+    const src = r.cover || (r.musicbrainz_id ? `https://coverartarchive.org/release-group/${r.musicbrainz_id}/front-500` : "");
+    const initials = esc((r.artist || "?").slice(0, 1) + (r.title || "").slice(0, 1));
+    const ph = `<div class="ph" style="--h:${[...(r.artist + r.title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}">${initials}</div>`;
+    const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : "";
     const s = r.score;
-    const scoreHtml = s == null
-      ? `<div class="score none">no<br>score</div>`
-      : `<div class="score ${scoreClass(s)}" title="Our score from ${r.review_count} review(s)">${(s / 10).toFixed(1)}<small>${r.review_count} rev</small></div>`;
+    const badge = s == null ? "" :
+      `<div class="badge ${scoreClass(s)}" title="Our score from ${r.review_count} review(s)">${(s / 10).toFixed(1)}<small>${r.review_count} rev</small></div>`;
+    return `<div class="cover">${ph}${img}${badge}</div>`;
+  }
+
+  function quotes(r) {
+    const withText = r.reviews.filter((x) => x.blurb);
+    const shown = withText.slice(0, 2).map((x) =>
+      `<blockquote><p>“${esc(x.blurb)}”</p><cite><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>${x.raw ? ` · ${esc(x.raw)}` : ""}</cite></blockquote>`).join("");
+    const rest = [
+      ...r.reviews.filter((x) => !shown.includes(esc(x.url))).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} review</a>${x.raw ? ` · ${esc(x.raw)}` : ""}</li>`),
+      ...r.buzz.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>: ${esc(x.title)}</li>`),
+    ].join("");
+    return shown + (rest ? `<details><summary>More coverage</summary><ul>${rest}</ul></details>` : "");
+  }
+
+  function row(r) {
     const tags = [
       ...r.genres.map((g) => `<span class="tag main">${esc(g)}</span>`),
       ...r.subgenres.map((g) => `<span class="tag">${esc(g)}</span>`),
     ].join("");
-    const sources = [
-      ...r.reviews.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} review</a>${x.raw ? ` · ${esc(x.raw)}` : ""}</li>`),
-      ...r.buzz.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>: ${esc(x.title)}</li>`),
-    ].join("");
-    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-    const coverage = [r.reviews.length && plural(r.reviews.length, "review"), r.buzz.length && plural(r.buzz.length, "mention")].filter(Boolean).join(", ");
-    return `<li class="row">
-      ${scoreHtml}
-      <div>
+    const meta = [
+      esc(r.type),
+      r.date_source === "review" ? `reviewed ${esc(fmtDate(dayOf(r)))}` : esc(fmtDate(dayOf(r))),
+      r.fans != null ? `${fmtNum(r.fans)} Deezer fans` : "",
+      r.label ? esc(r.label) : "",
+    ].filter(Boolean).join(" · ");
+    return `<li class="card">
+      ${coverHtml(r)}
+      <div class="body">
         <div class="title">${esc(r.title)}</div>
         <div class="artist">${esc(r.artist)}</div>
-        <div class="meta">${esc(r.type)} · ${esc(dayOf(r))}${coverage ? " · " + coverage : ""}</div>
+        <div class="meta">${meta}</div>
         ${tags ? `<div class="tags">${tags}</div>` : ""}
+        <div class="quotes">${quotes(r)}</div>
         <div class="listen">${listenLinks(r)}</div>
-        ${sources ? `<details><summary>Sources</summary><ul>${sources}</ul></details>` : ""}
       </div>
     </li>`;
   }
@@ -96,6 +134,13 @@
     writeHash();
     document.querySelectorAll("#periods button").forEach((b) => b.classList.toggle("on", b.dataset.period === state.period));
 
+    const saved = state.size; state.size = "all";
+    const preSize = baseFiltered();
+    state.size = saved;
+    const sCount = { all: preSize.length };
+    preSize.forEach((r) => (sCount[sizeOf(r)] = (sCount[sizeOf(r)] || 0) + 1));
+    const sizes = [["emerging", "Emerging (≈25k–500k listeners)"], ["small", "Smaller"], ["big", "Bigger"], ["unknown", "Size unknown"], ["all", "All artists"]];
+    $("audience").innerHTML = sizes.map(([v, l]) => chip(l, v, sCount[v] || 0, state.size === v, "size")).join("");
     const base = baseFiltered();
     // Genre chips with counts for the current period and filters.
     const gCount = {};
@@ -132,6 +177,7 @@
   function bind() {
     $("periods").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.period = b.dataset.period; state.shown = PAGE; render(); } });
     $("genres").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.genre = b.dataset.genre; state.sub = ""; state.shown = PAGE; render(); } });
+    $("audience").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.size = b.dataset.size; state.shown = PAGE; render(); } });
     $("subgenres").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.sub = b.dataset.sub; state.shown = PAGE; render(); } });
     $("search").addEventListener("input", (e) => { state.q = e.target.value; state.shown = PAGE; render(); });
     $("type").addEventListener("change", (e) => { state.type = e.target.value; render(); });

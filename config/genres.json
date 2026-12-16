@@ -1,133 +1,484 @@
 {
   "_comment": "Main genres and their biggest subgenres. Each name also matches the aliases listed. Tags from MusicBrainz and from feed categories are matched against these, longest match first.",
   "Rock": {
-    "aliases": ["rock", "alternative rock", "alt-rock", "guitar rock", "hard rock"],
+    "aliases": [
+      "rock",
+      "alternative rock",
+      "alt-rock",
+      "guitar rock",
+      "hard rock"
+    ],
     "subgenres": {
-      "Indie Rock": ["indie rock", "indie"],
-      "Alternative": ["alternative", "alternative rock", "alt rock"],
-      "Punk": ["punk", "punk rock", "hardcore punk", "pop punk", "hardcore"],
-      "Post-Punk": ["post-punk", "post punk", "darkwave", "new wave"],
-      "Shoegaze": ["shoegaze", "dream pop", "noise pop"],
-      "Psychedelic": ["psychedelic", "psychedelic rock", "psych", "neo-psychedelia"],
-      "Post-Rock": ["post-rock", "post rock", "math rock"],
-      "Garage Rock": ["garage rock", "garage", "garage punk"],
-      "Emo": ["emo", "midwest emo", "screamo"]
+      "Indie Rock": [
+        "indie rock",
+        "indie"
+      ],
+      "Alternative": [
+        "alternative",
+        "alternative rock",
+        "alt rock"
+      ],
+      "Punk": [
+        "punk",
+        "punk rock",
+        "hardcore punk",
+        "pop punk",
+        "hardcore"
+      ],
+      "Post-Punk": [
+        "post-punk",
+        "post punk",
+        "darkwave",
+        "new wave"
+      ],
+      "Shoegaze": [
+        "shoegaze",
+        "dream pop",
+        "noise pop"
+      ],
+      "Psychedelic": [
+        "psychedelic",
+        "psychedelic rock",
+        "psych",
+        "neo-psychedelia"
+      ],
+      "Post-Rock": [
+        "post-rock",
+        "post rock",
+        "math rock"
+      ],
+      "Garage Rock": [
+        "garage rock",
+        "garage",
+        "garage punk"
+      ],
+      "Emo": [
+        "emo",
+        "midwest emo",
+        "screamo"
+      ]
     }
   },
   "Pop": {
-    "aliases": ["pop"],
+    "aliases": [
+      "pop"
+    ],
     "subgenres": {
-      "Indie Pop": ["indie pop", "bedroom pop", "chamber pop"],
-      "Synth-Pop": ["synth-pop", "synthpop", "electropop"],
-      "Art Pop": ["art pop", "baroque pop"],
-      "Dance-Pop": ["dance-pop", "dance pop", "disco"],
-      "K-Pop": ["k-pop", "kpop", "korean pop"],
-      "Hyperpop": ["hyperpop", "bubblegum bass", "pc music"],
-      "Singer-Songwriter": ["singer-songwriter", "singer songwriter"]
+      "Indie Pop": [
+        "indie pop",
+        "bedroom pop",
+        "chamber pop"
+      ],
+      "Synth-Pop": [
+        "synth-pop",
+        "synthpop",
+        "electropop"
+      ],
+      "Art Pop": [
+        "art pop",
+        "baroque pop"
+      ],
+      "Dance-Pop": [
+        "dance-pop",
+        "dance pop",
+        "disco"
+      ],
+      "K-Pop": [
+        "k-pop",
+        "kpop",
+        "korean pop"
+      ],
+      "Hyperpop": [
+        "hyperpop",
+        "bubblegum bass",
+        "pc music"
+      ],
+      "Singer-Songwriter": [
+        "singer-songwriter",
+        "singer songwriter"
+      ]
     }
   },
   "Hip-Hop": {
-    "aliases": ["hip hop", "hip-hop", "rap", "hiphop"],
+    "aliases": [
+      "hip hop",
+      "hip-hop",
+      "rap",
+      "hiphop",
+      "rap/hip hop"
+    ],
     "subgenres": {
-      "Trap": ["trap", "rage", "plugg"],
-      "Drill": ["drill", "uk drill", "chicago drill"],
-      "Boom Bap": ["boom bap", "east coast hip hop"],
-      "Alternative Hip-Hop": ["alternative hip hop", "experimental hip hop", "abstract hip hop", "underground hip hop"],
-      "Conscious": ["conscious hip hop", "political hip hop", "jazz rap"],
-      "UK Rap": ["uk hip hop", "grime", "uk rap"],
-      "Southern": ["southern hip hop", "memphis rap", "crunk"]
+      "Trap": [
+        "trap",
+        "rage",
+        "plugg"
+      ],
+      "Drill": [
+        "drill",
+        "uk drill",
+        "chicago drill"
+      ],
+      "Boom Bap": [
+        "boom bap",
+        "east coast hip hop"
+      ],
+      "Alternative Hip-Hop": [
+        "alternative hip hop",
+        "experimental hip hop",
+        "abstract hip hop",
+        "underground hip hop"
+      ],
+      "Conscious": [
+        "conscious hip hop",
+        "political hip hop",
+        "jazz rap"
+      ],
+      "UK Rap": [
+        "uk hip hop",
+        "grime",
+        "uk rap"
+      ],
+      "Southern": [
+        "southern hip hop",
+        "memphis rap",
+        "crunk"
+      ]
     }
   },
   "R&B / Soul": {
-    "aliases": ["r&b", "rnb", "r and b", "soul", "rhythm and blues"],
+    "aliases": [
+      "r&b",
+      "rnb",
+      "r and b",
+      "soul",
+      "rhythm and blues"
+    ],
     "subgenres": {
-      "Contemporary R&B": ["contemporary r&b", "alternative r&b", "pbr&b"],
-      "Neo-Soul": ["neo-soul", "neo soul"],
-      "Soul": ["soul", "classic soul", "northern soul"],
-      "Funk": ["funk", "p-funk", "boogie"],
-      "Gospel": ["gospel"]
+      "Contemporary R&B": [
+        "contemporary r&b",
+        "alternative r&b",
+        "pbr&b"
+      ],
+      "Neo-Soul": [
+        "neo-soul",
+        "neo soul"
+      ],
+      "Soul": [
+        "soul",
+        "classic soul",
+        "northern soul"
+      ],
+      "Funk": [
+        "funk",
+        "p-funk",
+        "boogie"
+      ],
+      "Gospel": [
+        "gospel"
+      ]
     }
   },
   "Electronic": {
-    "aliases": ["electronic", "electronica", "edm", "dance", "electronic music"],
+    "aliases": [
+      "electronic",
+      "electronica",
+      "edm",
+      "dance",
+      "electronic music",
+      "electro"
+    ],
     "subgenres": {
-      "House": ["house", "deep house", "tech house", "progressive house", "afro house"],
-      "Techno": ["techno", "minimal techno", "industrial techno", "hard techno"],
-      "Ambient": ["ambient", "drone", "dark ambient", "new age"],
-      "Drum & Bass": ["drum and bass", "drum & bass", "dnb", "jungle", "breakbeat", "breaks"],
-      "Dubstep / Bass": ["dubstep", "bass music", "riddim", "uk bass", "footwork"],
-      "UK Garage": ["uk garage", "2-step", "speed garage"],
-      "IDM": ["idm", "intelligent dance music", "glitch", "electroacoustic"],
-      "Trance": ["trance", "psytrance"]
+      "House": [
+        "house",
+        "deep house",
+        "tech house",
+        "progressive house",
+        "afro house"
+      ],
+      "Techno": [
+        "techno",
+        "minimal techno",
+        "industrial techno",
+        "hard techno"
+      ],
+      "Ambient": [
+        "ambient",
+        "drone",
+        "dark ambient",
+        "new age"
+      ],
+      "Drum & Bass": [
+        "drum and bass",
+        "drum & bass",
+        "dnb",
+        "jungle",
+        "breakbeat",
+        "breaks"
+      ],
+      "Dubstep / Bass": [
+        "dubstep",
+        "bass music",
+        "riddim",
+        "uk bass",
+        "footwork"
+      ],
+      "UK Garage": [
+        "uk garage",
+        "2-step",
+        "speed garage"
+      ],
+      "IDM": [
+        "idm",
+        "intelligent dance music",
+        "glitch",
+        "electroacoustic"
+      ],
+      "Trance": [
+        "trance",
+        "psytrance"
+      ]
     }
   },
   "Metal": {
-    "aliases": ["metal", "heavy metal"],
+    "aliases": [
+      "metal",
+      "heavy metal"
+    ],
     "subgenres": {
-      "Black Metal": ["black metal", "blackgaze", "atmospheric black metal"],
-      "Death Metal": ["death metal", "deathcore", "technical death metal", "melodic death metal"],
-      "Doom / Sludge": ["doom metal", "doom", "sludge metal", "sludge", "stoner metal", "stoner rock"],
-      "Thrash": ["thrash metal", "thrash", "speed metal"],
-      "Metalcore": ["metalcore", "post-hardcore", "mathcore"],
-      "Prog Metal": ["progressive metal", "djent"],
-      "Post-Metal": ["post-metal", "post metal"]
+      "Black Metal": [
+        "black metal",
+        "blackgaze",
+        "atmospheric black metal"
+      ],
+      "Death Metal": [
+        "death metal",
+        "deathcore",
+        "technical death metal",
+        "melodic death metal"
+      ],
+      "Doom / Sludge": [
+        "doom metal",
+        "doom",
+        "sludge metal",
+        "sludge",
+        "stoner metal",
+        "stoner rock"
+      ],
+      "Thrash": [
+        "thrash metal",
+        "thrash",
+        "speed metal"
+      ],
+      "Metalcore": [
+        "metalcore",
+        "post-hardcore",
+        "mathcore"
+      ],
+      "Prog Metal": [
+        "progressive metal",
+        "djent"
+      ],
+      "Post-Metal": [
+        "post-metal",
+        "post metal"
+      ]
     }
   },
   "Jazz": {
-    "aliases": ["jazz"],
+    "aliases": [
+      "jazz"
+    ],
     "subgenres": {
-      "Spiritual Jazz": ["spiritual jazz"],
-      "Jazz Fusion": ["jazz fusion", "fusion", "jazz-funk"],
-      "Free Jazz": ["free jazz", "avant-garde jazz", "free improvisation"],
-      "Modern Jazz": ["contemporary jazz", "modern jazz", "post-bop", "hard bop"],
-      "Vocal Jazz": ["vocal jazz"]
+      "Spiritual Jazz": [
+        "spiritual jazz"
+      ],
+      "Jazz Fusion": [
+        "jazz fusion",
+        "fusion",
+        "jazz-funk"
+      ],
+      "Free Jazz": [
+        "free jazz",
+        "avant-garde jazz",
+        "free improvisation"
+      ],
+      "Modern Jazz": [
+        "contemporary jazz",
+        "modern jazz",
+        "post-bop",
+        "hard bop"
+      ],
+      "Vocal Jazz": [
+        "vocal jazz"
+      ]
     }
   },
   "Country / Folk": {
-    "aliases": ["country", "folk", "americana"],
+    "aliases": [
+      "country",
+      "folk",
+      "americana"
+    ],
     "subgenres": {
-      "Country": ["country", "contemporary country", "outlaw country", "alt-country"],
-      "Americana": ["americana", "roots rock", "southern rock"],
-      "Indie Folk": ["indie folk", "folk rock", "freak folk", "contemporary folk"],
-      "Bluegrass": ["bluegrass"],
-      "Blues": ["blues", "electric blues", "delta blues"]
+      "Country": [
+        "country",
+        "contemporary country",
+        "outlaw country",
+        "alt-country"
+      ],
+      "Americana": [
+        "americana",
+        "roots rock",
+        "southern rock"
+      ],
+      "Indie Folk": [
+        "indie folk",
+        "folk rock",
+        "freak folk",
+        "contemporary folk"
+      ],
+      "Bluegrass": [
+        "bluegrass"
+      ],
+      "Blues": [
+        "blues",
+        "electric blues",
+        "delta blues"
+      ]
     }
   },
   "Latin": {
-    "aliases": ["latin", "latin music", "latino"],
+    "aliases": [
+      "latin",
+      "latin music",
+      "latino"
+    ],
     "subgenres": {
-      "Reggaeton": ["reggaeton", "dembow", "latin trap"],
-      "Latin Pop": ["latin pop"],
-      "Regional Mexican": ["regional mexican", "corridos", "corridos tumbados", "banda", "norteño", "mariachi"],
-      "Salsa / Tropical": ["salsa", "cumbia", "bachata", "merengue", "tropical"],
-      "Brazilian": ["mpb", "bossa nova", "baile funk", "funk carioca", "samba"]
+      "Reggaeton": [
+        "reggaeton",
+        "dembow",
+        "latin trap"
+      ],
+      "Latin Pop": [
+        "latin pop"
+      ],
+      "Regional Mexican": [
+        "regional mexican",
+        "corridos",
+        "corridos tumbados",
+        "banda",
+        "norteño",
+        "mariachi"
+      ],
+      "Salsa / Tropical": [
+        "salsa",
+        "cumbia",
+        "bachata",
+        "merengue",
+        "tropical"
+      ],
+      "Brazilian": [
+        "mpb",
+        "bossa nova",
+        "baile funk",
+        "funk carioca",
+        "samba"
+      ]
     }
   },
   "Global / Afro": {
-    "aliases": ["world", "world music", "african", "afro"],
+    "aliases": [
+      "world",
+      "world music",
+      "african",
+      "afro",
+      "african music",
+      "afro music"
+    ],
     "subgenres": {
-      "Afrobeats": ["afrobeats", "afropop", "afro-fusion", "afroswing"],
-      "Amapiano": ["amapiano", "gqom"],
-      "Afrobeat": ["afrobeat", "highlife"],
-      "Reggae / Dancehall": ["reggae", "dancehall", "dub", "roots reggae", "ska"]
+      "Afrobeats": [
+        "afrobeats",
+        "afropop",
+        "afro-fusion",
+        "afroswing"
+      ],
+      "Amapiano": [
+        "amapiano",
+        "gqom"
+      ],
+      "Afrobeat": [
+        "afrobeat",
+        "highlife"
+      ],
+      "Reggae / Dancehall": [
+        "reggae",
+        "dancehall",
+        "dub",
+        "roots reggae",
+        "ska"
+      ]
     }
   },
   "Experimental": {
-    "aliases": ["experimental", "avant-garde", "avant garde"],
+    "aliases": [
+      "experimental",
+      "avant-garde",
+      "avant garde"
+    ],
     "subgenres": {
-      "Noise": ["noise", "harsh noise", "power electronics"],
-      "Industrial": ["industrial", "ebm", "industrial rock"],
-      "Avant-Garde": ["avant-garde", "sound art", "musique concrète", "musique concrete"],
-      "Modern Classical": ["modern classical", "contemporary classical", "neoclassical", "minimalism"]
+      "Noise": [
+        "noise",
+        "harsh noise",
+        "power electronics"
+      ],
+      "Industrial": [
+        "industrial",
+        "ebm",
+        "industrial rock"
+      ],
+      "Avant-Garde": [
+        "avant-garde",
+        "sound art",
+        "musique concrète",
+        "musique concrete"
+      ],
+      "Modern Classical": [
+        "modern classical",
+        "contemporary classical",
+        "neoclassical",
+        "minimalism"
+      ]
     }
   },
   "Classical": {
-    "aliases": ["classical", "orchestral", "opera"],
+    "aliases": [
+      "classical",
+      "orchestral",
+      "opera"
+    ],
     "subgenres": {
-      "Orchestral": ["orchestral", "symphony", "symphonic"],
-      "Chamber": ["chamber music", "string quartet"],
-      "Opera / Vocal": ["opera", "choral"],
-      "Soundtrack": ["soundtrack", "film score", "score", "video game music"]
+      "Orchestral": [
+        "orchestral",
+        "symphony",
+        "symphonic"
+      ],
+      "Chamber": [
+        "chamber music",
+        "string quartet"
+      ],
+      "Opera / Vocal": [
+        "opera",
+        "choral"
+      ],
+      "Soundtrack": [
+        "soundtrack",
+        "film score",
+        "score",
+        "video game music",
+        "films/games",
+        "film games",
+        "films games"
+      ]
     }
   }
 }

@@ -102,3 +102,25 @@ def test_scores_from_page_markup():
           '<script>window.x={"rating":5.7,"recircs":[]}</script>')
     got = reviews.from_html(pf, r'"rating":\s*([0-9]+(?:\.[0-9])?)\b', 10)
     assert got == {"title": "NITROUS", "artist": "Don Toliver", "score": 57.0, "raw": "5.7/10"}
+
+
+def test_deezer_enrichment(monkeypatch):
+    import deezer
+    store = collect.Store([])
+    r = store.upsert("Wet Leg", "Moisturizer", date=None)
+    r["date"], r["date_source"] = "2026-12-16", "review"
+    monkeypatch.setattr(deezer, "find_album", lambda a, t: {
+        "cover": "https://x/cover.jpg", "release_date": "2026-12-11", "record_type": "album",
+        "genres": ["Alternative"], "fans": 12000, "deezer_url": "https://deezer/a"})
+    status = []
+    collect.enrich_deezer(store, {}, status)
+    assert r["date"] == "2026-12-11" and r["date_source"] == "release"
+    assert r["cover"] and r["fans"] == 12000 and "Alternative" in r["tags"]
+    assert status[0]["used"] == 1
+
+
+def test_blurb():
+    long = "First sentence here that is long enough to count as a real sentence for us. " * 5
+    b = collect.blurb(long)
+    assert len(b) <= 240 and b.endswith(".")
+    assert collect.blurb("Short dek. The post X appeared first on Y.") == "Short dek."
