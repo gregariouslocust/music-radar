@@ -1,4 +1,4 @@
-name: Update releases
+name: Update releases and publish site
 
 on:
   schedule:
@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: update
@@ -42,3 +44,21 @@ jobs:
           git add site/data
           git diff --cached --quiet || git commit -m "Update releases $(date -u +%Y-%m-%d)"
           git push
+
+  deploy:
+    needs: [test, collect]
+    if: always() && needs.test.result == 'success' && needs.collect.result != 'failure'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
