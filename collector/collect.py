@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -17,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import feeds  # noqa: E402
 import musicbrainz  # noqa: E402
+import reviews  # noqa: E402
 from genres import Taxonomy  # noqa: E402
 from parse import extract_score, mentions, norm, release_key, split_headline  # noqa: E402
 
@@ -95,39 +97,99 @@ def collect_musicbrainz(store: Store, cfg: dict, status: list) -> None:
         status.append({"name": "MusicBrainz", "ok": False, "error": str(exc)[:200]})
 
 
-def collect_feed(store: Store, src: dict, news: list, status: list, items: list[dict] | None = None) -> None:
+def load_feed(src: dict, status_entry: dict) -> list[dict]:
+    """Fetch a feed. If its address has moved, look for the feed the site
+    advertises on its home page and note the new address in the status."""
+    try:
+        return feeds.parse(feeds.fetch(src["url"]))
+    except Exception as exc:
+        if not src.get("site"):
+            raise
+        first_error = exc
+    for url in feeds.discover(src["site"]):
+        if url == src["url"]:
+            continue
+        try:
+            items = feeds.parse(feeds.fetch(url))
+        except Exception:
+            continue
+        if items:
+            status_entry["moved_to"] = url
+            return items
+    raise first_error
+
+
+def match_known(store: Store, text: str) -> dict | None:
+    """Find a release we already know whose artist and album both appear in text."""
+    t = norm(text)
+    padded = f" {t} "
+    best = None
+    for artist_norm, releases in store.by_artist.items():
+        if len(artist_norm) < 2 or f" {artist_norm} " not in padded:
+            continue
+        for r in releases:
+            if mentions(t, r["artist"], r["title"]):
+                if best is None or len(norm(r["title"])) > len(norm(best["title"])):
+                    best = r
+    return best
+
+
+def collect_feed(store: Store, src: dict, news: list, status: list, items: list[dict] | None = None,
+                 read_pages: bool = False, page_budget: int = 15) -> None:
+    entry = {"name": src["name"], "ok": True}
     try:
         if items is None:
-            items = feeds.parse(feeds.fetch(src["url"]))
+            items = load_feed(src, entry)
     except Exception as exc:
         status.append({"name": src["name"], "ok": False, "error": str(exc)[:200]})
         return
-    matched = 0
+    used = scored = 0
+    known_urls = {x["url"]: x for r in store.all() for x in r["reviews"]} if read_pages else {}
     for it in items:
         published = (it["published"] or datetime.now(timezone.utc)).replace(microsecond=0).isoformat()
-        if src["kind"] == "review":
-            pair = split_headline(it["title"])
+        if src["kind"] != "review":
+            news.append({"source": src["name"], "url": it["link"], "title": it["title"], "published": published,
+                         "text": norm(it["title"] + " " + it["summary"]), "tags": it["categories"], "genre": src.get("genre")})
+            used += 1
+            continue
+
+        if it["link"] in known_urls and known_urls[it["link"]].get("checked"):
+            continue  # already read on an earlier run
+
+        page = None
+        if read_pages and page_budget > 0 and it["link"]:
+            page_budget -= 1
+            try:
+                page = reviews.read(it["link"])
+            except Exception:
+                page = None
+            time.sleep(1)
+
+        if page and page.get("artist") and page.get("title"):
+            artist, title = page["artist"], page["title"]
+        else:
+            known = match_known(store, it["title"])
+            pair = (known["artist"], known["title"]) if known else split_headline(it["title"])
             if not pair:
                 continue
             artist, title = pair
-            r = store.upsert(artist, title, date=None, first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
-            if not r.get("date"):
-                r["date"] = published[:10]
-            score = extract_score(it["title"], it["summary"])
-            add_once(r["reviews"], {
-                "source": src["name"],
-                "url": it["link"],
-                "published": published,
-                "score": score[0] if score else None,
-                "raw": score[1] if score else None,
-                "weight": src.get("weight", 1.0),
-            })
-            matched += 1
-        else:
-            news.append({"source": src["name"], "url": it["link"], "title": it["title"], "published": published,
-                         "text": norm(it["title"] + " " + it["summary"]), "tags": it["categories"], "genre": src.get("genre")})
-            matched += 1
-    status.append({"name": src["name"], "ok": True, "items": len(items), "used": matched})
+        r = store.upsert(artist, title, date=None, first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
+        if not r.get("date"):
+            r["date"] = published[:10]
+        score = (page["score"], page["raw"]) if page and page.get("score") is not None else extract_score(it["title"], it["summary"])
+        add_once(r["reviews"], {
+            "source": src["name"],
+            "url": it["link"],
+            "published": published,
+            "score": score[0] if score else None,
+            "raw": score[1] if score else None,
+            "weight": src.get("weight", 1.0),
+            "checked": page is not None or not read_pages,
+        })
+        used += 1
+        scored += 1 if score else 0
+    entry.update({"items": len(items), "used": used, "scored": scored})
+    status.append(entry)
 
 
 def attach_buzz(store: Store, news: list[dict]) -> int:
@@ -203,7 +265,7 @@ def main() -> None:
         collect_musicbrainz(store, sources.get("musicbrainz", {}), status)
         for src in sources["feeds"]:
             if src.get("enabled", True):
-                collect_feed(store, src, news, status)
+                collect_feed(store, src, news, status, read_pages=sources.get("read_review_pages", False))
     buzz_hits = attach_buzz(store, news)
     releases = finalize(store, taxonomy, date.today())
 

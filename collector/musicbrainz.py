@@ -7,20 +7,29 @@ from __future__ import annotations
 
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 
 API = "https://musicbrainz.org/ws/2/release-group/"
-USER_AGENT = "MusicRadar/0.1 ( personal new-music aggregator )"
+USER_AGENT = "MusicRadar/0.2 ( https://github.com/gregariouslocust/music-radar )"
 SKIP_SECONDARY = {"compilation", "dj-mix", "live", "remix", "demo", "spokenword", "audiobook", "interview"}
 
 
-def _get(params: dict) -> dict:
+def _get(params: dict, tries: int = 4) -> dict:
     url = API + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read())
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as exc:
+            # 503 means "slow down" at MusicBrainz: wait and try again.
+            if exc.code != 503 or attempt == tries - 1:
+                raise
+            time.sleep(3 * (attempt + 1))
+    return {}
 
 
 def recent_release_groups(days_back: int = 3, max_pages: int = 8, types: list[str] | None = None, today: date | None = None) -> list[dict]:

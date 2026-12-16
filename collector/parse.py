@@ -32,6 +32,16 @@ def _clean(part: str) -> str:
     return part.strip(" .,:;|").strip(QUOTES).strip()
 
 
+# Words that end the artist name in headlines like "Willi Carlisle Says ... 'Album'".
+_HEADLINE_VERBS = re.compile(
+    r"\s+(?:says|drops|is|are|gets|returns|delivers|shares|makes|finds|goes|keeps|takes|turns|offers|"
+    r"proves|plays|brings|embraces|explores|reaches|reinvents|channels|sounds|stays|steps|leans|"
+    r"cuts|hits|aims|tries|lets|puts|gives|digs|looks|comes|faces|wrestles|wraps|blends|charts|"
+    r"sound|revitalized|revisits|reckons|rediscovers|refines|shines|soars|struggles|tackles)\b.*$",
+    re.I,
+)
+
+
 def split_headline(title: str) -> tuple[str, str] | None:
     """Guess (artist, album) from a review headline. Returns None when unsure."""
     if not title:
@@ -50,9 +60,11 @@ def split_headline(title: str) -> tuple[str, str] | None:
         before = re.sub(r"(?:’s|'s)\s*$", "", before)
         before = re.sub(r"\b(?:on|with|returns?|delivers?|shares?|new album|album|ep)\s*$", "", before, flags=re.I)
         artist = _clean(re.split(r"\s+[–—-]\s+|:\s+|,\s*$", before)[0] if before else "")
-        artist = artist.rstrip(",").strip()
-        if artist and album:
+        artist = _HEADLINE_VERBS.split(artist)[0].strip().rstrip(",").strip()
+        if artist and album and len(artist.split()) <= 6:
             return artist, album
+        # A quoted album with no clear artist in front: don't guess.
+        return None
 
     # "Artist – Album" or "Artist: Album"
     parts = _SEP.split(t, maxsplit=1)

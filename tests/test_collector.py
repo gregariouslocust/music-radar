@@ -63,3 +63,28 @@ def test_end_to_end_merge_and_score():
     ts = next(r for r in out if r["artist"] == "Turnstile")
     assert ts["genres"] == ["Rock"] and ts["subgenres"] == ["Punk"]
     assert len(out) == 2
+
+
+def test_review_page_metadata():
+    import reviews
+    page = '''<html><head><script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+      {"@type":"WebPage"},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"8.4","bestRating":"10"},
+       "itemReviewed":{"@type":"MusicAlbum","name":"Moisturizer","byArtist":{"@type":"MusicGroup","name":"Wet Leg"}}}]}
+    </script></head></html>'''
+    assert reviews.from_html(page) == {"score": 84.0, "raw": "8.4/10", "title": "Moisturizer", "artist": "Wet Leg"}
+    stars = '<script type="application/ld+json">{"@type":"Review","reviewRating":{"ratingValue":4}}</script>'
+    assert reviews.from_html(stars)["score"] == 80.0
+    assert reviews.from_html("<html>no data</html>") is None
+
+
+def test_headline_verbs_and_known_match():
+    assert split_headline("Willi Carlisle Says Life Is a Joke on the Brilliant ‘Universal Bubba’") == ("Willi Carlisle", "Universal Bubba")
+    assert split_headline("‘Some Score: The Album’ Is All Over the Place") is None
+    store = collect.Store([])
+    store.upsert("U2", "Carnaval de Luz", musicbrainz_id="x", date="2026-12-12")
+    assert collect.match_known(store, "U2 Sound Revitalized on ‘Carnaval de Luz’")["artist"] == "U2"
+
+
+def test_broken_xml_is_repaired():
+    items = feeds.parse(b"<rss><channel><item><title>Rock & Roll &nbsp;&mdash; yes</title><link>u</link></item></channel></rss>")
+    assert items[0]["title"] == "Rock & Roll — yes"

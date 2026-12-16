@@ -3,20 +3,24 @@ from __future__ import annotations
 
 import html
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-USER_AGENT = "MusicRadar/0.1 (personal new-music aggregator; +https://github.com)"
+USER_AGENT = "MusicRadar/0.2 (personal new-music aggregator; +https://github.com/gregariouslocust/music-radar)"
 TIMEOUT = 20
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 
 
-def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
+FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5"
+
+
+def fetch(url: str, accept: str = FEED_ACCEPT) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         return resp.read()
 
@@ -56,9 +60,49 @@ def _parse_date(value: str) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
+_FEED_LINK = re.compile(r"<link\b[^>]*>", re.I)
+_ATTR = re.compile(r'(\w+)\s*=\s*["\']([^"\']*)["\']')
+
+
+def discover(site_url: str) -> list[str]:
+    """Find RSS/Atom feeds a site advertises in its <head> (rel="alternate")."""
+    page = fetch(site_url, "text/html").decode("utf-8", "replace")
+    found = []
+    for tag in _FEED_LINK.findall(page):
+        attrs = {k.lower(): v for k, v in _ATTR.findall(tag)}
+        if attrs.get("rel", "").lower() == "alternate" and "xml" in attrs.get("type", "") and attrs.get("href"):
+            found.append(urllib.parse.urljoin(site_url, html.unescape(attrs["href"])))
+    return found
+
+
+_BAD_AMP = re.compile(r"&(?!#\d+;|#x[0-9a-fA-F]+;|[a-zA-Z][a-zA-Z0-9]{1,31};)")
+_NAMED = re.compile(r"&([a-zA-Z][a-zA-Z0-9]{1,31});")
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_XML_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
+
+
+def _sanitize(data: bytes) -> bytes:
+    """Repair common feed mistakes: bare '&', HTML entities and control characters."""
+    text = data.decode("utf-8", "replace")
+    text = _CTRL.sub("", text)
+    text = _BAD_AMP.sub("&amp;", text)
+
+    def named(m):
+        name = m.group(1)
+        if name in _XML_ENTITIES:
+            return m.group(0)
+        ch = html.unescape(m.group(0))
+        return ch if ch != m.group(0) else "&amp;" + name + ";"
+    text = _NAMED.sub(named, text)
+    return text.encode("utf-8")
+
+
 def parse(data: bytes) -> list[dict]:
     """Return a list of {title, link, summary, published, categories} dicts."""
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        root = ET.fromstring(_sanitize(data))
     items: list[dict] = []
     for el in root.iter():
         name = _local(el.tag)
