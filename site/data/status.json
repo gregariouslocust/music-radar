@@ -1,43 +1,39 @@
 {
-  "generated_at": "2026-12-16T21:31:12+00:00",
+  "generated_at": "2026-12-16T21:41:55+00:00",
   "buzz_matches": 0,
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": false,
-      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
+      "error": "HTTP Error 400: Bad Request | {\"error\":\"Must retrieve at most 500 search results, not 600.\",\"help\":\"For usage, please see: https://musicbrainz.org/development/mmd\"}"
     },
     {
       "name": "Pitchfork",
       "ok": true,
       "page_reads": 15,
-      "page_miss_example": "https://pitchfork.com/reviews/albums/don-toliver-nitrous/",
+      "page_hits": 15,
       "items": 29,
-      "used": 2,
-      "scored": 0
+      "used": 16,
+      "scored": 15
     },
     {
       "name": "Rolling Stone",
       "ok": true,
       "page_reads": 10,
       "page_miss_example": "https://www.rollingstone.com/music/music-album-reviews/slayyyter-worst-man-in-america-album-review-1235669767/",
+      "page_hits": 5,
       "items": 10,
       "used": 6,
-      "scored": 0
+      "scored": 3
     },
     {
       "name": "NME",
       "ok": true,
       "page_reads": 10,
-      "page_miss_example": "https://www.nme.com/reviews/album/justice-grand-theft-auto-6-original-score-review-weeknd-djo-tame-impala-3978639",
+      "page_hits": 10,
       "items": 10,
       "used": 10,
-      "scored": 0
-    },
-    {
-      "name": "Slant",
-      "ok": false,
-      "error": "not well-formed (invalid token): line 7, column 18"
+      "scored": 10
     },
     {
       "name": "The Line of Best Fit",
@@ -101,7 +97,7 @@
     {
       "name": "Resident Advisor",
       "ok": false,
-      "error": "HTTP Error 403: Forbidden | <html lang=\"en\"><head><title>ra.co</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><body style=\"margin:0\"><p id=\"cmsg\">Please enable JS and disable any ad blocker</p><script data-cfasync=\"false\">var dd={'rt':'c','cid':'AHrlqAAAAAMAxlOs"
+      "error": "HTTP Error 403: Forbidden | <html lang=\"en\"><head><title>ra.co</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><body style=\"margin:0\"><p id=\"cmsg\">Please enable JS and disable any ad blocker</p><script data-cfasync=\"false\">var dd={'rt':'c','cid':'AHrlqAAAAAMAxIf8"
     },
     {
       "name": "HotNewHipHop",
@@ -113,7 +109,7 @@
     {
       "name": "HipHopDX",
       "ok": false,
-      "error": "HTTP Error 429: Too Many Requests | "
+      "error": "HTTP Error 410: Gone | "
     },
     {
       "name": "Invisible Oranges",
@@ -124,10 +120,8 @@
     },
     {
       "name": "Decibel",
-      "ok": true,
-      "items": 10,
-      "used": 10,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><title>Checking your browser...</title><noscript><p>Javascript required</p></noscript><meta content=\"width=device-width\"name=viewport><link href=\"data:;base64,=\"rel=icon><script src=\"/__challenge/probes.js?v=c3301fdb5ac5\"></script><script>window.HASHCASH_CONFIG={prefix:\"0000\",minTime:"
     }
   ]
 }
