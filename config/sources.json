@@ -2,10 +2,11 @@
   "_comment": "kind: 'review' feeds count toward our score when a score can be read from the feed; 'news' feeds count toward buzz. weight: how much an outlet counts in our score (bigger outlets a bit more). genre: a hint used when an item carries no genre tags. Set enabled to false to switch a source off.",
   "read_review_pages": true,
   "_read_review_pages": "Open each new review page once to read the score and album name it publishes for search engines (schema.org). Nothing else from the page is kept.",
+  "artist_genres": {"enabled": true, "max_lookups": 40},
   "musicbrainz": {
     "enabled": true,
     "days_back": 3,
-    "max_pages": 10,
+    "max_pages": 5,
     "types": ["album", "ep"]
   },
   "feeds": [
@@ -14,8 +15,8 @@
     {"name": "NME", "url": "https://www.nme.com/reviews/album/feed", "site": "https://www.nme.com/", "kind": "review", "weight": 1.2},
     {"name": "Slant", "enabled": false, "note": "feed address now serves a web page", "url": "https://www.slantmagazine.com/music/feed/", "site": "https://www.slantmagazine.com/", "kind": "review", "weight": 1.1},
     {"name": "Paste", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.pastemagazine.com/music/rss", "site": "https://www.pastemagazine.com/", "kind": "review", "weight": 1.1},
-    {"name": "The Line of Best Fit", "url": "https://www.thelineofbestfit.com/feeds/reviews", "site": "https://www.thelineofbestfit.com/", "kind": "review", "weight": 1.1},
-    {"name": "Exclaim!", "url": "https://exclaim.ca/music/reviews/rss", "site": "https://exclaim.ca/", "kind": "review", "weight": 1.0},
+    {"name": "The Line of Best Fit", "enabled": false, "note": "feed address not found (404)", "url": "https://www.thelineofbestfit.com/feeds/reviews", "site": "https://www.thelineofbestfit.com/", "kind": "review", "weight": 1.1},
+    {"name": "Exclaim!", "enabled": false, "note": "blocks automated readers (429 checkpoint)", "url": "https://exclaim.ca/music/reviews/rss", "site": "https://exclaim.ca/", "kind": "review", "weight": 1.0},
     {"name": "Under the Radar", "url": "https://www.undertheradarmag.com/site/rss", "site": "https://www.undertheradarmag.com/", "kind": "news", "weight": 1.0},
     {"name": "Treble", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.treblezine.com/feed/", "site": "https://www.treblezine.com/", "kind": "review", "weight": 1.0},
     {"name": "Sputnikmusic", "enabled": false, "note": "blocks automated feed readers (403)", "url": "https://www.sputnikmusic.com/feed/reviews", "site": "https://www.sputnikmusic.com/", "kind": "review", "weight": 0.9},
@@ -26,9 +27,9 @@
     {"name": "The Quietus", "url": "https://thequietus.com/feed/", "site": "https://thequietus.com/", "kind": "news", "weight": 1.0},
     {"name": "Gorilla vs. Bear", "url": "https://www.gorillavsbear.net/feed/", "site": "https://www.gorillavsbear.net/", "kind": "news", "weight": 0.8},
     {"name": "Bandcamp Daily", "url": "https://daily.bandcamp.com/feed", "site": "https://daily.bandcamp.com/", "kind": "news", "weight": 1.0},
-    {"name": "Resident Advisor", "url": "https://ra.co/xml/rss_news.xml", "site": "https://ra.co/", "kind": "news", "weight": 1.0, "genre": "Electronic"},
+    {"name": "Resident Advisor", "enabled": false, "note": "blocks automated readers (403)", "url": "https://ra.co/xml/rss_news.xml", "site": "https://ra.co/", "kind": "news", "weight": 1.0, "genre": "Electronic"},
     {"name": "HotNewHipHop", "url": "https://www.hotnewhiphop.com/feed", "site": "https://www.hotnewhiphop.com/", "kind": "news", "weight": 0.8, "genre": "Hip-Hop"},
-    {"name": "HipHopDX", "url": "https://hiphopdx.com/feed", "site": "https://hiphopdx.com/", "kind": "news", "weight": 0.9, "genre": "Hip-Hop"},
+    {"name": "HipHopDX", "enabled": false, "note": "feed removed (410)", "url": "https://hiphopdx.com/feed", "site": "https://hiphopdx.com/", "kind": "news", "weight": 0.9, "genre": "Hip-Hop"},
     {"name": "Invisible Oranges", "url": "https://www.invisibleoranges.com/feed/", "site": "https://www.invisibleoranges.com/", "kind": "news", "weight": 0.9, "genre": "Metal"},
     {"name": "Decibel", "url": "https://www.decibelmagazine.com/feed/", "site": "https://www.decibelmagazine.com/", "kind": "news", "weight": 0.9, "genre": "Metal"}
   ]

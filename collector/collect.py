@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -210,6 +211,31 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
     status.append(entry)
 
 
+def fill_artist_genres(store: Store, taxonomy: Taxonomy, cfg: dict, status: list) -> None:
+    """Releases from critics and blogs often carry no genre: look up the
+    artist's tags on MusicBrainz (once per artist, a few dozen a day)."""
+    if not cfg.get("enabled", True):
+        return
+    budget, looked, found = cfg.get("max_lookups", 40), 0, 0
+    todo = [r for r in store.all() if not r.get("artist_checked") and (r["reviews"] or r["buzz"])
+            and not taxonomy.classify(r["tags"], (r.get("hints") or [None])[0])[0]]
+    try:
+        for r in todo[:budget]:
+            looked += 1
+            first_artist = re.split(r"\s+(?:&|and|x|feat\.?|with|/)\s+|,\s*", r["artist"])[0]
+            tags = musicbrainz.artist_tags(first_artist)
+            for rel in store.by_artist.get(norm(r["artist"]), [r]):
+                rel["artist_checked"] = True
+                for t in tags:
+                    if t.lower() not in {x.lower() for x in rel["tags"]}:
+                        rel["tags"].append(t)
+            found += 1 if tags else 0
+            time.sleep(1.2)
+        status.append({"name": "MusicBrainz artist genres", "ok": True, "items": looked, "used": found})
+    except Exception as exc:
+        status.append({"name": "MusicBrainz artist genres", "ok": False, "items": looked, "used": found, "error": describe(exc)})
+
+
 def attach_buzz(store: Store, news: list[dict]) -> int:
     hits = 0
     for n in news:
@@ -284,6 +310,7 @@ def main() -> None:
         for src in sources["feeds"]:
             if src.get("enabled", True):
                 collect_feed(store, src, news, status, read_pages=sources.get("read_review_pages", False))
+        fill_artist_genres(store, taxonomy, sources.get("artist_genres", {}), status)
     buzz_hits = attach_buzz(store, news)
     releases = finalize(store, taxonomy, date.today())
 

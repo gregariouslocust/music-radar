@@ -70,6 +70,9 @@ def split_headline(title: str) -> tuple[str, str] | None:
     parts = _SEP.split(t, maxsplit=1)
     if len(parts) == 2:
         artist, album = _clean(parts[0]), _clean(parts[1])
+        # "Artist: An Indie-Pop Leading Light Gets Very Real" is a sentence, not an album.
+        if _HEADLINE_VERBS.search(" " + album) and len(album.split()) >= 4:
+            return None
         if artist and album and len(artist) <= 80 and len(album) <= 120:
             return artist, album
     return None

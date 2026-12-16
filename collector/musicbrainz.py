@@ -13,12 +13,13 @@ import urllib.request
 from datetime import date, timedelta
 
 API = "https://musicbrainz.org/ws/2/release-group/"
+ARTIST_API = "https://musicbrainz.org/ws/2/artist/"
 USER_AGENT = "MusicRadar/0.2 ( https://github.com/gregariouslocust/music-radar )"
 SKIP_SECONDARY = {"compilation", "dj-mix", "live", "remix", "demo", "spokenword", "audiobook", "interview"}
 
 
-def _get(params: dict, tries: int = 8) -> dict:
-    url = API + "?" + urllib.parse.urlencode(params)
+def _get(params: dict, tries: int = 8, api: str = API) -> dict:
+    url = api + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     for attempt in range(tries):
         try:
@@ -40,7 +41,7 @@ def recent_release_groups(days_back: int = 3, max_pages: int = 8, types: list[st
     query = f"firstreleasedate:[{start.isoformat()} TO {today.isoformat()}] AND ({type_q})"
 
     out: list[dict] = []
-    for page in range(max_pages):
+    for page in range(min(max_pages, 5)):  # the search API stops at 500 results
         data = _get({"query": query, "fmt": "json", "limit": 100, "offset": page * 100})
         groups = data.get("release-groups", [])
         # The date search also matches releases dated only "2026": keep exact days in range.
@@ -72,3 +73,14 @@ def to_release(group: dict) -> dict | None:
         "tags": tags,
         "musicbrainz_id": group.get("id"),
     }
+
+
+def artist_tags(name: str) -> list[str]:
+    """Genre tags for an artist, best match only, most-voted first."""
+    safe = name.replace('"', " ")
+    data = _get({"query": f'artist:"{safe}"', "fmt": "json", "limit": 1}, api=ARTIST_API)
+    artists = data.get("artists", [])
+    if not artists or int(artists[0].get("score", 0)) < 90:
+        return []
+    tags = sorted(artists[0].get("tags", []), key=lambda t: -t.get("count", 0))
+    return [t["name"] for t in tags if t.get("count", 0) >= 0][:10]
