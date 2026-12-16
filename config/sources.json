@@ -6,7 +6,7 @@
   "musicbrainz": {
     "enabled": true,
     "days_back": 3,
-    "max_pages": 5,
+    "max_pages": 2,
     "types": ["album", "ep"]
   },
   "feeds": [

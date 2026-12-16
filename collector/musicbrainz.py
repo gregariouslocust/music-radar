@@ -34,24 +34,23 @@ def _get(params: dict, tries: int = 8, api: str = API) -> dict:
 
 
 def recent_release_groups(days_back: int = 3, max_pages: int = 8, types: list[str] | None = None, today: date | None = None) -> list[dict]:
+    """One small search per day: MusicBrainz often answers a wide date-range
+    search with 503 "busy", but single-day searches get through."""
     today = today or date.today()
-    start = today - timedelta(days=days_back)
     types = types or ["album", "ep"]
     type_q = " OR ".join(f"primarytype:{t}" for t in types)
-    query = f"firstreleasedate:[{start.isoformat()} TO {today.isoformat()}] AND ({type_q})"
-
+    pages = max(1, min(max_pages, 5))  # the search API stops at 500 results
     out: list[dict] = []
-    for page in range(min(max_pages, 5)):  # the search API stops at 500 results
-        data = _get({"query": query, "fmt": "json", "limit": 100, "offset": page * 100})
-        groups = data.get("release-groups", [])
-        # The date search also matches releases dated only "2026": keep exact days in range.
-        for g in groups:
-            d = g.get("first-release-date") or ""
-            if len(d) == 10 and start.isoformat() <= d <= today.isoformat():
-                out.append(to_release(g))
-        if len(groups) < 100:
-            break
-        time.sleep(2)
+    for back in range(days_back + 1):
+        day = (today - timedelta(days=back)).isoformat()
+        for page in range(pages):
+            data = _get({"query": f'firstreleasedate:"{day}" AND ({type_q})', "fmt": "json", "limit": 100, "offset": page * 100})
+            groups = data.get("release-groups", [])
+            # The search also matches releases dated only by year: keep exact days.
+            out.extend(to_release(g) for g in groups if g.get("first-release-date") == day)
+            time.sleep(2)
+            if len(groups) < 100:
+                break
     return [r for r in out if r]
 
 
