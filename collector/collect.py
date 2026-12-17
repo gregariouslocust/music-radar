@@ -210,7 +210,7 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
     todo.sort(key=lambda r: r.get("date") or "", reverse=True)
     todo.sort(key=lambda r: len(r["reviews"]) + len(r["buzz"]), reverse=True)
     looked = found = apple_found = 0
-    deezer_ok, error = True, None
+    deezer_ok, error, apple_error = True, None, None
     for r in todo[:budget]:
         looked += 1
         info = None
@@ -229,8 +229,9 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
             apple_budget -= 1
             try:
                 ainfo = apple.find_album(r["artist"], r["title"])
-            except Exception:
+            except Exception as exc:
                 ainfo = None
+                apple_error = apple_error or describe(exc)
             if ainfo:
                 apple_found += 1
                 _apply(r, ainfo, ("cover", "cover_small", "apple_url"))
@@ -239,6 +240,8 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
     entry = {"name": "Deezer + Apple (covers, dates, audience)", "ok": deezer_ok, "items": looked, "used": found, "apple_covers": apple_found}
     if error:
         entry["error"] = error
+    if apple_error:
+        entry["apple_error"] = apple_error
     status.append(entry)
 
 
