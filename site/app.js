@@ -35,12 +35,14 @@
     return d >= localIso(start) && d <= localIso(today);
   }
 
+  // Last.fm listeners are the better signal when we have them; Deezer fans otherwise.
   function sizeOf(r) {
     const a = data.audience || {};
-    if (r.fans == null) return "unknown";
-    if (r.fans < (a.emerging_min_fans ?? 300)) return "small";
-    if (r.fans > (a.emerging_max_fans ?? 5000)) return "big";
-    return "emerging";
+    const [v, lo, hi] = r.lastfm_listeners != null
+      ? [r.lastfm_listeners, a.emerging_min_lastfm ?? 10000, a.emerging_max_lastfm ?? 250000]
+      : [r.fans, a.emerging_min_fans ?? 250, a.emerging_max_fans ?? 8000];
+    if (v == null) return "unknown";
+    return v < lo ? "small" : v > hi ? "big" : "emerging";
   }
 
   function baseFiltered() {
@@ -110,7 +112,7 @@
     const meta = [
       esc(r.type),
       r.date_source === "review" ? `reviewed ${esc(fmtDate(dayOf(r)))}` : esc(fmtDate(dayOf(r))),
-      r.fans != null ? `${fmtNum(r.fans)} Deezer fans` : "",
+      r.lastfm_listeners != null ? `${fmtNum(r.lastfm_listeners)} Last.fm listeners` : r.fans != null ? `${fmtNum(r.fans)} Deezer fans` : "",
       r.label ? esc(r.label) : "",
     ].filter(Boolean).join(" · ");
     return `<li class="card">

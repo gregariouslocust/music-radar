@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import feeds  # noqa: E402
 import deezer  # noqa: E402
+import lastfm  # noqa: E402
 import musicbrainz  # noqa: E402
 import reviews  # noqa: E402
 from genres import Taxonomy  # noqa: E402
@@ -78,6 +79,26 @@ def collect_deezer_new(store: Store, cfg: dict, status: list, today: date) -> No
         status.append({"name": "Deezer new releases", "ok": True, "items": len(found), "used": kept})
     except Exception as exc:
         status.append({"name": "Deezer new releases", "ok": False, "error": describe(exc)})
+
+
+def enrich_lastfm(store: Store, cfg: dict, status: list) -> None:
+    """Last.fm listener counts, once per artist, if a key is set."""
+    if not lastfm.key() or not cfg.get("enabled", True):
+        return
+    done: dict[str, int | None] = {}
+    looked = 0
+    try:
+        for r in store.all():
+            if "lastfm_listeners" in r or looked >= cfg.get("max_lookups", 150):
+                continue
+            name = norm(r["artist"])
+            if name not in done:
+                done[name] = lastfm.listeners(r["artist"])
+                looked += 1
+            r["lastfm_listeners"] = done[name]
+        status.append({"name": "Last.fm listeners", "ok": True, "items": looked})
+    except Exception as exc:
+        status.append({"name": "Last.fm listeners", "ok": False, "items": looked, "error": describe(exc)})
 
 
 def enrich_deezer(store: Store, cfg: dict, status: list) -> None:
@@ -391,6 +412,7 @@ def main() -> None:
                 collect_feed(store, src, news, status, read_pages=sources.get("read_review_pages", False))
         collect_deezer_new(store, sources.get("deezer", {}), status, date.today())
         enrich_deezer(store, sources.get("deezer", {}), status)
+        enrich_lastfm(store, sources.get("lastfm", {}), status)
         fill_artist_genres(store, taxonomy, sources.get("artist_genres", {}), status)
     buzz_hits = attach_buzz(store, news)
     releases = finalize(store, taxonomy, date.today())
