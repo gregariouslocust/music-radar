@@ -1,22 +1,17 @@
 {
-  "generated_at": "2026-12-17T16:51:43+00:00",
-  "buzz_matches": 30,
+  "generated_at": "2026-12-17T19:22:51+00:00",
+  "buzz_matches": 32,
   "dropped_reviewed": [
-    "not an album: Justice - Grand Theft Auto 6: Original Score",
-    "unconfirmed name: More Than a Woody Guthrie Tribute - Mermaid Avenue",
-    "unconfirmed name: Jim Kweskin - Songsters Journey",
-    "not an album: King Gizzard and the Lizard Wizard are famously versatile - but they stumble on this foray into rave",
-    "unconfirmed name: Phillip Golub Continues His Stunning - Loop",
-    "unconfirmed name: Fabian Almazan - World of Wound",
-    "not an album: The month\u2019s best folk album - Lizabett Russo confronts her roots on an odyssey through Transylvania",
-    "not an album: Novelist\u2019s first album in eight years has Skepta, skits and soul - and showcases a true British original",
-    "not an album: Grand Theft Auto VI - The",
-    "unconfirmed name: Marianne Faithfull - Eye Communication",
-    "not an album: The month\u2019s best experimental album - Stella Z\u2019s ambient adventures into lucid dreaming",
     "not an album: ONE LOVE ONE HEART - \u62dd\u5553 \u5927\u4eba\u306e\u5c11\u5e74\u305f\u3061\u3088 / \u904b\u547d\u97ff\u540c\u4f53",
-    "not an album: \u738b\u83f2 - \u662f\u540d\u738b\u83f2",
+    "not an album: \u05d1\u05d9\u05d5\u05dc\u05d5\u05d2\u05d9\u05d4 \u05d9\u05de\u05d9\u05ea - \u05d0\u05d9\u05df \u05d0\u05d9\u05ea\u05da \u05d0\u05e3 \u05d0\u05d7\u05d3",
+    "not an album: \u2018Grand Theft Auto VI - Soundtrack",
+    "not an album: Justice - Grand Theft Auto 6: Original Score",
+    "not an album: Various Artists - Grand Theft Auto VI: The Album",
     "not an album: Pretty Lights - Concert 2026",
+    "unconfirmed name: Jim Kweskin - Songsters Journey",
     "not an album: Jesse Welles - Concert 2026 2",
+    "unconfirmed name: Fabian Almazan - World of Wound",
+    "unconfirmed name: Marianne Faithfull - Eye Communication",
     "not an album: Galactic - Concert 2026",
     "not an album: Interpol - Berlin Concert 2026",
     "not an album: BALTHVS - Concert 2026",
@@ -49,13 +44,23 @@
     "unconfirmed name: Linda May Han Oh - Melissa Aldana",
     "not an album: Five we missed - A circumcision mass, a toy piano and a can of worms",
     "not an album: From the sublime to the meticulous - the year in classical recordings",
-    "unconfirmed name: Cross - Roads"
+    "not an album: King Gizzard and the Lizard Wizard are famously versatile - but they stumble on this foray into rave",
+    "unconfirmed name: Cross - Roads",
+    "not an album: The month\u2019s best folk album - Lizabett Russo confronts her roots on an odyssey through Transylvania",
+    "not an album: Novelist\u2019s first album in eight years has Skepta, skits and soul - and showcases a true British original",
+    "not an album: Grand Theft Auto VI - The",
+    "not an album: The month\u2019s best experimental album - Stella Z\u2019s ambient adventures into lucid dreaming"
   ],
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 176
+      "items": 165,
+      "busy_days": [
+        "2026-12-17",
+        "2026-12-15",
+        "2026-12-14"
+      ]
     },
     {
       "name": "Pitchfork",
@@ -72,18 +77,20 @@
     {
       "name": "Rolling Stone",
       "ok": true,
-      "page_reads": 3,
-      "page_hits": 3,
+      "page_reads": 4,
+      "page_hits": 4,
       "items": 10,
-      "used": 3,
-      "scored": 0
+      "used": 4,
+      "scored": 1
     },
     {
       "name": "NME",
       "ok": true,
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 10,
-      "used": 0,
-      "scored": 0
+      "used": 1,
+      "scored": 1
     },
     {
       "name": "musicOMH",
@@ -100,7 +107,7 @@
       "page_reads": 15,
       "page_hits": 15,
       "items": 30,
-      "used": 15,
+      "used": 16,
       "scored": 0
     },
     {
@@ -113,7 +120,7 @@
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
       ],
       "items": 200,
-      "used": 187,
+      "used": 190,
       "scored": 0
     },
     {
@@ -133,14 +140,14 @@
     {
       "name": "The Guardian album reviews",
       "ok": true,
-      "page_reads": 10,
-      "page_hits": 10,
+      "page_reads": 12,
+      "page_hits": 12,
       "skipped": [
         "no artist/album: Lumi\u00e8re album review \u2013 finding solace in the rich, lyrical world of French cello <https://www.theguardian.com/music/2026/nov/26/lumiere-album-review-laura-van-der-heijden-jams-coleman>",
         "no artist/album: Flottiana album review \u2013 10-cd collection celebrates a very, very great Dame <https://www.theguardian.com/music/2026/nov/19/flottiana-album-review-dame-felicity-lott>"
       ],
       "items": 20,
-      "used": 8,
+      "used": 10,
       "scored": 0
     },
     {
@@ -173,8 +180,8 @@
         "no artist/album: Placebo review \u2013 indie veterans roll back the years with spine-tingling \u201830th bi <https://www.theguardian.com/music/2026/nov/29/placebo-review-motorpoint-arena-nottingham>",
         "no artist/album: Bob Dylan review \u2013 at 85, he is in finer voice now than he was 40 years ago <https://www.theguardian.com/music/2026/nov/26/bob-dylan-review-bournemouth-international-centre-uk-tour>"
       ],
-      "items": 29,
-      "used": 26,
+      "items": 30,
+      "used": 27,
       "scored": 0
     },
     {
@@ -249,8 +256,10 @@
     },
     {
       "name": "Obscure Sound",
-      "ok": false,
-      "error": "The read operation timed out"
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
     },
     {
       "name": "Drowned in Sound",
@@ -338,9 +347,9 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 163,
-      "used": 87,
-      "apple_covers": 1
+      "items": 87,
+      "used": 38,
+      "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
@@ -351,7 +360,7 @@
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 23,
+      "items": 27,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
