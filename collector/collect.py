@@ -21,6 +21,7 @@ import feeds  # noqa: E402
 import apple  # noqa: E402
 import deezer  # noqa: E402
 import lastfm  # noqa: E402
+import wikipedia  # noqa: E402
 import musicbrainz  # noqa: E402
 import reviews  # noqa: E402
 from genres import Taxonomy  # noqa: E402
@@ -625,6 +626,30 @@ def fill_artist_genres(store: Store, taxonomy: Taxonomy, cfg: dict, status: list
         status.append({"name": "MusicBrainz artist genres", "ok": False, "items": looked, "used": found, "error": describe(exc)})
 
 
+def add_descriptions(store: Store, cfg: dict, status: list, today: date | None = None) -> None:
+    """A short description for each reviewed album, from Wikipedia when it has an
+    article. Misses are retried weekly (new albums get articles after a while)."""
+    if not cfg.get("enabled", True):
+        return
+    today = today or date.today()
+    retry_before = (today - timedelta(days=7)).isoformat()
+    todo = [r for r in store.all() if (r["reviews"] or r.get("picks")) and not r.get("description")
+            and (not r.get("wiki_checked") or r["wiki_checked"] <= retry_before)]
+    todo.sort(key=lambda r: max([x.get("published") or "" for x in r["reviews"]] or [""]), reverse=True)
+    looked = found = 0
+    try:
+        for r in todo[: cfg.get("max_lookups", 80)]:
+            looked += 1
+            info = wikipedia.album_summary(r["artist"], r["title"])
+            r["wiki_checked"] = today.isoformat()
+            if info:
+                found += 1
+                r["description"], r["description_url"], r["description_source"] = info["description"], info["url"], "Wikipedia"
+        status.append({"name": "Wikipedia descriptions", "ok": True, "items": looked, "used": found})
+    except Exception as exc:
+        status.append({"name": "Wikipedia descriptions", "ok": False, "items": looked, "used": found, "error": describe(exc)})
+
+
 def attach_buzz(store: Store, news: list[dict]) -> int:
     hits = 0
     for n in news:
@@ -737,6 +762,7 @@ def main() -> None:
         PENDING.write_text(json.dumps(pending, ensure_ascii=False, indent=0))
         enrich_deezer(store, sources.get("deezer", {}), status)
         fill_artist_genres(store, taxonomy, sources.get("artist_genres", {}), status)
+        add_descriptions(store, sources.get("descriptions", {}), status)
     buzz_hits = attach_buzz(store, news)
     releases = finalize(store, taxonomy, date.today())
 

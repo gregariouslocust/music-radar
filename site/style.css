@@ -122,3 +122,9 @@ footer { color: var(--soft); font-size: 12px; padding-top: 24px; padding-bottom:
 .wu { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
 .chip.wu { color: var(--soft); }
 .reissue { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .04em; background: var(--rule); color: var(--ink); border-radius: 3px; padding: 1px 5px; }
+.album.ranked { grid-template-columns: 40px 120px 1fr; }
+.album .rank { padding-top: 4px; }
+.desc { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #3a332b; max-width: 680px; }
+.desc cite { font-style: normal; font-size: 11px; color: var(--soft); }
+.desc cite a { color: var(--soft); }
+@media (max-width: 640px) { .album.ranked { grid-template-columns: 24px 72px 1fr; } .album.ranked .cover { width: 72px; } }

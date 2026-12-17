@@ -71,6 +71,42 @@
       "outlet": "NME"
     },
     {
+      "name": "musicOMH",
+      "url": "https://www.musicomh.com/reviews/albums/feed",
+      "site": "https://www.musicomh.com/",
+      "kind": "review",
+      "weight": 1.0
+    },
+    {
+      "name": "Beats Per Minute",
+      "url": "https://beatsperminute.com/category/reviews/album-reviews/feed/",
+      "site": "https://beatsperminute.com/",
+      "kind": "review",
+      "weight": 1.0
+    },
+    {
+      "name": "PopMatters",
+      "url": "https://www.popmatters.com/category/music-reviews/feed",
+      "site": "https://www.popmatters.com/",
+      "kind": "review",
+      "weight": 1.0,
+      "slug_lookup": true
+    },
+    {
+      "name": "DIY",
+      "url": "https://diymag.com/feed",
+      "site": "https://diymag.com/",
+      "kind": "news",
+      "weight": 1.0
+    },
+    {
+      "name": "The Quietus",
+      "url": "https://thequietus.com/feed",
+      "site": "https://thequietus.com/",
+      "kind": "news",
+      "weight": 1.1
+    },
+    {
       "name": "The Guardian album reviews",
       "outlet": "The Guardian Music",
       "url": "https://www.theguardian.com/music+tone/albumreview/rss",
@@ -296,5 +332,9 @@
       "outlet": "Ones to Watch",
       "why": "No working RSS feed (404 / empty)."
     }
-  ]
+  ],
+  "descriptions": {
+    "enabled": true,
+    "max_lookups": 80
+  }
 }

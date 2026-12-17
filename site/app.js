@@ -81,17 +81,29 @@
     ...(r.genres || []).slice(0, 2).map(esc)].filter(Boolean).join(" · ");
 
   // ---- daily ------------------------------------------------------------------
-  function dailyCard(r, day) {
-    const revs = reviewsOf(r);
-    const today = revs.filter((x) => reviewDay(x) === day);
-    const other = revs.filter((x) => reviewDay(x) !== day);
-    const rows = today.map((x) => `<li><span class="outlet">${esc(x.outlet)}</span><span class="rscore">${x.raw ? esc(x.raw) : x.writeup ? '<span class="wu">Write-up</span>' : ""}</span>` +
-      `<span class="q">${pickTag(x)}${x.blurb ? "“" + esc(x.blurb) + "”" : x.writeup ? esc(x.writeup) : ""}</span>${ext(x.url, x.writeup ? "Read" : "Read review")}</li>`).join("");
-    const earlier = other.length ? `<p class="also">Also reviewed by ${other.map((x) => ext(x.url, esc(x.outlet) + (x.raw ? ` (${esc(x.raw)})` : ""))).join(", ")}</p>` : "";
-    return `<li class="album">${cover(r)}<div class="body">
-      <div class="head"><div><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><p class="meta">${meta(r)}</p></div>${scoreBox(r, revs)}</div>
-      <ul class="reviews">${rows}</ul>${earlier}${listen(r)}</div></li>`;
+  // Wikipedia's summary when the album has an article; otherwise the standfirst of
+  // its first review, which usually says what the album is.
+  function description(r, revs) {
+    if (r.description) {
+      const src = r.description_url ? ` <cite>${ext(r.description_url, esc(r.description_source || "Wikipedia"))}</cite>` : "";
+      return [`<p class="desc">${esc(r.description)}${src}</p>`, null];
+    }
+    const x = [...revs].sort((a, b) => (a.published || "").localeCompare(b.published || "")).find((v) => v.blurb);
+    if (!x) return ["", null];
+    return [`<p class="desc">${esc(x.blurb)} <cite>${ext(x.url, "via " + esc(x.outlet))}</cite></p>`, x.url];
   }
+
+  // The full album card: cover, score, a short description, then every review.
+  function albumCard(r, rank) {
+    const revs = reviewsOf(r).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || (b.published || "").localeCompare(a.published || ""));
+    const [desc, usedUrl] = description(r, revs);
+    const rows = revs.map((x) => `<li><span class="outlet">${esc(x.outlet)}</span><span class="rscore">${x.raw ? esc(x.raw) : x.writeup ? '<span class="wu">Write-up</span>' : ""}</span>` +
+      `<span class="q">${pickTag(x)}${x.blurb && x.url !== usedUrl ? "“" + esc(x.blurb) + "”" : x.writeup ? esc(x.writeup) : ""}</span>${ext(x.url, x.writeup ? "Read" : "Read review")}</li>`).join("");
+    return `<li class="album${rank ? " ranked" : ""}">${rank ? `<div class="rank">${rank}</div>` : ""}${cover(r)}<div class="body">
+      <div class="head"><div><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><p class="meta">${meta(r)}</p></div>${scoreBox(r, revs)}</div>
+      ${desc}<ul class="reviews">${rows}</ul>${listen(r)}</div></li>`;
+  }
+  const dailyCard = (r) => albumCard(r);
 
   function renderToday(pool) {
     const d = localIso(new Date());
@@ -114,16 +126,8 @@
     const label = state.tab === "month" ? fmtDay(start, { month: "long", year: "numeric" }) : `Week of ${fmtDay(start, { month: "long", day: "numeric" })}`;
     $("summary").textContent = `${label} · ` +
       (list.length ? `${list.length} album${list.length === 1 ? "" : "s"} covered, ranked by average critic score, then number of outlets` : "no album reviews yet");
-    $("list").className = "board";
-    $("list").innerHTML = list.map((r, i) => {
-      const revs = reviewsOf(r);
-      const chips = revs.map((x) => ext(x.url, `<b>${esc(x.outlet)}</b>${x.raw ? " " + esc(x.raw) : ""}${x.pick ? " ★" : ""}`, x.writeup ? "chip wu" : "chip")).join("");
-      return `<li class="boardrow">
-        <div class="rank">${i + 1}</div>${cover(r, "tiny")}
-        <div class="who"><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><div class="chips">${chips}</div>${listen(r)}</div>
-        ${scoreBox(r, revs)}
-      </li>`;
-    }).join("");
+    $("list").className = "albums";
+    $("list").innerHTML = list.map((r, i) => albumCard(r, i + 1)).join("");
   }
 
   // ---- shell ------------------------------------------------------------------
