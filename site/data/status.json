@@ -1,12 +1,15 @@
 {
-  "generated_at": "2026-12-17T06:06:49+00:00",
-  "buzz_matches": 24,
+  "generated_at": "2026-12-17T06:22:53+00:00",
+  "buzz_matches": 20,
   "dropped_reviewed": [],
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 194
+      "items": 84,
+      "busy_days": [
+        "2026-12-11"
+      ]
     },
     {
       "name": "Pitchfork",
@@ -26,10 +29,10 @@
       "page_reads": 7,
       "page_hits": 7,
       "skipped": [
-        "no artist/album: Dominic Fike Might Be Growing Up, But He\u2019s Angsty as Ever",
-        "no artist/album: On the New Queens of the Stone Age album, Josh Homme Picks Up the Pieces",
-        "no artist/album: Rachel Chinouriri: An Indie-Pop Leading Light Gets Very Real",
-        "no artist/album: Fontaines D.C. Make Dystopian Rock That Hits Just Right for Dark Times"
+        "no artist/album: Dominic Fike Might Be Growing Up, But He\u2019s Angsty as Ever <https://www.rollingstone.com/music/music-album-reviews/dominic-fike-how-to-quit-smoking-review-1235651962/>",
+        "no artist/album: On the New Queens of the Stone Age album, Josh Homme Picks Up the Pieces <https://www.rollingstone.com/music/music-album-reviews/queens-of-the-stone-age-perfecth-review-1235637835/>",
+        "no artist/album: Rachel Chinouriri: An Indie-Pop Leading Light Gets Very Real <https://www.rollingstone.com/music/music-album-reviews/rachel-chinouriri-i-think-i-spoke-too-soon-album-review-1235637822/>",
+        "no artist/album: Fontaines D.C. Make Dystopian Rock That Hits Just Right for Dark Times <https://www.rollingstone.com/music/music-album-reviews/fontaines-d-c-dopamine-chamber-album-review-1235637810/>"
       ],
       "items": 10,
       "used": 3,
@@ -48,13 +51,13 @@
       "page_reads": 9,
       "page_hits": 9,
       "skipped": [
-        "no artist/album: The month\u2019s best jazz album: Mongolia finds its first great jazz piano star in S",
-        "no artist/album: Cross Roads album review \u2013 delightful, and even surprising, transcriptions via a",
-        "no artist/album: Pummelling electronic trio Factory Floor\u2019s first album in a decade shows signs o",
-        "no artist/album: Lumi\u00e8re album review \u2013 finding solace in the rich, lyrical world of French cello",
-        "no artist/album: Flottiana album review \u2013 10-cd collection celebrates a very, very great Dame",
-        "no artist/album: Is Lorenzo Senni\u2019s All Ages the year\u2019s wildest electronic album?",
-        "no artist/album: Not All Those Who Wander Are Lost album review \u2013 Anna Lapwood journeys to middle"
+        "no artist/album: The month\u2019s best jazz album: Mongolia finds its first great jazz piano star in S <https://www.theguardian.com/music/2026/dec/04/shuteen-erdenebaatar-bright-folk-months-best-jazz-album>",
+        "no artist/album: Cross Roads album review \u2013 delightful, and even surprising, transcriptions via a <https://www.theguardian.com/music/2026/dec/03/cross-roads-album-review-federico-colli>",
+        "no artist/album: Pummelling electronic trio Factory Floor\u2019s first album in a decade shows signs o <https://www.theguardian.com/culture/2026/nov/27/factory-floor-one-trip-review>",
+        "no artist/album: Lumi\u00e8re album review \u2013 finding solace in the rich, lyrical world of French cello <https://www.theguardian.com/music/2026/nov/26/lumiere-album-review-laura-van-der-heijden-jams-coleman>",
+        "no artist/album: Flottiana album review \u2013 10-cd collection celebrates a very, very great Dame <https://www.theguardian.com/music/2026/nov/19/flottiana-album-review-dame-felicity-lott>",
+        "no artist/album: Is Lorenzo Senni\u2019s All Ages the year\u2019s wildest electronic album? <https://www.theguardian.com/music/2026/nov/19/lorenzo-senni-all-ages-review-warp-milan-producer>",
+        "no artist/album: Not All Those Who Wander Are Lost album review \u2013 Anna Lapwood journeys to middle <https://www.theguardian.com/music/2026/nov/16/anna-lapwood-not-all-those-who-wander-are-lost-album-review-lord-of-the-rings-organ>"
       ],
       "items": 20,
       "used": 2,
@@ -87,8 +90,8 @@
       "page_reads": 2,
       "page_hits": 2,
       "skipped": [
-        "no artist/album: Placebo review \u2013 indie veterans roll back the years with spine-tingling \u201830th bi",
-        "no artist/album: Bob Dylan review \u2013 at 85, he is in finer voice now than he was 40 years ago"
+        "no artist/album: Placebo review \u2013 indie veterans roll back the years with spine-tingling \u201830th bi <https://www.theguardian.com/music/2026/nov/29/placebo-review-motorpoint-arena-nottingham>",
+        "no artist/album: Bob Dylan review \u2013 at 85, he is in finer voice now than he was 40 years ago <https://www.theguardian.com/music/2026/nov/26/bob-dylan-review-bournemouth-international-centre-uk-tour>"
       ],
       "items": 28,
       "used": 25,
@@ -173,8 +176,10 @@
     },
     {
       "name": "Drowned in Sound",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Stereofox",
@@ -192,17 +197,13 @@
     },
     {
       "name": "HighClouds",
-      "ok": true,
-      "items": 8,
-      "used": 8,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 415: Unsupported Media Type | "
     },
     {
       "name": "We All Want Someone to Shout For",
-      "ok": true,
-      "items": 10,
-      "used": 10,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 415: Unsupported Media Type | <html>\r\n<head><title>415 Unsupported Media Type</title></head>\r\n<body>\r\n<center><h1>415 Unsupported Media Type</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.inne"
     },
     {
       "name": "Indie Music Filter",
@@ -217,18 +218,18 @@
       "page_reads": 12,
       "page_hits": 12,
       "skipped": [
-        "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee",
-        "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H",
-        "no artist/album: \u201cTears Can Make the Flowers Bloom\u201d: Jordan Frye Bottles the Joy of Being Alive o",
-        "no artist/album: \u201cBecoming a Baddie Was Easy\u201d: Norway\u2019s \u201cEvil Boyband\u201d The Real Jobs Reckon with ",
-        "no artist/album: \u201cLife Is Far Too Beautiful and Far Too Short\u201d: Tennessee\u2019s Lily Hooten Cherishes",
-        "no artist/album: \u201cI Went Back to Being This Dude from Ohio\u201d: Knox on \u2018My Midwest Best,\u2019 Rediscove",
-        "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti",
-        "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti",
-        "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt",
-        "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea",
-        "no artist/album: \u201cIt\u2019s Not Like That, but Let\u2019s Pretend\u201d: London\u2019s Szou Revel in the Thrill of Fa",
-        "no artist/album: \u201cDissonance Without Decision\u201d: Brooklyn\u2019s Camp Bedford Unpack Generations of Sel"
+        "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
+        "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>",
+        "no artist/album: \u201cTears Can Make the Flowers Bloom\u201d: Jordan Frye Bottles the Joy of Being Alive o <https://atwoodmagazine.com/jfdy-jordan-frye-daydreaming-album-interview-music-feature/>",
+        "no artist/album: \u201cBecoming a Baddie Was Easy\u201d: Norway\u2019s \u201cEvil Boyband\u201d The Real Jobs Reckon with  <https://atwoodmagazine.com/trjb-the-real-jobs-becoming-a-baddie-ep-interview-music-feature/>",
+        "no artist/album: \u201cLife Is Far Too Beautiful and Far Too Short\u201d: Tennessee\u2019s Lily Hooten Cherishes <https://atwoodmagazine.com/lhpl-lily-hooten-promised-land-album-interview-music-feature/>",
+        "no artist/album: \u201cI Went Back to Being This Dude from Ohio\u201d: Knox on \u2018My Midwest Best,\u2019 Rediscove <https://atwoodmagazine.com/kxmb-knox-my-midwest-best-album-interview-music-feature/>",
+        "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti <https://atwoodmagazine.com/lboh-the-linda-lindas-blood-on-our-hands-song-review/>",
+        "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti <https://atwoodmagazine.com/ncsh-neomi-crunchy-sad-and-strangely-happy-ep-interview-music-feature/>",
+        "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt <https://atwoodmagazine.com/krhg-konradsen-hunt-gather-album-interview-music-feature/>",
+        "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea <https://atwoodmagazine.com/maht-mark-ambor-east-houston-tapes-ep-interview-music-feature/>",
+        "no artist/album: \u201cIt\u2019s Not Like That, but Let\u2019s Pretend\u201d: London\u2019s Szou Revel in the Thrill of Fa <https://atwoodmagazine.com/szwt-szou-will-they-wont-they-song-review-music-interview/>",
+        "no artist/album: \u201cDissonance Without Decision\u201d: Brooklyn\u2019s Camp Bedford Unpack Generations of Sel <https://atwoodmagazine.com/cpbf-camp-bedford-sos-polaroids-on-your-wall-ep-interview-music-video-premiere/>"
       ],
       "items": 15,
       "used": 2,
@@ -256,16 +257,18 @@
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
-      "ok": true,
+      "ok": false,
       "items": 31,
-      "used": 30,
-      "apple_covers": 0
+      "used": 0,
+      "apple_covers": 18,
+      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;6a6c3817&#46;1797488272&#46;c25d003\n<P>https&#58;&#47;&#47;errors&#4"
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": true,
-      "items": 1,
-      "used": 1
+      "ok": false,
+      "items": 3,
+      "used": 2,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     }
   ]
 }
