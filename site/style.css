@@ -85,3 +85,5 @@ footer { color: var(--soft); font-size: 12px; padding-top: 24px; padding-bottom:
   .label.right { margin-left: 0; }
 }
 .following { color: var(--soft); font-size: 13px; }
+.links.ratings { margin-top: 6px; }
+.links .lbl { color: var(--soft); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 10px; align-self: center; }

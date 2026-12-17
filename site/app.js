@@ -58,6 +58,19 @@
     return out.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
   }
 
+  // One-click lookups on rating sites (links only: none of them offer a feed or API we can use).
+  function ratingLinks(r) {
+    const q = encodeURIComponent(`${r.artist} ${r.title}`);
+    const a = encodeURIComponent(r.artist);
+    const out = [
+      ["Album of the Year", `https://www.albumoftheyear.org/search/?q=${q}`],
+      ["Rate Your Music", `https://rateyourmusic.com/search?searchterm=${q}&searchtype=l`],
+      ["Metacritic", `https://www.metacritic.com/search/${q}/`],
+      ["Sputnikmusic", `https://www.sputnikmusic.com/search_results.php?genreid=0&search_in=Bands&search_text=${a}`],
+    ];
+    return `<span class="lbl">Ratings</span>` + out.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
+  }
+
   function badges(r) {
     return (r.picks || []).map((p) =>
       `<a class="badge" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.outlet)}</b> ${esc(p.badge)}</a>`).join("");
@@ -96,6 +109,7 @@
         ${critics(r)}
         ${quote(r)}
         <div class="links">${links(r)}</div>
+        <div class="links ratings">${ratingLinks(r)}</div>
       </div>
     </li>`;
   }
