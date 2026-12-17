@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:36:54+00:00",
+  "generated_at": "2026-12-17T01:47:19+00:00",
   "buzz_matches": 7,
   "sources": [
     {
@@ -10,16 +10,17 @@
     {
       "name": "Pitchfork",
       "ok": true,
+      "page_reads": 3,
+      "page_hits": 3,
       "items": 29,
-      "used": 0,
-      "scored": 0
+      "used": 3,
+      "scored": 3
     },
     {
       "name": "Rolling Stone",
       "ok": true,
       "page_reads": 8,
-      "page_miss_example": "https://www.rollingstone.com/music/music-album-reviews/slayyyter-worst-man-in-america-album-review-1235669767/",
-      "page_hits": 3,
+      "page_hits": 8,
       "items": 10,
       "used": 3,
       "scored": 0
@@ -111,8 +112,8 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 32,
-      "used": 2,
+      "items": 0,
+      "used": 0,
       "apple_covers": 0
     },
     {
