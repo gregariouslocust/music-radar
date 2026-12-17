@@ -48,3 +48,18 @@ def find_album(artist: str, title: str) -> dict | None:
                     "genres": [hit["primaryGenreName"]] if hit.get("primaryGenreName") else [],
                 }
     return None
+
+
+def pair_from_slug(slug_words: str) -> tuple[str, str] | None:
+    """Find (artist, album) for a review URL slug like 'fontaines-dc-romance-review':
+    search Apple for the words and keep the album whose artist + title spell the slug."""
+    from parse import norm
+    target = norm(slug_words)
+    if len(target) < 4:
+        return None
+    for hit in _search({"term": slug_words, "limit": 15}):
+        artist, title = hit.get("artistName", ""), _clean_title(hit.get("collectionName", ""))
+        combo = norm(f"{artist} {title}")
+        if combo and (combo == target or (target.startswith(norm(artist) + " ") and title_match(title, target[len(norm(artist)) + 1:]))):
+            return artist, title
+    return None

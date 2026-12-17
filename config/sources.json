@@ -59,7 +59,8 @@
       "site": "https://www.rollingstone.com/",
       "kind": "review",
       "weight": 1.3,
-      "outlet": "Rolling Stone"
+      "outlet": "Rolling Stone",
+      "slug_lookup": true
     },
     {
       "name": "NME",

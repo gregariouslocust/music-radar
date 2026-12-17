@@ -454,6 +454,14 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
         else:
             known = match_known(store, it["title"])
             pair = (known["artist"], known["title"]) if known else split_headline(it["title"])
+            if not pair and src.get("slug_lookup") and it["link"]:
+                # Headlines like "Fontaines D.C. Make Dystopian Rock...": the URL slug names artist + album.
+                slug = re.sub(r"-\d{5,}$", "", it["link"].rstrip("/").rsplit("/", 1)[-1])
+                slug = re.sub(r"-(?:album-)?review$", "", slug).replace("-", " ")
+                try:
+                    pair = apple.pair_from_slug(slug)
+                except Exception:
+                    pair = None
             if not pair:
                 entry.setdefault("skipped", []).append(f"no artist/album: {it['title'][:80]}")
                 continue
