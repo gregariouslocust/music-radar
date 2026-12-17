@@ -12,33 +12,16 @@
   <header class="masthead">
     <div class="wrap">
       <a class="logo" href="#">Music Radar</a>
-      <p class="dek">Every album reviewed by the major music outlets, day by day, and a weekly scoreboard of all their reviews. <span id="updated"></span></p>
+      <p class="dek">Every album reviewed by the major music outlets: today's reviews, plus this week's and this month's albums ranked by their combined critic score. <span id="updated"></span></p>
       <nav class="tabs" id="tabs">
-        <button data-tab="daily">Daily reviews</button>
-        <button data-tab="weekly">Weekly scoreboard</button>
+        <button data-tab="today">Today</button>
+        <button data-tab="week">This week</button>
+        <button data-tab="month">This month</button>
       </nav>
     </div>
   </header>
 
   <section class="controls wrap">
-    <div class="row" id="daysRow">
-      <span class="label">Show</span>
-      <div class="seg" id="days">
-        <button data-v="1">Today</button>
-        <button data-v="3">3 days</button>
-        <button data-v="7">7 days</button>
-        <button data-v="14">14 days</button>
-      </div>
-    </div>
-    <div class="row" id="weekRow" hidden>
-      <span class="label">Week</span>
-      <div class="seg" id="week">
-        <button data-v="0">This week</button>
-        <button data-v="1">Last week</button>
-        <button data-v="2">2 weeks ago</button>
-        <button data-v="3">3 weeks ago</button>
-      </div>
-    </div>
     <div class="row"><span class="label">Genre</span><div class="pills" id="genres"></div></div>
   </section>
 
@@ -51,6 +34,6 @@
     <p>The score is a weighted average of the outlets' own scores, converted to 100 and gently pulled toward the middle when only one outlet has scored an album. Reviews without a number still count and are listed. Every review links to the original piece.</p>
     <p class="following" id="following"></p>
   </footer>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

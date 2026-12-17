@@ -1,8 +1,8 @@
 // Music Radar: albums reviewed by the outlets we follow, day by day, plus a
-// weekly scoreboard that aggregates every review. The view lives in the URL hash.
+// Today / This week / This month, ranked by combined critic score. The view lives in the URL hash.
 (() => {
-  const state = { tab: "daily", days: "7", week: "0", genre: "" };
-  const KEYS = ["tab", "days", "week", "genre"];
+  const state = { tab: "today", genre: "" };
+  const KEYS = ["tab", "genre"];
   let data = { releases: [], genres: {} };
 
   const $ = (id) => document.getElementById(id);
@@ -12,7 +12,7 @@
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     for (const k of KEYS) if (p.has(k)) state[k] = p.get(k);
-    if (!["daily", "weekly"].includes(state.tab)) state.tab = "daily";
+    if (!["today", "week", "month"].includes(state.tab)) state.tab = "today";
   }
   function writeHash() {
     const p = new URLSearchParams();
@@ -93,33 +93,26 @@
       <ul class="reviews">${rows}</ul>${earlier}${listen(r)}</div></li>`;
   }
 
-  function renderDaily(pool) {
-    const days = Number(state.days) || 7;
-    const start = localIso(addDays(new Date(), -(days - 1))), end = localIso(new Date());
-    const byDay = {};
-    for (const r of pool) {
-      const ds = new Set(reviewsOf(r).map(reviewDay).filter((d) => d >= start && d <= end));
-      for (const d of ds) (byDay[d] = byDay[d] || []).push(r);
-    }
-    const order = Object.keys(byDay).sort().reverse();
-    const total = order.reduce((n, d) => n + byDay[d].length, 0);
-    $("summary").textContent = total ? `${total} album${total === 1 ? "" : "s"} reviewed or written up in the last ${days} days` : "No album reviews in this range yet.";
-    let html = "";
-    for (const d of order) {
-      const list = byDay[d].sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-      html += `<li class="dayhead"><h2>${esc(dayHeading(d))}</h2><span>${list.length} album${list.length === 1 ? "" : "s"}</span></li>`;
-      html += list.map((r) => dailyCard(r, d)).join("");
-    }
+  function renderToday(pool) {
+    const d = localIso(new Date());
+    const list = pool.filter((r) => reviewsOf(r).some((x) => reviewDay(x) === d))
+      .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    $("summary").textContent = `${fmtDay(d, { weekday: "long", month: "long", day: "numeric" })} · ` +
+      (list.length ? `${list.length} album${list.length === 1 ? "" : "s"} reviewed or written up today` : "no album reviews yet today. Check This week for the latest.");
     $("list").className = "albums";
-    $("list").innerHTML = html;
+    $("list").innerHTML = list.map((r) => dailyCard(r, d)).join("");
   }
 
   // ---- weekly -----------------------------------------------------------------
-  function renderWeekly(pool) {
-    const [start, end] = weekRange(Number(state.week) || 0);
+  function renderRange(pool) {
+    const now = new Date();
+    const [start, end] = state.tab === "month"
+      ? [localIso(new Date(now.getFullYear(), now.getMonth(), 1)), localIso(now)]
+      : weekRange(0);
     const list = pool.filter((r) => reviewsOf(r).some((x) => { const d = reviewDay(x); return d >= start && d <= end; }));
     list.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || reviewsOf(b).length - reviewsOf(a).length);
-    $("summary").textContent = `${fmtDay(start, { month: "long", day: "numeric" })} – ${fmtDay(end, { month: "long", day: "numeric" })} · ` +
+    const label = state.tab === "month" ? fmtDay(start, { month: "long", year: "numeric" }) : `Week of ${fmtDay(start, { month: "long", day: "numeric" })}`;
+    $("summary").textContent = `${label} · ` +
       (list.length ? `${list.length} album${list.length === 1 ? "" : "s"} covered, ranked by average critic score, then number of outlets` : "no album reviews yet");
     $("list").className = "board";
     $("list").innerHTML = list.map((r, i) => {
@@ -140,13 +133,6 @@
   function render() {
     writeHash();
     document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
-    for (const k of ["days", "week"]) document.querySelectorAll(`#${k} button`).forEach((b) => b.classList.toggle("on", b.dataset.v === state[k]));
-    $("daysRow").hidden = state.tab !== "daily";
-    $("weekRow").hidden = state.tab !== "weekly";
-    document.querySelectorAll("#week button").forEach((b) => {
-      const [s, e] = weekRange(Number(b.dataset.v));
-      b.title = `${fmtDay(s)} – ${fmtDay(e)}`;
-    });
 
     const reviewed = data.releases.filter((r) => reviewsOf(r).length);
     const gCount = {};
@@ -154,12 +140,12 @@
     $("genres").innerHTML = pill("All", "", null, !state.genre) +
       Object.keys(data.genres).filter((g) => gCount[g]).map((g) => pill(g, g, null, state.genre === g)).join("");
     const pool = state.genre ? reviewed.filter((r) => (r.genres || []).includes(state.genre)) : reviewed;
-    (state.tab === "weekly" ? renderWeekly : renderDaily)(pool);
+    (state.tab === "today" ? renderToday : renderRange)(pool);
   }
 
   function bind() {
     $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; render(); } });
-    for (const k of ["days", "week", "genres"]) {
+    for (const k of ["genres"]) {
       $(k).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state[k === "genres" ? "genre" : k] = b.dataset.v; render(); } });
     }
   }
