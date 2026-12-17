@@ -102,3 +102,6 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 20px
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
   .top, .filters, main { padding-left: 14px; padding-right: 14px; }
 }
+.audience .sep { width: 1px; background: var(--line); margin: 2px 4px; }
+.tiernote { color: var(--muted); font-size: 12px; margin: -2px 0 8px; min-height: 1em; }
+.tier { color: var(--accent); }

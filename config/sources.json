@@ -11,11 +11,39 @@
     "max_lookups": 500
   },
   "audience": {
-    "_note": "Spotify no longer shares monthly listeners with developers, so 'Emerging' (about 25,000 to 500,000 Spotify monthly listeners) is estimated. Deezer fans: Deezer is small in the US and UK, so fans per Spotify listener vary a lot; the range is kept wide so real emerging artists aren't missed. Last.fm listeners (all-time, only if a LASTFM_API_KEY secret is set) is the more reliable signal for indie and alternative artists and wins when present.",
-    "emerging_min_fans": 250,
-    "emerging_max_fans": 8000,
-    "emerging_min_lastfm": 10000,
-    "emerging_max_lastfm": 250000
+    "_note": "Spotify no longer shares monthly listeners with developers, so artist size is estimated: from Last.fm listeners when a LASTFM_API_KEY secret is set, otherwise from Deezer fans (roughly 1 Deezer fan per 100 Spotify monthly listeners; Deezer is weaker in the US and UK, so some artists will be misjudged). Each tier's 'fans' and 'lastfm' value is its upper limit; 'min_*' is where the first tier starts.",
+    "min_fans": 250,
+    "min_lastfm": 10000,
+    "tiers": [
+      {
+        "id": "underground",
+        "name": "Underground",
+        "about": "≈25k–100k monthly listeners",
+        "fans": 1000,
+        "lastfm": 40000
+      },
+      {
+        "id": "rising",
+        "name": "Rising",
+        "about": "≈100k–200k monthly listeners",
+        "fans": 2000,
+        "lastfm": 80000
+      },
+      {
+        "id": "breakout",
+        "name": "Breakout",
+        "about": "≈200k–350k monthly listeners",
+        "fans": 3500,
+        "lastfm": 150000
+      },
+      {
+        "id": "verge",
+        "name": "On the Verge",
+        "about": "≈350k–500k monthly listeners",
+        "fans": 6000,
+        "lastfm": 250000
+      }
+    ]
   },
   "artist_genres": {
     "enabled": true,

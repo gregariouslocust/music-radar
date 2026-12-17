@@ -35,15 +35,24 @@
     return d >= localIso(start) && d <= localIso(today);
   }
 
-  // Last.fm listeners are the better signal when we have them; Deezer fans otherwise.
+  // Artist size tiers. Last.fm listeners are the better signal when we have them; Deezer fans otherwise.
+  const DEFAULT_AUDIENCE = { min_fans: 250, min_lastfm: 10000, tiers: [
+    { id: "underground", name: "Underground", about: "≈25k–100k monthly listeners", fans: 1000, lastfm: 40000 },
+    { id: "rising", name: "Rising", about: "≈100k–200k monthly listeners", fans: 2000, lastfm: 80000 },
+    { id: "breakout", name: "Breakout", about: "≈200k–350k monthly listeners", fans: 3500, lastfm: 150000 },
+    { id: "verge", name: "On the Verge", about: "≈350k–500k monthly listeners", fans: 6000, lastfm: 250000 },
+  ] };
+  const audience = () => (data.audience && data.audience.tiers ? data.audience : DEFAULT_AUDIENCE);
   function sizeOf(r) {
-    const a = data.audience || {};
-    const [v, lo, hi] = r.lastfm_listeners != null
-      ? [r.lastfm_listeners, a.emerging_min_lastfm ?? 10000, a.emerging_max_lastfm ?? 250000]
-      : [r.fans, a.emerging_min_fans ?? 250, a.emerging_max_fans ?? 8000];
+    const a = audience();
+    const useLastfm = r.lastfm_listeners != null;
+    const v = useLastfm ? r.lastfm_listeners : r.fans;
     if (v == null) return "unknown";
-    return v < lo ? "small" : v > hi ? "big" : "emerging";
+    if (v < (useLastfm ? a.min_lastfm : a.min_fans)) return "small";
+    for (const t of a.tiers) if (v <= (useLastfm ? t.lastfm : t.fans)) return t.id;
+    return "big";
   }
+  const isEmerging = (size) => audience().tiers.some((t) => t.id === size);
 
   function baseFiltered() {
     const q = state.q.trim().toLowerCase();
@@ -51,7 +60,7 @@
       inPeriod(r) &&
       (!state.type || r.type === state.type) &&
       (!state.covered || r.coverage > 0) &&
-      (!state.size || state.size === "all" || sizeOf(r) === state.size) &&
+      (!state.size || state.size === "all" || (state.size === "emerging" ? isEmerging(sizeOf(r)) : sizeOf(r) === state.size)) &&
       (!q || r.artist.toLowerCase().includes(q) || r.title.toLowerCase().includes(q))
     );
   }
@@ -110,8 +119,10 @@
       ...r.genres.map((g) => `<span class="tag main">${esc(g)}</span>`),
       ...r.subgenres.map((g) => `<span class="tag">${esc(g)}</span>`),
     ].join("");
+    const tier = audience().tiers.find((t) => t.id === sizeOf(r));
     const meta = [
       esc(r.type),
+      tier ? `<span class="tier" title="${esc(tier.about)}">${esc(tier.name)}</span>` : "",
       r.date_source === "review" ? `reviewed ${esc(fmtDate(dayOf(r)))}` : esc(fmtDate(dayOf(r))),
       r.lastfm_listeners != null ? `${fmtNum(r.lastfm_listeners)} Last.fm listeners` : r.fans != null ? `${fmtNum(r.fans)} Deezer fans` : "",
       r.label ? esc(r.label) : "",
@@ -142,8 +153,15 @@
     state.size = saved;
     const sCount = { all: preSize.length };
     preSize.forEach((r) => (sCount[sizeOf(r)] = (sCount[sizeOf(r)] || 0) + 1));
-    const sizes = [["emerging", "Emerging (≈25k–500k listeners)"], ["small", "Smaller"], ["big", "Bigger"], ["unknown", "Size unknown"], ["all", "All artists"]];
-    $("audience").innerHTML = sizes.map(([v, l]) => chip(l, v, sCount[v] || 0, state.size === v, "size")).join("");
+    sCount.emerging = audience().tiers.reduce((n, t) => n + (sCount[t.id] || 0), 0);
+    const tierChips = audience().tiers.map((t) =>
+      chip(t.name, t.id, sCount[t.id] || 0, state.size === t.id, "size").replace("<button ", `<button title="${esc(t.about)}" `)).join("");
+    $("audience").innerHTML =
+      chip("All emerging", "emerging", sCount.emerging, state.size === "emerging", "size") +
+      `<span class="sep"></span>` + tierChips + `<span class="sep"></span>` +
+      chip("All artists", "all", sCount.all, state.size === "all", "size");
+    const cur = audience().tiers.find((t) => t.id === state.size);
+    $("tierNote").textContent = cur ? `${cur.name}: ${cur.about} (estimated)` : state.size === "emerging" ? "All emerging: ≈25k–500k monthly listeners (estimated)" : "";
     const base = baseFiltered();
     // Genre chips with counts for the current period and filters.
     const gCount = {};
