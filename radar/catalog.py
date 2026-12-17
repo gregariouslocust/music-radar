@@ -7,6 +7,7 @@ All three are official public APIs that need no key:
 """
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 import net
@@ -156,6 +157,8 @@ def apple_chart(country: str = "us", limit: int = 100) -> list[dict]:
     url = f"https://rss.marketingtools.apple.com/api/v2/{country}/music/most-played/{limit}/albums.json"
     out = []
     for i, r in enumerate(net.get_json(url).get("feed", {}).get("results", [])):
+        if re.search(r"anniversary|remaster|reissue|greatest hits|best of|collection", r.get("name", ""), re.I):
+            continue  # an old album in a new edition is not new music
         art = r.get("artworkUrl100") or ""
         out.append({
             "artist": r.get("artistName", ""), "title": clean_title(r.get("name", "")),

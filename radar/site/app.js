@@ -97,7 +97,7 @@
     const meta = [a.type !== "Album" ? a.type : "", a.release_date ? `Out ${shortDate(a.release_date)}` : "", a.label, a.genres.slice(0, 2).join(", ")]
       .filter(Boolean).map(esc).join(" · ");
     const tags = (a.reissue ? `<span class="tag">Reissue</span>` : "") + (!a.on_streaming ? `<span class="tag">Not on Deezer or Apple yet</span>` : "");
-    const desc = a.description
+    const desc = a.description && !a.description.from_review
       ? `<p class="desc">${esc(a.description.text)}${a.description.url ? ` <a href="${esc(a.description.url)}" target="_blank" rel="noopener">${a.description.from_review ? esc(a.description.source) : esc(a.description.source)}</a>` : ""}</p>` : "";
     const scored = a.reviews.filter((r) => r.score != null).length;
     const verdict = a.score != null

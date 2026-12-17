@@ -93,7 +93,7 @@ def score_in_text(*texts: str) -> tuple[float, str] | None:
 
 
 def first_sentences(text: str, limit: int = 220) -> str:
-    text = re.sub(r"\s+", " ", text or "").strip()
+    text = re.sub(r"\s+", " ", text or "").strip().lstrip("\"'“” ")
     text = re.sub(r"\s*(?:The post .*? appeared first on .*|Continue reading.*|Read more.*|\[…\]|\[\.\.\.\])$", "", text).strip()
     if len(text) <= limit:
         return text
