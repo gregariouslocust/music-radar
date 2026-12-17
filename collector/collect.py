@@ -391,6 +391,9 @@ _NOT_ALBUM_REVIEW = re.compile(
 _REVIEW_CATS = re.compile(r"^(?:album reviews?|reviews?|ep reviews?|record reviews?|premature evaluation|album of the week)$", re.I)
 
 
+_NOT_AN_ALBUM = re.compile(r"\b(?:roundtable|discussion|interview|premiere|playlist|we missed|the year in|best albums|round-?up)\b", re.I)
+
+
 def looks_like_review(it: dict) -> bool:
     """Is a news-feed item an album review? (Most outlets mix reviews into their main feed.)"""
     title = it.get("title") or ""
@@ -663,6 +666,10 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
             d = date.fromisoformat(day if len(day) == 10 else f"{day[:4]}-01-01" if len(day) == 4 else f"{day}-01")
         except ValueError:
             d = today
+        # Features misread as albums ("Roundtable Discussion – A", interviews, playlists).
+        if _NOT_AN_ALBUM.search(f"{r['artist']} {r['title']}") or len(norm(r["title"])) < 2:
+            DROPPED.append(f"not an album: {r['artist']} - {r['title']}")
+            continue
         recent_review = any((x.get("published") or "")[:10] >= cutoff.isoformat() for x in r["reviews"])
         if d < cutoff and not recent_review:
             continue
