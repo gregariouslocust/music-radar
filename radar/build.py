@@ -43,7 +43,8 @@ MB_REFRESH_DAYS = 10      # MusicBrainz fills in late: re-read the newest days e
 REISSUE_DAYS = 180        # reviewed album released this long before the review = reissue
 CLASSIC_DAYS = 365        # ...and this long before = a look back at an old album: left out
 LIMITS = {"deezer_lookups": 2500, "apple_lookups": 120, "page_reads": 300, "wikipedia": 120, "lastfm": 1200}
-RUN_MINUTES = 22          # stop new lookups after this; the next run carries on
+RUN_MINUTES = 18          # stop new review/release lookups after this; the next run carries on
+ENRICH_MINUTES = 7        # then this long for genres, descriptions and listener numbers
 
 log_lines: list[str] = []
 
@@ -591,7 +592,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "site" / "data"))
     args = ap.parse_args()
     started = time.monotonic()
-    net.HARD_DEADLINE = started + (RUN_MINUTES + 10) * 60
+    net.HARD_DEADLINE = started + (RUN_MINUTES + ENRICH_MINUTES + 6) * 60
     today = now().date()
     status: list = []
     budget = Budget()
@@ -624,6 +625,7 @@ def main() -> None:
     keys.sort(key=lambda k: albums.data[k].get("release_date") or "", reverse=True)
     keys.sort(key=lambda k: (k not in reviewed, not albums.data[k].get("signals")))
     t0 = time.monotonic()
+    budget.deadline = max(budget.deadline, t0) + ENRICH_MINUTES * 60 if t0 > budget.deadline else budget.deadline + ENRICH_MINUTES * 60
     enrich(albums, keys, budget, taxonomy, today)
     add_descriptions(albums, [k for k in keys if k in reviewed or albums.data[k].get("signals")], budget)
     log(f"step enrich: {time.monotonic() - t0:.0f}s")
