@@ -237,7 +237,8 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
             return False
         last = r.get("enrich_checked_on")
         return not last or last <= retry_before
-    todo = [r for r in store.all() if due(r)]
+    # Only albums an outlet reviewed or picked: the site is built around reviews.
+    todo = [r for r in store.all() if due(r) and (not cfg.get("reviewed_only") or r["reviews"] or r.get("picks"))]
     # Reviewed and talked-about releases first, then the newest.
     todo.sort(key=lambda r: r.get("date") or "", reverse=True)
     todo.sort(key=lambda r: len(r["reviews"]) + len(r["buzz"]), reverse=True)

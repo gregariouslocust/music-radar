@@ -8,7 +8,8 @@
     "_new_releases": "Deezer has emptied its editorial new-release lists, so this is off.",
     "days_back": 7,
     "include_singles": false,
-    "max_lookups": 500
+    "max_lookups": 500,
+    "reviewed_only": true
   },
   "artist_genres": {
     "enabled": true,
@@ -16,13 +17,13 @@
   },
   "musicbrainz": {
     "enabled": true,
-    "days_back": 7,
-    "max_pages": 5,
+    "days_back": 2,
+    "max_pages": 1,
     "types": [
       "album",
       "ep"
     ],
-    "_comment": "New albums/EPs by release day. Shown under Newest once found on Apple Music or Deezer; Ranked shows only outlet coverage."
+    "_comment": "Small matching pool only; the site lists reviewed albums."
   },
   "feeds": [
     {
