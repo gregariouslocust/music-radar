@@ -1,13 +1,62 @@
 {
-  "generated_at": "2026-12-17T15:57:27+00:00",
-  "buzz_matches": 30,
+  "generated_at": "2026-12-17T16:28:21+00:00",
+  "buzz_matches": 25,
   "dropped_reviewed": [
+    "not an album: Pretty Lights - Concert 2026",
+    "not an album: Jesse Welles - Concert 2026 2",
+    "not an album: Galactic - Concert 2026",
+    "not an album: Interpol - Berlin Concert 2026",
+    "not an album: BALTHVS - Concert 2026",
+    "unconfirmed name: Temple Nightside Turn the Outside In - Cenotaph Severance",
+    "unconfirmed name: Alan Vega - Live at Maxs",
+    "unconfirmed name: Buddy Miller - Self Titled",
+    "unconfirmed name: Deathwards Don\u2019t Follow Convention - Realms of Sin",
+    "unconfirmed name: Ashe\u2019s Theatrical Nostalgia - Girl of Your Dreams",
+    "unconfirmed name: AD\u00c9LA Infiltrates the Pop A-list - PRIMA",
+    "unconfirmed name: The Body - Cel Genesis Whole Wide",
+    "unconfirmed name: Oso Oso Embrace Pop Songbook in - Exchange of Information",
+    "unconfirmed name: The Zolephants - March of",
+    "unconfirmed name: Matthew Shipp - William Parker 2026",
+    "unconfirmed name: HMLTD Launch a Vampiric Goth Opera - Fangs",
+    "unconfirmed name: Taylor Swift Reprises Schmaltz - The Encore",
+    "unconfirmed name: Beabadoobee Reconnects with Rock - Pylon",
+    "unconfirmed name: James Brandon - Lewis",
+    "not an album: Billy Strings - Concert 2026",
+    "unconfirmed name: Wishy - Natures Pill",
+    "unconfirmed name: Geese - Get Killed",
+    "unconfirmed name: Jack White Takes San Francisco With A Dynamic Double - Feature",
+    "unconfirmed name: Ohana Festival 2026 - Grooving in the Sun with Pearl Jam",
+    "unconfirmed name: Alt-Pop\u2019s SOFY Really Knows - How to Perform Magic",
+    "unconfirmed name: Ayanna Witter-Johnson - Roots",
+    "unconfirmed name: Carly Rae Jepsen Catches a Vibe - Day and Night",
+    "unconfirmed name: Brody Price - Leaf Miners",
+    "unconfirmed name: The Leaf - Body of Voices",
+    "unconfirmed name: Epitaphe Showcase Their Progressive Death Metal - III",
+    "unconfirmed name: AmericanaFest - 2026",
+    "unconfirmed name: Sova Beautifully - Alight!",
+    "unconfirmed name: Cor de Lux Explode - Year of the Horse",
+    "unconfirmed name: The Sick Man of Europe - Intermittent",
+    "unconfirmed name: Branford Marsalis - Dianne Reeves",
+    "unconfirmed name: Oasis\u2019 - Dont Look Back in Anger",
+    "unconfirmed name: Mastodon Find Blood in the Bone - Marrow Deep",
+    "unconfirmed name: Enneads Immerse Themselves in - Doom Jazz",
+    "unconfirmed name: Cold Court - Hands Up",
+    "unconfirmed name: The Flawless Vitality of Paris Paloma - The Fatal Flaw",
+    "unconfirmed name: Loudon Wainwright at - 80",
+    "unconfirmed name: The Fierce and the Dead - Regional",
+    "unconfirmed name: Henry Threadgill - Zooid Cut You",
+    "unconfirmed name: Tess Clare Becomes Her Own Permission - Diva 98",
+    "unconfirmed name: Mist and Raindrops Give Bayonne - Filters",
+    "unconfirmed name: Tedeschi Trucks Band - 2026",
+    "unconfirmed name: Dexys Midnight Runners Marry Disparate Cultures - LOVE",
+    "unconfirmed name: Beartooth Capture Aggression and Pop - Pure Ecstasy",
+    "unconfirmed name: Garage Flower - Indie Poo",
+    "unconfirmed name: \u2018A Strange Light From the - East",
+    "unconfirmed name: T\u00f6nky H\u00f6nk - The Ep",
+    "unconfirmed name: Lee Scratch Perry - Flashing Echo",
+    "unconfirmed name: Charli XCX - Music Fashion 2 2",
     "not an album: ONE LOVE ONE HEART - \u62dd\u5553 \u5927\u4eba\u306e\u5c11\u5e74\u305f\u3061\u3088 / \u904b\u547d\u97ff\u540c\u4f53",
     "not an album: \u738b\u83f2 - \u662f\u540d\u738b\u83f2",
-    "not an album: \u05d9\u05d5\u05d1\u05dc \u05e8\u05e4\u05d0\u05dc - 5 \u05e9\u05dc\u05d1\u05d9\u05dd \u05e9\u05dc \u05e4\u05e8\u05d9\u05d3\u05d4",
-    "not an album: Torcha - 6",
-    "not an album: Pharaoh Overlord - 7",
-    "not an album: Penelope Isles\u2019 New LP - 3",
     "not an album: Five we missed - A circumcision mass, a toy piano and a can of worms",
     "not an album: From the sublime to the meticulous - the year in classical recordings"
   ],
@@ -15,7 +64,14 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 177
+      "items": 119,
+      "busy_days": [
+        "2026-12-14",
+        "2026-12-13",
+        "2026-12-12",
+        "2026-12-11",
+        "2026-12-10"
+      ]
     },
     {
       "name": "Pitchfork",
@@ -48,11 +104,9 @@
     {
       "name": "musicOMH",
       "ok": true,
-      "page_reads": 15,
-      "page_hits": 15,
-      "items": 20,
-      "used": 20,
-      "scored": 15
+      "items": 0,
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Beats Per Minute",
@@ -60,45 +114,35 @@
       "page_reads": 15,
       "page_hits": 15,
       "items": 30,
-      "used": 30,
+      "used": 15,
       "scored": 0
     },
     {
       "name": "PopMatters",
-      "ok": true,
-      "page_reads": 15,
-      "page_hits": 15,
-      "skipped": [
-        "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
-        "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
-      ],
-      "items": 200,
-      "used": 198,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\""
     },
     {
       "name": "DIY",
       "ok": true,
-      "page_reads": 4,
-      "page_hits": 4,
       "items": 50,
-      "used": 50,
-      "scored": 4
+      "used": 46,
+      "scored": 0
     },
     {
       "name": "The Quietus",
       "ok": true,
-      "page_reads": 12,
-      "page_hits": 12,
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 32,
-      "used": 32,
+      "used": 21,
       "scored": 0
     },
     {
       "name": "The Guardian album reviews",
       "ok": true,
-      "page_reads": 11,
-      "page_hits": 11,
+      "page_reads": 10,
+      "page_hits": 10,
       "skipped": [
         "no artist/album: The month\u2019s best jazz album: Mongolia finds its first great jazz piano star in S <https://www.theguardian.com/music/2026/dec/04/shuteen-erdenebaatar-bright-folk-months-best-jazz-album>",
         "no artist/album: Cross Roads album review \u2013 delightful, and even surprising, transcriptions via a <https://www.theguardian.com/music/2026/dec/03/cross-roads-album-review-federico-colli>",
@@ -108,7 +152,7 @@
         "no artist/album: Is Lorenzo Senni\u2019s All Ages the year\u2019s wildest electronic album? <https://www.theguardian.com/music/2026/nov/19/lorenzo-senni-all-ages-review-warp-milan-producer>"
       ],
       "items": 20,
-      "used": 5,
+      "used": 4,
       "scored": 0
     },
     {
@@ -196,15 +240,15 @@
     },
     {
       "name": "Nialler9",
-      "ok": true,
-      "items": 20,
-      "used": 20,
-      "scored": 0
+      "ok": false,
+      "error": "The read operation timed out"
     },
     {
       "name": "Aquarium Drunkard",
-      "ok": false,
-      "error": "<urlopen error timed out>"
+      "ok": true,
+      "items": 15,
+      "used": 15,
+      "scored": 0
     },
     {
       "name": "Gorilla vs. Bear",
@@ -222,8 +266,10 @@
     },
     {
       "name": "Drowned in Sound",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Stereofox",
@@ -241,17 +287,13 @@
     },
     {
       "name": "HighClouds",
-      "ok": true,
-      "items": 8,
-      "used": 8,
-      "scored": 0
+      "ok": false,
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "name": "We All Want Someone to Shout For",
-      "ok": true,
-      "items": 10,
-      "used": 10,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 415: Unsupported Media Type | <html>\r\n<head><title>415 Unsupported Media Type</title></head>\r\n<body>\r\n<center><h1>415 Unsupported Media Type</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.inne"
     },
     {
       "name": "Indie Music Filter",
@@ -298,30 +340,30 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 3,
-      "used": 1,
+      "items": 0,
+      "used": 0,
       "upcoming": 0,
       "waiting": 30
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 269,
-      "used": 203,
+      "items": 40,
+      "used": 34,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": false,
-      "items": 1,
-      "used": 0,
+      "items": 6,
+      "used": 4,
       "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     },
     {
       "name": "Wikipedia descriptions",
       "ok": true,
       "items": 80,
-      "used": 8
+      "used": 11
     }
   ]
 }
