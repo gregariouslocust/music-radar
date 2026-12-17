@@ -27,12 +27,19 @@ class Blocked(Exception):
 
 
 _blocked: set[str] = set()
+HARD_DEADLINE: float | None = None  # monotonic time after which no request is made at all
+
+
+class OutOfTime(Exception):
+    pass
 
 
 def get(url: str, accept: str = "*/*", tries: int = 3, timeout: int = 25) -> bytes:
     host = urllib.parse.urlsplit(url).hostname or ""
     if host in _blocked:
         raise Blocked(host)
+    if HARD_DEADLINE and time.monotonic() > HARD_DEADLINE:
+        raise OutOfTime(host)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
     for attempt in range(tries):
         wait = PACE.get(host, DEFAULT_PACE) - (time.monotonic() - _last.get(host, 0))

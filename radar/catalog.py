@@ -172,7 +172,7 @@ def musicbrainz_day(day: date) -> list[dict]:
     out = []
     for page in range(5):  # the search API stops at 500 results
         data = net.get_json(MB, {"query": f'firstreleasedate:"{day.isoformat()}" AND (primarytype:album OR primarytype:ep)',
-                                 "fmt": "json", "limit": 100, "offset": page * 100}, tries=6)
+                                 "fmt": "json", "limit": 100, "offset": page * 100}, tries=4)
         groups = data.get("release-groups", [])
         for g in groups:
             if g.get("first-release-date") != day.isoformat():

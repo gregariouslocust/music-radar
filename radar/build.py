@@ -169,6 +169,7 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
     reviews = {u: r for u, r in reviews.items() if (r.get("date") or "9") >= cutoff.isoformat()[:10]}
     work: list[tuple[dict, dict]] = []
     for src in outlets.REVIEW_OUTLETS:
+        t0 = time.monotonic()
         st = {"outlet": src["name"], "feed": src["feed"], "ok": False}
         try:
             items = feed_items(src["feed"], src.get("pages", 1))
@@ -179,6 +180,7 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
             log(f"feed failed: {src['name']}: {exc!r}"[:200])
             continue
         status.append(st)
+        log(f"feed {src['name']}: {len(items)} items, {time.monotonic() - t0:.0f}s")
         for it in items:
             pub = it.get("published")
             if pub and pub < now() - timedelta(days=WINDOW_DAYS + 5):
@@ -234,7 +236,7 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
         page = {}
         if budget.take("page_reads"):
             try:
-                page = pages.read(net.get_text(url), src.get("score_pattern"), src.get("score_scale", 10))
+                page = pages.read(net.get_text(url, tries=1, timeout=15), src.get("score_pattern"), src.get("score_scale", 10))
             except Exception as exc:  # noqa: BLE001
                 page = {}
                 rec["page_error"] = repr(exc)[:120]
@@ -294,6 +296,7 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
             rec["reason"] = "album not identified"
     for name, c in counts.items():
         log(f"reviews {name}: {c}")
+    log(f"calls so far: {net.calls}")
     save("reviews.json", reviews)
     return reviews
 
@@ -307,10 +310,12 @@ def collect_releases(albums: Albums, budget: Budget, status: list, today: date) 
         back = (today - d).days
         if ds in days and back > MB_REFRESH_DAYS:
             continue
+        t0 = time.monotonic()
         try:
             days[ds] = catalog.musicbrainz_day(d)
         except Exception as exc:  # noqa: BLE001
             log(f"MusicBrainz {ds}: {exc!r}"[:160])
+        log(f"MusicBrainz {ds}: {len(days.get(ds, []))} releases, {time.monotonic() - t0:.0f}s")
     oldest = (today - timedelta(days=WINDOW_DAYS + 2)).isoformat()
     days = {d: v for d, v in days.items() if d >= oldest}
     save("mb_days.json", days)
@@ -543,6 +548,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "site" / "data"))
     args = ap.parse_args()
     started = time.monotonic()
+    net.HARD_DEADLINE = started + (RUN_MINUTES + 10) * 60
     today = now().date()
     status: list = []
     budget = Budget()
