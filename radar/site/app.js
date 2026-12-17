@@ -97,7 +97,7 @@
     const meta = [a.type !== "Album" ? a.type : "", a.release_date ? `Out ${shortDate(a.release_date)}` : "", a.label, a.genres.slice(0, 2).join(", ")]
       .filter(Boolean).map(esc).join(" · ");
     const tags = (a.reissue ? `<span class="tag">Reissue</span>` : "") + (!a.on_streaming ? `<span class="tag">Not on Deezer or Apple yet</span>` : "");
-    const desc = a.description && !a.description.from_review
+    const desc = a.description
       ? `<p class="desc">${esc(a.description.text)}${a.description.url ? ` <a href="${esc(a.description.url)}" target="_blank" rel="noopener">${a.description.from_review ? esc(a.description.source) : esc(a.description.source)}</a>` : ""}</p>` : "";
     const scored = a.reviews.filter((r) => r.score != null).length;
     const verdict = a.score != null
@@ -107,7 +107,7 @@
     const reviews = a.reviews.length ? `<ul class="reviews">${a.reviews.slice().sort((x, y) => (y.score ?? -1) - (x.score ?? -1)).map((r) => `
       <li><span class="outlet">${esc(r.outlet)}</span>
         <span class="rscore ${r.score == null ? "none" : ""}">${r.raw ? esc(r.raw.replace(/\.0\//, "/")) : "–"}</span>
-        <span class="q">${r.badge ? `<span class="pick">${esc(r.badge)}</span>` : ""}${esc(r.quote || "")}</span>
+        <span class="q">${r.badge ? `<span class="pick">${esc(r.badge)}</span>` : ""}${a.description && a.description.from_review && a.description.url === r.url ? "" : esc(r.quote || "")}</span>
         <a class="read" href="${esc(r.url)}" target="_blank" rel="noopener">Read ↗</a></li>`).join("")}</ul>` : "";
     const blogs = a.blogs.length ? `<p class="also">Also covered by ${dedupe(a.blogs).map((b) => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.outlet)}</a>`).join(", ")}</p>` : "";
     const term = q(`${a.artist} ${a.title}`);
