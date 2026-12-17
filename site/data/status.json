@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:02:17+00:00",
+  "generated_at": "2026-12-17T01:22:20+00:00",
   "buzz_matches": 7,
   "sources": [
     {
@@ -104,21 +104,22 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 22,
-      "used": 7,
+      "items": 0,
+      "used": 0,
       "waiting": 15
     },
     {
-      "name": "Deezer (covers, dates, audience)",
+      "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 0,
-      "used": 0
+      "items": 35,
+      "used": 0,
+      "apple_covers": 3
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 2,
-      "used": 2
+      "items": 0,
+      "used": 0
     }
   ]
 }
