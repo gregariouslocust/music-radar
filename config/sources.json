@@ -116,7 +116,8 @@
       "weight": 1.3,
       "trust_headline": true,
       "score_pattern": "\"starRating\"\\s*:\\s*([1-5])\\b",
-      "score_scale": 5
+      "score_scale": 5,
+      "slug_lookup": true
     },
     {
       "name": "Alternative Press reviews",

@@ -240,6 +240,8 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
     def due(r):
         if r.get("cover_source") == "review" and not r.get("art_rechecked"):
             return True  # look once for real album art to replace a review-page image
+        if not r.get("cover") and not r.get("deezer_checked"):
+            return True  # never searched on Deezer yet: look for album art now
         if r.get("cover") and r.get("deezer_checked") and r.get("cover_source") != "review":
             return False
         last = r.get("enrich_checked_on")
@@ -398,7 +400,7 @@ _NOT_ALBUM_REVIEW = re.compile(
 _REVIEW_CATS = re.compile(r"^(?:album reviews?|reviews?|ep reviews?|record reviews?|premature evaluation|album of the week)$", re.I)
 
 
-_NOT_AN_ALBUM = re.compile(r"\b(?:roundtable|discussion|interview|premiere|playlist|we missed|the year in|best albums|round-?up|concert \d{4})\b", re.I)
+_NOT_AN_ALBUM = re.compile(r"\b(?:roundtable|discussion|interview|premiere|playlist|we missed|the year in|best albums|round-?up|concert \d{4}|month[’']s best|year[’']s best|grand theft auto)\b", re.I)
 
 
 def looks_like_review(it: dict) -> bool:
@@ -468,7 +470,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             if not pair and src.get("slug_lookup") and it["link"]:
                 # Headlines like "Fontaines D.C. Make Dystopian Rock...": the URL slug names artist + album.
                 slug = re.sub(r"-\d{5,}$", "", it["link"].rstrip("/").rsplit("/", 1)[-1])
-                slug = re.sub(r"-(?:album-)?review$", "", slug).replace("-", " ")
+                slug = re.split(r"-(?:album-)?review(?:-|$)|-(?:months|years)-best-", slug)[0].replace("-", " ")
                 slug = re.sub(r"\b(?:album|review|new|lp)\b", " ", slug)
                 pair = pair_from_slug(slug, it["title"])
             if not pair:
@@ -703,7 +705,8 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
         except ValueError:
             d = today
         # Features misread as albums ("Roundtable Discussion – A", interviews, playlists).
-        if _NOT_AN_ALBUM.search(f"{r['artist']} {r['title']}") or not norm(r["title"]):
+        if _NOT_AN_ALBUM.search(f"{r['artist']} {r['title']}") or not norm(r["title"]) \
+                or len(r["artist"].split()) > 7 or len(r["title"].split()) > 14:  # a sentence, not a name
             DROPPED.append(f"not an album: {r['artist']} - {r['title']}")
             continue
         # Names read from a URL slug are guesses: show them only once a store confirms the album exists.
