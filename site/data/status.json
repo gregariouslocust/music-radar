@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T06:22:53+00:00",
+  "generated_at": "2026-12-17T06:42:10+00:00",
   "buzz_matches": 20,
   "dropped_reviewed": [],
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 84,
+      "items": 182,
       "busy_days": [
-        "2026-12-11"
+        "2026-12-15"
       ]
     },
     {
@@ -28,15 +28,9 @@
       "ok": true,
       "page_reads": 7,
       "page_hits": 7,
-      "skipped": [
-        "no artist/album: Dominic Fike Might Be Growing Up, But He\u2019s Angsty as Ever <https://www.rollingstone.com/music/music-album-reviews/dominic-fike-how-to-quit-smoking-review-1235651962/>",
-        "no artist/album: On the New Queens of the Stone Age album, Josh Homme Picks Up the Pieces <https://www.rollingstone.com/music/music-album-reviews/queens-of-the-stone-age-perfecth-review-1235637835/>",
-        "no artist/album: Rachel Chinouriri: An Indie-Pop Leading Light Gets Very Real <https://www.rollingstone.com/music/music-album-reviews/rachel-chinouriri-i-think-i-spoke-too-soon-album-review-1235637822/>",
-        "no artist/album: Fontaines D.C. Make Dystopian Rock That Hits Just Right for Dark Times <https://www.rollingstone.com/music/music-album-reviews/fontaines-d-c-dopamine-chamber-album-review-1235637810/>"
-      ],
       "items": 10,
-      "used": 3,
-      "scored": 0
+      "used": 7,
+      "scored": 2
     },
     {
       "name": "NME",
@@ -198,7 +192,7 @@
     {
       "name": "HighClouds",
       "ok": false,
-      "error": "HTTP Error 415: Unsupported Media Type | "
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "name": "We All Want Someone to Shout For",
@@ -258,17 +252,16 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": false,
-      "items": 31,
+      "items": 35,
       "used": 0,
       "apple_covers": 18,
-      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;6a6c3817&#46;1797488272&#46;c25d003\n<P>https&#58;&#47;&#47;errors&#4"
+      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;6a6c3817&#46;1797489465&#46;ca4fc41\n<P>https&#58;&#47;&#47;errors&#4"
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": false,
-      "items": 3,
-      "used": 2,
-      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
+      "ok": true,
+      "items": 14,
+      "used": 11
     }
   ]
 }
