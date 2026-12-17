@@ -104,3 +104,18 @@ footer { color: var(--soft); font-size: 12px; padding-top: 24px; padding-bottom:
 }
 .following { color: var(--soft); font-size: 13px; }
 #updated { display: block; font-size: 12px; margin-top: 4px; }
+.board { list-style: none; margin: 8px 0 0; padding: 0; }
+.boardrow { display: grid; grid-template-columns: 36px 72px 1fr auto; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.rank { font: 700 26px/1 var(--serif); color: var(--accent); text-align: right; padding-top: 6px; }
+.cover.tiny { width: 72px; }
+.who h3 { margin: 0; font: 600 19px/1.2 var(--serif); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: 12px; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 9px; color: var(--ink); }
+.chip b { font-weight: 600; }
+.chip:hover { border-color: var(--ink); }
+.reviews:empty { display: none; }
+@media (max-width: 640px) {
+  .boardrow { grid-template-columns: 24px 56px 1fr; }
+  .boardrow .scorebox { grid-column: 3; justify-self: start; }
+  .cover.tiny { width: 56px; }
+}

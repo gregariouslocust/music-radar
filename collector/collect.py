@@ -382,6 +382,26 @@ def match_known(store: Store, text: str) -> dict | None:
     return best
 
 
+_REVIEW_WORD = re.compile(r"\breview(?:ed)?\b|^\s*(?:album|ep|lp)\s+review|premature evaluation", re.I)
+_NOT_ALBUM_REVIEW = re.compile(
+    r"\b(?:live|gig|concert|show|tour|festival|track|song|single|film|movie|book|tv|series|game|theatre|theater|musical|"
+    r"opera|podcast|documentary|memoir|year in review|in review|reviews? of the year|review round-?up|reissue|box set)\b", re.I)
+_REVIEW_CATS = re.compile(r"^(?:album reviews?|reviews?|ep reviews?|record reviews?|premature evaluation|album of the week)$", re.I)
+
+
+def looks_like_review(it: dict) -> bool:
+    """Is a news-feed item an album review? (Most outlets mix reviews into their main feed.)"""
+    title = it.get("title") or ""
+    cats = it.get("categories") or []
+    by_cat = any(_REVIEW_CATS.match(c.strip()) for c in cats)
+    by_title = bool(_REVIEW_WORD.search(title))
+    if not (by_cat or by_title):
+        return False
+    if _NOT_ALBUM_REVIEW.search(title) or any(re.search(r"\b(?:live|concert|film|tv|book|game)", c, re.I) for c in cats):
+        return False
+    return True
+
+
 def collect_feed(store: Store, src: dict, news: list, status: list, items: list[dict] | None = None,
                  read_pages: bool = False, page_budget: int = 15) -> None:
     entry = {"name": src["name"], "ok": True}
@@ -395,7 +415,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
     known_urls = {x["url"]: x for r in store.all() for x in r["reviews"]} if read_pages else {}
     for it in items:
         published = (it["published"] or datetime.now(timezone.utc)).replace(microsecond=0).isoformat()
-        if src["kind"] != "review":
+        if src["kind"] != "review" and not looks_like_review(it):
             news.append({"source": src["name"], "url": it["link"], "title": it["title"], "published": published,
                          "text": norm(it["title"] + " " + it["summary"]), "tags": it["categories"], "genre": src.get("genre")})
             used += 1
@@ -436,7 +456,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             r["date"], r["date_source"] = published[:10], "review"
         score = (page["score"], page["raw"]) if page and page.get("score") is not None else extract_score(it["title"], it["summary"])
         add_once(r["reviews"], {
-            "source": src["name"],
+            "source": src.get("outlet", src["name"]),
             "url": it["link"],
             "published": published,
             "score": score[0] if score else None,

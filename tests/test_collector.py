@@ -225,3 +225,12 @@ def test_outlet_headlines_and_coverage():
         assert names == ["Pitchfork", "Stereogum"]
     finally:
         collect.OUTLETS.clear()
+
+
+def test_looks_like_review():
+    f = collect.looks_like_review
+    assert f({"title": "King Gizzard and the Lizard Wizard: Entropy review \u2013 wild ride", "categories": []})
+    assert f({"title": "Big Thief \u2013 Double Infinity", "categories": ["Album Review"]})
+    assert not f({"title": "Olivia Rodrigo live review \u2013 Wembley", "categories": []})
+    assert not f({"title": "Wicked: For Good review \u2013 a musical", "categories": []})
+    assert not f({"title": "Artist announces new album", "categories": ["News"]})

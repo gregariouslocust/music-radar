@@ -6,57 +6,51 @@
   <title>Music Radar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
       <a class="logo" href="#">Music Radar</a>
-      <p class="dek">Every new album, day by day, with a critic score, the big outlets' reviews, and links to listen. <span id="updated"></span></p>
+      <p class="dek">Every album reviewed by the major music outlets, day by day, and a weekly scoreboard of all their reviews. <span id="updated"></span></p>
       <nav class="tabs" id="tabs">
-        <button data-tab="out">Out now</button>
-        <button data-tab="soon">Coming soon</button>
+        <button data-tab="daily">Daily reviews</button>
+        <button data-tab="weekly">Weekly scoreboard</button>
       </nav>
     </div>
   </header>
 
-  <section class="controls wrap" id="outControls">
-    <div class="row">
-      <span class="label">When</span>
-      <div class="seg" id="period">
-        <button data-v="today">Today</button>
-        <button data-v="week">This week</button>
-        <button data-v="month">This month</button>
-        <button data-v="quarter">3 months</button>
+  <section class="controls wrap">
+    <div class="row" id="daysRow">
+      <span class="label">Show</span>
+      <div class="seg" id="days">
+        <button data-v="1">Today</button>
+        <button data-v="3">3 days</button>
+        <button data-v="7">7 days</button>
+        <button data-v="14">14 days</button>
       </div>
     </div>
-    <div class="row">
-      <span class="label">Sort</span>
-      <div class="seg" id="sort">
-        <button data-v="date">By release day</button>
-        <button data-v="top">Top score</button>
-        <button data-v="covered">Most covered</button>
-      </div>
-      <span class="label right">Show</span>
-      <div class="seg" id="show">
-        <button data-v="all">All releases</button>
-        <button data-v="reviewed">Reviewed only</button>
+    <div class="row" id="weekRow" hidden>
+      <span class="label">Week</span>
+      <div class="seg" id="week">
+        <button data-v="0">This week</button>
+        <button data-v="1">Last week</button>
+        <button data-v="2">2 weeks ago</button>
+        <button data-v="3">3 weeks ago</button>
       </div>
     </div>
     <div class="row"><span class="label">Genre</span><div class="pills" id="genres"></div></div>
-    <div class="row" id="subRow" hidden><span class="label"></span><div class="pills small" id="subgenres"></div></div>
   </section>
 
   <main class="wrap">
     <p class="summary" id="summary"></p>
     <ol class="albums" id="list"></ol>
-    <button class="more" id="more" hidden>Show more</button>
   </main>
 
   <footer class="wrap">
-    <p>Release dates come from MusicBrainz, Apple Music and Deezer. The score is a weighted average of critics' scores (out of 100), gently pulled toward the middle when only one outlet has scored an album. Every review links to the original piece.</p>
+    <p>The score is a weighted average of the outlets' own scores, converted to 100 and gently pulled toward the middle when only one outlet has scored an album. Reviews without a number still count and are listed. Every review links to the original piece.</p>
     <p class="following" id="following"></p>
   </footer>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
