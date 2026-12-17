@@ -1,0 +1,10 @@
+name: debug
+on:
+  push:
+    branches: [debug-outlets]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python debug.py
