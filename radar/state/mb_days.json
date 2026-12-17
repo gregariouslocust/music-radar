@@ -1371,9 +1371,9 @@
 },
 {
 "artist": "Wayne Stevenson",
-"caa_cover": null,
+"caa_cover": "https://coverartarchive.org/release/6a4fa1c1-937e-4743-bdad-d5b7710e2ce6/46813458605-500.jpg",
 "listens": 0,
-"mbid": "fd93a7e5-87fa-4eb2-b15b-cbc530013362",
+"mbid": "3c4b2166-2182-4f30-9597-eecc3dd79f94",
 "release_date": "2026-11-12",
 "tags": [],
 "title": "Architectural Focus",
@@ -4240,18 +4240,11 @@
 },
 {
 "artist": "Ghandrx",
-"caa_cover": "https://coverartarchive.org/release/8427819b-c1aa-4d94-ac96-5fcfbdad10fa/46999787338-500.jpg",
+"caa_cover": null,
 "listens": 0,
-"mbid": "4e2041d1-0209-4a60-8dc6-8a4f9239e159",
+"mbid": "53d174d1-735e-47ce-84a8-b6c3b92cbce4",
 "release_date": "2026-11-13",
-"tags": [
-"alternative r&b",
-"bedroom pop",
-"contemporary r&b",
-"hip hop",
-"trap",
-"underground hip hop"
-],
+"tags": [],
 "title": "BEDROOM",
 "type": "Album"
 },
@@ -7812,9 +7805,9 @@
 },
 {
 "artist": "Serpent",
-"caa_cover": "https://coverartarchive.org/release/84335d55-1e87-42aa-a195-5d5183e85f39/46244975196-500.jpg",
+"caa_cover": null,
 "listens": 0,
-"mbid": "d638391d-0ef7-4127-bb08-5cbe101b4452",
+"mbid": "7b6f480b-7bdf-4748-9efd-c0bfce977949",
 "release_date": "2026-11-13",
 "tags": [],
 "title": "The Pit and the Pendulum",
@@ -15571,6 +15564,16 @@
 "tags": [],
 "title": "マリオカートDS",
 "type": "Album"
+},
+{
+"artist": "Apollo & Esoterix",
+"caa_cover": null,
+"listens": 0,
+"mbid": "0d1387f7-7d4f-488b-83ea-fba8efc5c777",
+"release_date": "2026-11-19",
+"tags": [],
+"title": "Change My Mind",
+"type": "EP"
 }
 ],
 "2026-11-20": [
@@ -17662,9 +17665,9 @@
 },
 {
 "artist": "Gary Brunton",
-"caa_cover": "https://coverartarchive.org/release/8c18fa3d-b342-4d15-8eb1-68ebaab65b65/46767611648-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/2f41f091-b9e2-4fb5-baae-81f0fa05a6fa/46767435482-500.jpg",
 "listens": 0,
-"mbid": "11df751e-1f62-4f73-8130-5c4f607708a6",
+"mbid": "a3bfa9bd-bd38-498c-9694-687ef3dea6d8",
 "release_date": "2026-11-20",
 "tags": [
 "jazz"
@@ -19239,9 +19242,9 @@
 },
 {
 "artist": "Matthew Barber",
-"caa_cover": null,
+"caa_cover": "https://coverartarchive.org/release/3c363b5d-87f5-40bc-96fd-2411bd10a80b/46805124936-500.jpg",
 "listens": 0,
-"mbid": "9ca2cfdb-c0d4-4231-bcfb-fab6d577eaa5",
+"mbid": "47961cd5-b3d5-41df-8b9f-a4b0d4e17223",
 "release_date": "2026-11-20",
 "tags": [],
 "title": "Find The Time",
@@ -21337,7 +21340,7 @@
 },
 {
 "artist": "The Foreshadowing",
-"caa_cover": "https://coverartarchive.org/release/f18ba1d8-5066-4712-917e-e8707fd1a913/46102557393-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/c4f4a92f-5a22-42f8-b33c-2496bd7e06b3/46769764178-500.jpg",
 "listens": 0,
 "mbid": "09a8129d-f62a-4dbe-a366-d4069575ec33",
 "release_date": "2026-11-20",
@@ -26457,7 +26460,7 @@
 "artist": "SONIXUS",
 "caa_cover": null,
 "listens": 0,
-"mbid": "405cd36c-83f4-4df3-ac3b-ce31b0b24089",
+"mbid": "4f6820ca-e2d3-4530-9045-af961d1cb3a0",
 "release_date": "2026-11-25",
 "tags": [],
 "title": "Locked Groove Underground",
@@ -27835,9 +27838,9 @@
 },
 {
 "artist": "Sambucha",
-"caa_cover": "https://coverartarchive.org/release/1f52884a-c823-4db7-8c0c-e95fd2e2f9a7/46917777941-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/b254b38a-d401-4590-879a-0b39fafeb545/46830830833-500.jpg",
 "listens": 0,
-"mbid": "b262ba4c-0c7c-428b-b1b3-1eef93d8d105",
+"mbid": "71868d72-f3a1-4525-a58f-c01b7e5d43ce",
 "release_date": "2026-11-26",
 "tags": [],
 "title": "A Pretty Cool Christmas",
@@ -34124,9 +34127,9 @@
 },
 {
 "artist": "L.X.O.1000",
-"caa_cover": "https://coverartarchive.org/release/57ed2ad3-07bf-431c-a332-191775374320/46837490201-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/9936b353-5c97-438a-bc0d-ee9adf1988e9/46837434816-500.jpg",
 "listens": 0,
-"mbid": "39477926-354a-415a-9ff7-bffec60ecad0",
+"mbid": "8831156b-a10c-4277-a704-31fee447c7bb",
 "release_date": "2026-11-28",
 "tags": [],
 "title": "Sapin Sous Tension",
@@ -39428,13 +39431,13 @@
 },
 {
 "artist": "ASC & Aural Imbalance",
-"caa_cover": "https://coverartarchive.org/release/561972d5-0800-4e3f-8ea6-86e4e946b072/46901083528-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/7dbea3db-4f02-45a5-b0e1-d10819d8499b/46903739223-500.jpg",
 "listens": 0,
-"mbid": "b36f2ae9-8056-4787-9940-f97f8ae8ca9f",
+"mbid": "3924bfa6-f235-42f9-ad9c-b2b8248e2b49",
 "release_date": "2026-12-04",
 "tags": [],
 "title": "Static Motion",
-"type": "EP"
+"type": "Album"
 },
 {
 "artist": "ATRIP",
@@ -40857,7 +40860,7 @@
 "artist": "frog friend jams",
 "caa_cover": null,
 "listens": 0,
-"mbid": "4cdb1bc1-5748-46c0-a020-0a2ae1e7fe96",
+"mbid": "9a84ef19-625e-4123-9ac2-339aa7445560",
 "release_date": "2026-12-04",
 "tags": [],
 "title": "bleeds real blood: the ost",
@@ -46048,9 +46051,9 @@
 },
 {
 "artist": "Helpers Street Boys",
-"caa_cover": "https://coverartarchive.org/release/1869de17-8aad-4e74-8c8f-2302c0451701/46901660306-500.jpg",
+"caa_cover": null,
 "listens": 0,
-"mbid": "d720bf6c-9681-4412-8015-9b5baf963038",
+"mbid": "3f8d84d5-a4bc-4fb3-a2b8-733418c78d4a",
 "release_date": "2026-12-06",
 "tags": [],
 "title": "I Seed It That Way (Tous nos plus grands classiques)",
@@ -47219,9 +47222,9 @@
 },
 {
 "artist": "ONDA ANDAR",
-"caa_cover": null,
+"caa_cover": "https://coverartarchive.org/release/caef07e7-62bf-4ddc-a45b-1db4ebe7bdbc/46915644988-500.jpg",
 "listens": 0,
-"mbid": "1edd4a47-4db1-4d40-b3ba-e6bef05bb340",
+"mbid": "3bece429-2576-454a-ab34-85cdcdf957f8",
 "release_date": "2026-12-08",
 "tags": [],
 "title": "wonderland33",
@@ -50116,7 +50119,7 @@
 },
 {
 "artist": "Grafvitnir",
-"caa_cover": "https://coverartarchive.org/release/38714453-1ae8-4c02-bc28-a799af8d7723/46947932640-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/e6e7283c-c1c3-4623-9be8-37e5b6f51802/46947912587-500.jpg",
 "listens": 0,
 "mbid": "3603558b-e6a9-4f05-91ac-f460e4a18dee",
 "release_date": "2026-12-11",
@@ -50961,7 +50964,7 @@
 },
 {
 "artist": "NΩX",
-"caa_cover": "https://coverartarchive.org/release/9f28ce40-9c69-4632-beef-902abb8834e7/46948977484-500.jpg",
+"caa_cover": "https://coverartarchive.org/release/c7dcb2bc-e738-482a-9122-8e00e220f823/46627185222-500.jpg",
 "listens": 0,
 "mbid": "5e49d570-b640-470a-80e1-a3986c0847bb",
 "release_date": "2026-12-11",
@@ -51950,6 +51953,33 @@
 "release_date": "2026-12-11",
 "tags": [],
 "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』オリジナル・サウンドトラック",
+"type": "Album"
+},
+{
+"artist": "Cristoph",
+"caa_cover": "https://coverartarchive.org/release/7ba14a18-ab53-413f-aa30-584607797bdc/47001159929-500.jpg",
+"listens": 0,
+"mbid": "0288504e-8ef9-4dba-8f24-c33472ff1f75",
+"release_date": "2026-12-11",
+"tags": [
+"dance",
+"electro",
+"house",
+"techno"
+],
+"title": "FaCet, Vol. 6",
+"type": "EP"
+},
+{
+"artist": "Tomasz Bednarczyk",
+"caa_cover": "https://coverartarchive.org/release/df90e027-c8e6-4476-a9a9-33658a836e79/47001087724-500.jpg",
+"listens": 0,
+"mbid": "9bd6d40c-5534-4eec-90f2-b0a6b733e536",
+"release_date": "2026-12-11",
+"tags": [
+"ambient"
+],
+"title": "AMBIENT 2",
 "type": "Album"
 }
 ],
@@ -54136,6 +54166,16 @@
 "tags": [],
 "title": "Me Then / Who I am",
 "type": "Album"
+},
+{
+"artist": "Dryptonite",
+"caa_cover": "https://coverartarchive.org/release/363b631e-dd31-4317-8ab0-b74dcd0b1e3e/47001086997-500.jpg",
+"listens": 0,
+"mbid": "a5955839-8229-4d59-9d84-a013ade3bee0",
+"release_date": "2026-12-16",
+"tags": [],
+"title": "Dryptonite",
+"type": "EP"
 }
 ],
 "2026-12-17": [
@@ -54328,6 +54368,40 @@
 "tags": [],
 "title": "MIR4CLEN 7",
 "type": "EP"
+},
+{
+"artist": "360noscoper",
+"caa_cover": "https://coverartarchive.org/release/56a08b7b-b44e-43cb-a3e8-1f9a82cfd86a/47001109141-500.jpg",
+"listens": 0,
+"mbid": "561c9e5f-aaf8-4fcf-993c-c4238e910cca",
+"release_date": "2026-12-17",
+"tags": [
+"electronic",
+"house",
+"techno"
+],
+"title": "360noscoper",
+"type": "Album"
+},
+{
+"artist": "Haftbefehl",
+"caa_cover": "https://coverartarchive.org/release/28b86919-a1eb-48c1-88a4-1523c930f197/47001189073-500.jpg",
+"listens": 0,
+"mbid": "a639dd40-cea8-41ea-a294-f8e2c339f861",
+"release_date": "2026-12-17",
+"tags": [],
+"title": "Gottlos",
+"type": "Album"
+},
+{
+"artist": "Haftbefehl",
+"caa_cover": "https://coverartarchive.org/release/2b69c82d-8093-40ea-baf7-f8fb30da2ff5/47001206664-500.jpg",
+"listens": 0,
+"mbid": "48a10900-744b-4d86-a8e2-9e4f0c13fcd9",
+"release_date": "2026-12-17",
+"tags": [],
+"title": "Licht",
+"type": "Album"
 }
 ]
 }

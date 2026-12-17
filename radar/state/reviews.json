@@ -90,7 +90,7 @@
 "outlet": "Americana UK",
 "quote": "Slow-paced and serene songs for a Texas-based songwriter with a guest appearance from Will Oldham. There’s joy, and there’s melancholy. And although there’s plenty of the latter in Nicole Hale’s music, beyond the surface you can [...]",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://americana-uk.com/nicole-hale-there-is-a-place",
 "weight": 0.9
 },
@@ -535,7 +535,7 @@
 "outlet": "Beats Per Minute",
 "quote": "Ivan Pavlovich has a figure he keeps coming back to, and it is worth sitting with for a second. Rockstar’s vice president of music says there are over 800 in Grand Theft Auto VI right now.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://beatsperminute.com/album-review-various-artists-grand-theft-auto-vi-the-album/",
 "weight": 1.0
 },
@@ -617,7 +617,7 @@
 "outlet": "Bandcamp Daily",
 "quote": "Dope bars, steady beats, kickback vibes: The New York hip-hop mainstays never miss. Read full story on the Bandcamp Daily .",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review",
 "weight": 0.8
 },
@@ -688,7 +688,7 @@
 "outlet": "Bandcamp Daily",
 "quote": "Analog Africa celebrates the shape-shifting grooves—and indomitable spirit—of Johannesburg's townships under apartheid. Read full story on the Bandcamp Daily .",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review",
 "weight": 0.8
 },
@@ -2351,7 +2351,7 @@
 "outlet": "The Quietus",
 "quote": "The trashy hedonism of the Kirkwood, Missouri, singer-songwriter marks a refreshing and invigorating break from the clean girls and high school plastics dominating the current pop scene, finds Kate French-Morris Who is the worst man in…",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://thequietus.com/quietus-reviews/album-of-the-week/slayyyter-worst-man-in-america-review/",
 "weight": 1.1
 },
@@ -2382,7 +2382,7 @@
 "outlet": "The Quietus",
 "quote": "Crys Cole Testing The Waters Originally conceived as a 2023 radio commission from Germany’s WDR 3, the new album from the Berlin-based Canadian sound artist rewards deep engagement from its listeners Testing the Waters by crys cole Crys…",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://thequietus.com/quietus-reviews/crys-cole-testing-the-waters-review/",
 "weight": 1.1
 },
@@ -2872,6 +2872,19 @@
 "url": "https://www.angrymetalguy.com/papangu-celestial-things-you-might-have-missed-2026/",
 "weight": 0.9
 },
+"https://www.angrymetalguy.com/parius-alchestronomy-review/": {
+"album": "parius::alchestronomy",
+"date": "2026-12-17T20:37:56+00:00",
+"headline": "Parius – Alchestronomy Review",
+"how": "headline",
+"outlet": "Angry Metal Guy",
+"quote": "Parius got quite the beating from AMG (maybe El Cuervo was having a shit day) on their last record, The Signal Heard Throughout Space .",
+"raw": "4.0/5",
+"score": 80.0,
+"tries": 1,
+"url": "https://www.angrymetalguy.com/parius-alchestronomy-review/",
+"weight": 0.9
+},
 "https://www.angrymetalguy.com/retained-surgical-instrument-constantly-dripping-ooze-things-you-might-have-missed-2026/": {
 "date": "2026-12-10T12:52:11+00:00",
 "headline": "Retained Surgical Instrument – Constantly Dripping Ooze [Things You Might Have Missed 2026]",
@@ -2913,7 +2926,7 @@
 "raw": "4.0/5",
 "reason": "album not identified",
 "score": 80.0,
-"tries": 2,
+"tries": 3,
 "url": "https://www.angrymetalguy.com/szivilizs-totatanzer-review/",
 "weight": 0.9
 },
@@ -3605,7 +3618,7 @@
 "outlet": "PopMatters",
 "quote": "Buddy Miller is a remarkable collaborator, and his new solo album comes loaded with guest stars. He makes it all sound so easy that it’s possible to miss just how good it is.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/buddy-miller-self-titled",
 "weight": 1.0
 },
@@ -3778,7 +3791,7 @@
 "outlet": "PopMatters",
 "quote": "On A World of Wounds , Fabian Almazan stretches solo piano with electronics and the voices of climate activists and Miami residents, and the risk pays off.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/fabian-almazan-world-of-wound",
 "weight": 1.0
 },
@@ -4054,7 +4067,7 @@
 "outlet": "PopMatters",
 "quote": "Eye Communication captures Marianne Faithfull's October 1983 Washington, DC show, the first live release from her US tour, with \"Broken English\" and \"Guilt\".",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/marianne-faithfull-eye-communication",
 "weight": 1.0
 },
@@ -4299,7 +4312,7 @@
 "outlet": "PopMatters",
 "quote": "On Whole Wide World , the Body and Cel Genesis take their distortion further, make the drums heavier, push the electronics harder, and see what survives.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/the-body-cel-genesis-whole-wide",
 "weight": 1.0
 },
@@ -4331,7 +4344,7 @@
 "outlet": "PopMatters",
 "quote": "March of the Zolephants is so many things: a party record, surf rock at its finest, and refreshingly and unpretentiously experimental.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/the-zolephants-march-of",
 "weight": 1.0
 },
@@ -4450,7 +4463,7 @@
 "outlet": "PopMatters",
 "quote": "Revisiting Mermaid Avenue through 16 unreleased demos and alternate takes, a Woody Guthrie collaboration that proves to be far more than a tribute.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/woody-guthrie-mermaid-avenue",
 "weight": 1.0
 },
@@ -4697,7 +4710,7 @@
 "outlet": "The Guardian",
 "quote": "Federico Colli (Chandos) Tatyana Nikolayeva’s reimagining of Peter and the Wolf is the standout surprise in this collection of reimagined music that also includes fun, finger-shredding moments from Peer Gynt",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.theguardian.com/music/2026/dec/03/cross-roads-album-review-federico-colli",
 "weight": 1.3
 },
@@ -4802,7 +4815,7 @@
 "outlet": "The Guardian",
 "quote": "Lott/Johnson (Hyperion) We lost a truly singular talent with the death of Dame Felicity Lott earlier this year. This box-set brings together some of the British soprano’s finest recordings",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.theguardian.com/music/2026/nov/19/flottiana-album-review-dame-felicity-lott",
 "weight": 1.3
 },
@@ -4845,7 +4858,7 @@
 "outlet": "The Guardian",
 "quote": "(Atlantic) Justice bring some 80s nostalgia but this compilation of new material from music’s A-list – from Dua Lipa to Travis Scott and a host of Latin talent – stays at the cutting edge",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.theguardian.com/music/2026/nov/25/grand-theft-auto-vi-the-album-review",
 "weight": 1.3
 },
@@ -4855,7 +4868,7 @@
 "outlet": "The Guardian",
 "quote": "Laura van der Heijden/Jâms Coleman (Chandos) The piano-cello duo explore the consoling beauty of works by Franck, Fauré and Mel Bonis, with a welcome rediscovery among the highlights",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.theguardian.com/music/2026/nov/26/lumiere-album-review-laura-van-der-heijden-jams-coleman",
 "weight": 1.3
 },
@@ -4876,7 +4889,7 @@
 "outlet": "The Guardian",
 "quote": "(Last Night from Glasgow) Russo’s latest album Pe Unde Trece Dorul, roughly translated as Where Longing Goes, is full of surprises – and shows what a fantastically versatile singer she is",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.theguardian.com/music/2026/nov/27/the-months-best-folk-album-lizabett-russo-pe-unde-trece-dorul-review",
 "weight": 1.3
 },
