@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T03:09:15+00:00",
-  "buzz_matches": 20,
+  "generated_at": "2026-12-17T03:47:44+00:00",
+  "buzz_matches": 21,
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 31
+      "items": 185
     },
     {
       "name": "Pitchfork",
@@ -111,10 +111,8 @@
     },
     {
       "name": "Nialler9",
-      "ok": true,
-      "items": 20,
-      "used": 20,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
     },
     {
       "name": "Aquarium Drunkard",
@@ -199,17 +197,17 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 20,
-      "used": 5,
-      "upcoming": 2,
+      "items": 0,
+      "used": 0,
+      "upcoming": 0,
       "waiting": 30
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 62,
-      "used": 41,
-      "apple_covers": 2
+      "items": 195,
+      "used": 138,
+      "apple_covers": 7
     },
     {
       "name": "MusicBrainz artist genres",
