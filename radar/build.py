@@ -352,8 +352,8 @@ def collect_charts(albums: Albums, status: list, today: date) -> None:
             continue
         status.append({"source": f"{name} chart", "ok": True, "items": len(rows)})
         for r in rows:
-            rd = r.get("release_date")
-            if not rd or (today - date.fromisoformat(rd[:10])).days > WINDOW_DAYS:
+            rd = r.get("release_date") or ""
+            if len(rd) < 10 or (today - date.fromisoformat(rd[:10])).days > WINDOW_DAYS:
                 continue
             pos = r.pop("chart_pos")
             k = albums.add(r, date_from="store", confirmed=True)
