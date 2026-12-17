@@ -119,3 +119,6 @@ footer { color: var(--soft); font-size: 12px; padding-top: 24px; padding-bottom:
   .boardrow .scorebox { grid-column: 3; justify-self: start; }
   .cover.tiny { width: 56px; }
 }
+.wu { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+.chip.wu { color: var(--soft); }
+.reissue { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .04em; background: var(--rule); color: var(--ink); border-radius: 3px; padding: 1px 5px; }

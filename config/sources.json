@@ -17,13 +17,13 @@
   },
   "musicbrainz": {
     "enabled": true,
-    "days_back": 2,
-    "max_pages": 1,
+    "days_back": 7,
+    "max_pages": 3,
     "types": [
       "album",
       "ep"
     ],
-    "_comment": "Small matching pool only; the site lists reviewed albums."
+    "_comment": "Matching pool so blog write-ups can be tied to real albums."
   },
   "feeds": [
     {

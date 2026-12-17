@@ -49,6 +49,7 @@ def describe(exc: Exception) -> str:
     return text[:400]
 
 
+LOOK_BACK = re.compile(r"\b(sunday review|album from the past|in-depth look at a significant album)", re.I)
 RETROSPECTIVE = re.compile(r"\b(sunday review|album from the past|in-depth look at a significant album|classic album|revisit(?:s|ing)? (?:the|their|his|her)|years? later|turns \d+|at \d+:)", re.I)
 
 
@@ -238,7 +239,7 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
         last = r.get("enrich_checked_on")
         return not last or last <= retry_before
     # Only albums an outlet reviewed or picked: the site is built around reviews.
-    todo = [r for r in store.all() if due(r) and (not cfg.get("reviewed_only") or r["reviews"] or r.get("picks"))]
+    todo = [r for r in store.all() if due(r) and (not cfg.get("reviewed_only") or r["reviews"] or r.get("picks") or r["buzz"])]
     # Reviewed and talked-about releases first, then the newest.
     todo.sort(key=lambda r: r.get("date") or "", reverse=True)
     todo.sort(key=lambda r: len(r["reviews"]) + len(r["buzz"]), reverse=True)
@@ -422,7 +423,8 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             used += 1
             continue
 
-        if RETROSPECTIVE.search(it["title"] + " " + it["summary"][:400]):
+        if LOOK_BACK.search(it["title"] + " " + it["summary"][:400]):
+            entry.setdefault("skipped", []).append(f"retrospective: {it['title'][:80]}")
             continue  # a look back at an old album, not a new release
         if it["link"] in known_urls and known_urls[it["link"]].get("checked") and known_urls[it["link"]].get("image_tried", True):
             if not known_urls[it["link"]].get("blurb"):
@@ -453,6 +455,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             known = match_known(store, it["title"])
             pair = (known["artist"], known["title"]) if known else split_headline(it["title"])
             if not pair:
+                entry.setdefault("skipped", []).append(f"no artist/album: {it['title'][:80]}")
                 continue
             artist, title = pair
         r = store.upsert(artist, title, date=None, first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
@@ -550,6 +553,7 @@ def collect_picks(store: Store, src: dict, status: list, items: list[dict] | Non
     status.append(entry)
 
 
+DROPPED: list[str] = []  # reviewed albums left off the site, and why (see status.json)
 OUTLETS: dict[str, str] = {}  # feed name -> outlet name, for the outlets the site follows
 
 
@@ -653,17 +657,21 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
             d = date.fromisoformat(day if len(day) == 10 else f"{day[:4]}-01-01" if len(day) == 4 else f"{day}-01")
         except ValueError:
             d = today
-        if d < cutoff:
+        recent_review = any((x.get("published") or "")[:10] >= cutoff.isoformat() for x in r["reviews"])
+        if d < cutoff and not recent_review:
             continue
         noted = r["tags"] or r["reviews"] or r["buzz"]
         if not noted and d < cutoff_unnoted:
             continue
-        if r["reviews"] and all(RETROSPECTIVE.search(x.get("blurb") or "") for x in r["reviews"]) and not r.get("musicbrainz_id"):
+        if r["reviews"] and all(LOOK_BACK.search(x.get("blurb") or "") for x in r["reviews"]) and not r.get("musicbrainz_id"):
+            DROPPED.append(f"look-back review: {r['artist']} - {r['title']}")
             continue
+        if r["reviews"] and all(RETROSPECTIVE.search(x.get("blurb") or "") for x in r["reviews"]):
+            r["reissue"] = True
         first_review = min((x.get("published") or "9999")[:10] for x in r["reviews"]) if r["reviews"] else None
         if first_review and r.get("date_source") == "release" and r.get("date") and len(r["date"]) == 10 \
                 and r["date"] < (date.fromisoformat(first_review) - timedelta(days=365)).isoformat():
-            continue  # reviewed long after release: a reissue or retrospective
+            r["reissue"] = True  # reviewed long after release: show it, marked as a reissue
         if not r.get("date_source"):
             r["date_source"] = "release" if r.get("musicbrainz_id") else "review"
         # Keep only coverage from the outlets the site follows; skip anything none of them covered.
@@ -728,7 +736,7 @@ def main() -> None:
         "upcoming": upcoming_list(globals().get("_PENDING") or (json.loads(PENDING.read_text()) if PENDING.exists() else {}), date.today()),
         "releases": releases,
     }, separators=(",", ":"), ensure_ascii=False))
-    STATUS.write_text(json.dumps({"generated_at": now_iso(), "buzz_matches": buzz_hits, "sources": status}, indent=2))
+    STATUS.write_text(json.dumps({"generated_at": now_iso(), "buzz_matches": buzz_hits, "dropped_reviewed": DROPPED[:200], "sources": status}, indent=2))
     ok = sum(1 for s in status if s["ok"])
     print(f"{len(releases)} releases saved; {ok}/{len(status)} sources OK; {buzz_hits} buzz matches")
     for s in status:

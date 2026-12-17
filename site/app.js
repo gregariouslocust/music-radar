@@ -46,14 +46,18 @@
     for (const p of r.picks || []) {
       if (!list.some((x) => x.url === p.url)) list.push({ source: p.outlet, url: p.url, published: p.published || r.first_seen, pick: p });
     }
+    // Blog and news write-ups from the outlets we follow count too, without a score.
+    for (const b of r.buzz || []) {
+      if (!list.some((x) => x.url === b.url)) list.push({ source: b.source, url: b.url, published: b.published, writeup: b.title });
+    }
     for (const x of list) x.outlet = (r.outlets || []).find((o) => o.url === x.url)?.name || x.source;
     return list.sort((a, b) => (a.published || "").localeCompare(b.published || ""));
   }
   const scoreClass = (s) => (s == null ? "none" : s >= 80 ? "high" : s >= 65 ? "mid" : "low");
   function scoreBox(r, revs) {
     const n = revs.filter((x) => x.score != null).length;
-    if (r.score == null) return `<div class="scorebox none"><b>–</b><span>${revs.length} review${revs.length === 1 ? "" : "s"}</span></div>`;
-    return `<div class="scorebox ${scoreClass(r.score)}" title="Average of ${n} critic score${n === 1 ? "" : "s"}, out of 100"><b>${Math.round(r.score)}</b><span>${revs.length} review${revs.length === 1 ? "" : "s"}</span></div>`;
+    if (r.score == null) return `<div class="scorebox none"><b>–</b><span>${revs.length} outlet${revs.length === 1 ? "" : "s"}</span></div>`;
+    return `<div class="scorebox ${scoreClass(r.score)}" title="Average of ${n} critic score${n === 1 ? "" : "s"}, out of 100"><b>${Math.round(r.score)}</b><span>${revs.length} outlet${revs.length === 1 ? "" : "s"}</span></div>`;
   }
   const pickTag = (x) => (x.pick ? `<span class="pick">${esc(x.pick.badge)}</span> ` : "");
 
@@ -73,7 +77,7 @@
     ];
     return `<div class="links">${out.map(([n, u]) => ext(u, n)).join("")}${ext(`https://www.albumoftheyear.org/search/?q=${q}`, "Album of the Year")}</div>`;
   }
-  const meta = (r) => [esc(r.type || "Album"), r.date && r.date_source === "release" ? `released ${esc(fmtDay(r.date))}` : "",
+  const meta = (r) => [esc(r.type || "Album") + (r.reissue ? ' <span class="reissue">Reissue</span>' : ""), r.date && r.date_source === "release" ? `released ${esc(fmtDay(r.date))}` : "",
     ...(r.genres || []).slice(0, 2).map(esc)].filter(Boolean).join(" · ");
 
   // ---- daily ------------------------------------------------------------------
@@ -81,8 +85,8 @@
     const revs = reviewsOf(r);
     const today = revs.filter((x) => reviewDay(x) === day);
     const other = revs.filter((x) => reviewDay(x) !== day);
-    const rows = today.map((x) => `<li><span class="outlet">${esc(x.outlet)}</span><span class="rscore">${x.raw ? esc(x.raw) : ""}</span>` +
-      `<span class="q">${pickTag(x)}${x.blurb ? "“" + esc(x.blurb) + "”" : ""}</span>${ext(x.url, "Read review")}</li>`).join("");
+    const rows = today.map((x) => `<li><span class="outlet">${esc(x.outlet)}</span><span class="rscore">${x.raw ? esc(x.raw) : x.writeup ? '<span class="wu">Write-up</span>' : ""}</span>` +
+      `<span class="q">${pickTag(x)}${x.blurb ? "“" + esc(x.blurb) + "”" : x.writeup ? esc(x.writeup) : ""}</span>${ext(x.url, x.writeup ? "Read" : "Read review")}</li>`).join("");
     const earlier = other.length ? `<p class="also">Also reviewed by ${other.map((x) => ext(x.url, esc(x.outlet) + (x.raw ? ` (${esc(x.raw)})` : ""))).join(", ")}</p>` : "";
     return `<li class="album">${cover(r)}<div class="body">
       <div class="head"><div><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><p class="meta">${meta(r)}</p></div>${scoreBox(r, revs)}</div>
@@ -99,11 +103,11 @@
     }
     const order = Object.keys(byDay).sort().reverse();
     const total = order.reduce((n, d) => n + byDay[d].length, 0);
-    $("summary").textContent = total ? `${total} album review${total === 1 ? "" : "s"} in the last ${days} days` : "No album reviews in this range yet.";
+    $("summary").textContent = total ? `${total} album${total === 1 ? "" : "s"} reviewed or written up in the last ${days} days` : "No album reviews in this range yet.";
     let html = "";
     for (const d of order) {
       const list = byDay[d].sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-      html += `<li class="dayhead"><h2>${esc(dayHeading(d))}</h2><span>${list.length} album${list.length === 1 ? "" : "s"} reviewed</span></li>`;
+      html += `<li class="dayhead"><h2>${esc(dayHeading(d))}</h2><span>${list.length} album${list.length === 1 ? "" : "s"}</span></li>`;
       html += list.map((r) => dailyCard(r, d)).join("");
     }
     $("list").className = "albums";
@@ -116,11 +120,11 @@
     const list = pool.filter((r) => reviewsOf(r).some((x) => { const d = reviewDay(x); return d >= start && d <= end; }));
     list.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || reviewsOf(b).length - reviewsOf(a).length);
     $("summary").textContent = `${fmtDay(start, { month: "long", day: "numeric" })} – ${fmtDay(end, { month: "long", day: "numeric" })} · ` +
-      (list.length ? `${list.length} album${list.length === 1 ? "" : "s"} reviewed, ranked by average critic score` : "no album reviews yet");
+      (list.length ? `${list.length} album${list.length === 1 ? "" : "s"} covered, ranked by average critic score, then number of outlets` : "no album reviews yet");
     $("list").className = "board";
     $("list").innerHTML = list.map((r, i) => {
       const revs = reviewsOf(r);
-      const chips = revs.map((x) => ext(x.url, `<b>${esc(x.outlet)}</b>${x.raw ? " " + esc(x.raw) : ""}${x.pick ? " ★" : ""}`, "chip")).join("");
+      const chips = revs.map((x) => ext(x.url, `<b>${esc(x.outlet)}</b>${x.raw ? " " + esc(x.raw) : ""}${x.pick ? " ★" : ""}`, x.writeup ? "chip wu" : "chip")).join("");
       return `<li class="boardrow">
         <div class="rank">${i + 1}</div>${cover(r, "tiny")}
         <div class="who"><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><div class="chips">${chips}</div>${listen(r)}</div>
