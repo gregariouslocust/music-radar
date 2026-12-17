@@ -1,0 +1,423 @@
+{
+ "generated_at": "2026-12-17T18:58:18.995007+00:00",
+ "seconds": 1842,
+ "albums": 163,
+ "reviewed": 138,
+ "with_cover": 149,
+ "budget": {
+  "deezer_lookups": 343,
+  "apple_lookups": 120,
+  "page_reads": 300,
+  "wikipedia": 0,
+  "lastfm": 0
+ },
+ "calls": {
+  "pitchfork.com": 37,
+  "www.theguardian.com": 17,
+  "www.rollingstone.com": 13,
+  "www.nme.com": 12,
+  "www.stereogum.com": 3,
+  "www.clashmusic.com": 10,
+  "thequietus.com": 24,
+  "diymag.com": 4,
+  "beatsperminute.com": 30,
+  "www.popmatters.com": 5,
+  "www.angrymetalguy.com": 13,
+  "www.rapreviews.com": 5,
+  "americana-uk.com": 8,
+  "www.musicomh.com": 20,
+  "atwoodmagazine.com": 2,
+  "daily.bandcamp.com": 14,
+  "api.deezer.com": 661,
+  "itunes.apple.com": 63,
+  "stereogum.com": 16,
+  "rss.marketingtools.apple.com": 2,
+  "musicbrainz.org": 225,
+  "www.thefader.com": 1,
+  "www.factmag.com": 1,
+  "www.billboard.com": 1,
+  "www.udiscovermusic.com": 1,
+  "www.nialler9.com": 1,
+  "aquariumdrunkard.com": 1,
+  "www.gorillavsbear.net": 1,
+  "www.obscuresound.com": 1,
+  "drownedinsound.substack.com": 1,
+  "www.stereofox.com": 1,
+  "newmusicbuff.com": 1,
+  "highclouds.org": 1,
+  "weallwantsomeone.org": 1,
+  "www.indiemusicfilter.com": 1,
+  "xlr8r.com": 1
+ },
+ "failures": {
+  "www.popmatters.com": 5,
+  "musicbrainz.org": 34,
+  "highclouds.org": 1,
+  "weallwantsomeone.org": 1
+ },
+ "sources": [
+  {
+   "outlet": "Pitchfork",
+   "feed": "https://pitchfork.com/feed/feed-album-reviews/rss",
+   "ok": true,
+   "items": 30
+  },
+  {
+   "outlet": "Pitchfork",
+   "feed": "https://pitchfork.com/feed/reviews/best/albums/rss",
+   "ok": true,
+   "items": 30
+  },
+  {
+   "outlet": "The Guardian",
+   "feed": "https://www.theguardian.com/music+tone/albumreview/rss",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "outlet": "Rolling Stone",
+   "feed": "https://www.rollingstone.com/music/music-album-reviews/feed/",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "outlet": "NME",
+   "feed": "https://www.nme.com/reviews/album/feed",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "outlet": "Stereogum",
+   "feed": "https://www.stereogum.com/category/album-of-the-week/feed/",
+   "ok": true,
+   "items": 40
+  },
+  {
+   "outlet": "Stereogum",
+   "feed": "https://www.stereogum.com/category/reviews/premature-evaluation/feed/",
+   "ok": true,
+   "items": 40
+  },
+  {
+   "outlet": "Clash",
+   "feed": "https://www.clashmusic.com/reviews/feed/",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "outlet": "The Quietus",
+   "feed": "https://thequietus.com/feed",
+   "ok": true,
+   "items": 64
+  },
+  {
+   "outlet": "DIY",
+   "feed": "https://diymag.com/feed",
+   "ok": true,
+   "items": 50
+  },
+  {
+   "outlet": "Beats Per Minute",
+   "feed": "https://beatsperminute.com/category/reviews/album-reviews/feed/",
+   "ok": true,
+   "items": 60
+  },
+  {
+   "outlet": "PopMatters",
+   "feed": "https://www.popmatters.com/category/music-reviews/feed",
+   "ok": false,
+   "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+   "outlet": "Angry Metal Guy",
+   "feed": "https://www.angrymetalguy.com/feed/",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "outlet": "RapReviews",
+   "feed": "https://www.rapreviews.com/feed/",
+   "ok": true,
+   "items": 6
+  },
+  {
+   "outlet": "Americana UK",
+   "feed": "https://americana-uk.com/category/reviews/feed",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "outlet": "musicOMH",
+   "feed": "https://www.musicomh.com/reviews/albums/feed",
+   "ok": true,
+   "items": 0
+  },
+  {
+   "outlet": "Atwood Magazine",
+   "feed": "https://atwoodmagazine.com/feed/",
+   "ok": true,
+   "items": 15
+  },
+  {
+   "outlet": "Bandcamp Daily",
+   "feed": "https://daily.bandcamp.com/feed",
+   "ok": true,
+   "items": 39
+  },
+  {
+   "source": "Apple Music US chart",
+   "ok": true,
+   "items": 100
+  },
+  {
+   "source": "Apple Music UK chart",
+   "ok": true,
+   "items": 100
+  },
+  {
+   "source": "Deezer chart",
+   "ok": true,
+   "items": 100
+  },
+  {
+   "source": "MusicBrainz",
+   "ok": true,
+   "releases": 176
+  },
+  {
+   "blog": "NME",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "blog": "The FADER",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "blog": "FACT",
+   "ok": true,
+   "items": 30
+  },
+  {
+   "blog": "The Guardian Music Blog",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "blog": "Rolling Stone",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "blog": "Billboard",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "blog": "Pitchfork",
+   "ok": true,
+   "items": 30
+  },
+  {
+   "blog": "uDiscover Music",
+   "ok": true,
+   "items": 100
+  },
+  {
+   "blog": "Stereogum",
+   "ok": true,
+   "items": 40
+  },
+  {
+   "blog": "Nialler9",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "blog": "Aquarium Drunkard",
+   "ok": true,
+   "items": 15
+  },
+  {
+   "blog": "Gorilla vs. Bear",
+   "ok": true,
+   "items": 35
+  },
+  {
+   "blog": "Obscure Sound",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "blog": "Drowned in Sound",
+   "ok": true,
+   "items": 20
+  },
+  {
+   "blog": "Stereofox",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "blog": "New Music Buff",
+   "ok": true,
+   "items": 10
+  },
+  {
+   "blog": "HighClouds",
+   "ok": false,
+   "error": "<HTTPError 415: 'Unsupported Media Type'>"
+  },
+  {
+   "blog": "We All Want Someone to Shout For",
+   "ok": false,
+   "error": "<HTTPError 415: 'Unsupported Media Type'>"
+  },
+  {
+   "blog": "Indie Music Filter",
+   "ok": true,
+   "items": 16
+  },
+  {
+   "blog": "Atwood Magazine",
+   "ok": true,
+   "items": 15
+  },
+  {
+   "blog": "Bandcamp Daily",
+   "ok": true,
+   "items": 39
+  },
+  {
+   "blog": "The Quietus",
+   "ok": true,
+   "items": 32
+  },
+  {
+   "blog": "DIY",
+   "ok": true,
+   "items": 50
+  },
+  {
+   "blog": "XLR8R",
+   "ok": true,
+   "items": 10
+  }
+ ],
+ "log": [
+  "feed Pitchfork: 30 items, 2s",
+  "feed Pitchfork: 30 items, 1s",
+  "feed The Guardian: 20 items, 0s",
+  "feed Rolling Stone: 20 items, 1s",
+  "feed NME: 10 items, 0s",
+  "feed Stereogum: 40 items, 0s",
+  "feed Stereogum: 40 items, 0s",
+  "feed Clash: 10 items, 0s",
+  "feed The Quietus: 64 items, 2s",
+  "feed DIY: 50 items, 2s",
+  "feed Beats Per Minute: 60 items, 2s",
+  "feed failed: PopMatters: <HTTPError 403: 'Forbidden'>",
+  "feed Angry Metal Guy: 20 items, 1s",
+  "feed RapReviews: 6 items, 1s",
+  "feed Americana UK: 10 items, 1s",
+  "feed musicOMH: 0 items, 0s",
+  "feed Atwood Magazine: 15 items, 1s",
+  "feed Bandcamp Daily: 39 items, 0s",
+  "seeding 296 reviews from the previous site",
+  "reviews Pitchfork: {'new': 34, 'matched': 34, 'skipped': 0, 'unconfirmed': 5}",
+  "reviews The Guardian: {'new': 20, 'matched': 11, 'skipped': 5, 'unconfirmed': 3}",
+  "reviews Rolling Stone: {'new': 10, 'matched': 9, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews NME: {'new': 10, 'matched': 10, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Stereogum: {'new': 18, 'matched': 8, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Clash: {'new': 10, 'matched': 9, 'skipped': 1, 'unconfirmed': 1}",
+  "reviews The Quietus: {'new': 64, 'matched': 20, 'skipped': 43, 'unconfirmed': 3}",
+  "reviews DIY: {'new': 50, 'matched': 2, 'skipped': 48, 'unconfirmed': 0}",
+  "reviews Beats Per Minute: {'new': 30, 'matched': 30, 'skipped': 0, 'unconfirmed': 1}",
+  "reviews Angry Metal Guy: {'new': 20, 'matched': 11, 'skipped': 9, 'unconfirmed': 1}",
+  "reviews RapReviews: {'new': 6, 'matched': 4, 'skipped': 2, 'unconfirmed': 0}",
+  "reviews Americana UK: {'new': 10, 'matched': 7, 'skipped': 3, 'unconfirmed': 1}",
+  "reviews Atwood Magazine: {'new': 15, 'matched': 0, 'skipped': 15, 'unconfirmed': 0}",
+  "reviews Bandcamp Daily: {'new': 39, 'matched': 12, 'skipped': 27, 'unconfirmed': 2}",
+  "reviews musicOMH: {'new': 20, 'matched': 17, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews PopMatters: {'new': 153, 'matched': 101, 'skipped': 0, 'unconfirmed': 0}",
+  "calls so far: {'pitchfork.com': 36, 'www.theguardian.com': 16, 'www.rollingstone.com': 12, 'www.nme.com': 11, 'www.stereogum.com': 2, 'www.clashmusic.com': 10, 'thequietus.com': 23, 'diymag.com': 3, 'beatsperminute.com': 30, 'www.popmatters.com': 5, 'www.angrymetalguy.com': 13, 'www.rapreviews.com': 5, 'americana-uk.com': 8, 'www.musicomh.com': 20, 'atwoodmagazine.com': 1, 'daily.bandcamp.com': 13, 'api.deezer.com': 660, 'itunes.apple.com': 63, 'stereogum.com': 16}",
+  "step reviews: 413s",
+  "step charts: 2s",
+  "MusicBrainz 2026-12-17: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-17: 0 releases, 39s",
+  "MusicBrainz 2026-12-16: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-16: 0 releases, 52s",
+  "MusicBrainz 2026-12-15: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-15: 0 releases, 33s",
+  "MusicBrainz 2026-12-14: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-14: 0 releases, 34s",
+  "MusicBrainz 2026-12-13: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-13: 0 releases, 36s",
+  "MusicBrainz 2026-12-12: 15 releases, 12s",
+  "MusicBrainz 2026-12-11: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-11: 0 releases, 32s",
+  "MusicBrainz 2026-12-10: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-10: 0 releases, 33s",
+  "MusicBrainz 2026-12-09: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-09: 0 releases, 39s",
+  "MusicBrainz 2026-12-08: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-08: 0 releases, 33s",
+  "MusicBrainz 2026-12-07: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-07: 0 releases, 68s",
+  "MusicBrainz 2026-12-06: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-06: 0 releases, 33s",
+  "MusicBrainz 2026-12-05: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-05: 0 releases, 41s",
+  "MusicBrainz 2026-12-04: 161 releases, 71s",
+  "MusicBrainz 2026-12-03: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-03: 0 releases, 33s",
+  "MusicBrainz 2026-12-02: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-02: 0 releases, 33s",
+  "MusicBrainz 2026-12-01: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-01: 0 releases, 41s",
+  "MusicBrainz 2026-11-30: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-30: 0 releases, 33s",
+  "MusicBrainz 2026-11-29: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-29: 0 releases, 34s",
+  "MusicBrainz 2026-11-28: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-28: 0 releases, 34s",
+  "MusicBrainz 2026-11-27: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-27: 0 releases, 33s",
+  "MusicBrainz 2026-11-26: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-26: 0 releases, 68s",
+  "MusicBrainz 2026-11-25: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-25: 0 releases, 36s",
+  "MusicBrainz 2026-11-24: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-24: 0 releases, 33s",
+  "MusicBrainz 2026-11-23: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-23: 0 releases, 41s",
+  "MusicBrainz 2026-11-22: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-22: 0 releases, 58s",
+  "MusicBrainz 2026-11-21: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-21: 0 releases, 33s",
+  "MusicBrainz 2026-11-20: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-20: 0 releases, 41s",
+  "MusicBrainz 2026-11-19: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-19: 0 releases, 33s",
+  "MusicBrainz 2026-11-18: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-18: 0 releases, 68s",
+  "MusicBrainz 2026-11-17: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-17: 0 releases, 36s",
+  "MusicBrainz 2026-11-16: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-16: 0 releases, 26s",
+  "MusicBrainz 2026-11-15: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-15: 0 releases, 34s",
+  "MusicBrainz 2026-11-14: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-14: 0 releases, 42s",
+  "MusicBrainz 2026-11-13: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-13: 0 releases, 33s",
+  "MusicBrainz 2026-11-12: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-11-12: 0 releases, 41s",
+  "releases: time limit reached at 2026-12-12; the next run carries on",
+  "releases: 176 from MusicBrainz, 0 confirmed in a store",
+  "step releases: 1417s",
+  "step enrich: 0s"
+ ],
+ "lastfm": false
+}
