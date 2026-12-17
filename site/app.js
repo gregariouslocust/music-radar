@@ -143,7 +143,7 @@
     if (state.tab === "soon") return renderSoon();
 
     // Ranked shows only what critics or blogs backed; Newest shows every playable release.
-    const pool = data.releases.filter((r) => playable(r) && inPeriod(r) && outletsOf(r).length);
+    const pool = data.releases.filter((r) => playable(r) && inPeriod(r) && (state.order !== "ranked" || outletsOf(r).length));
     const sized = pool.filter(outletOk);
 
     const gCount = {};
@@ -175,7 +175,7 @@
 
     const when = { today: "today", week: "this week", month: "this month", quarter: "in the last 3 months" }[state.period];
     $("summary").textContent = list.length
-      ? `${list.length} release${list.length === 1 ? "" : "s"} ${when}${state.order === "ranked" ? ", ranked by how many outlets cover them" : ", newest first"}`
+      ? `${list.length} release${list.length === 1 ? "" : "s"} ${when}${state.order === "ranked" ? ", ranked by how many outlets cover them" : ", every new album and EP, newest first"}`
       : `Nothing ${when} matches these filters yet. Try a longer time range or another outlet.`;
     $("list").className = "ranked";
     $("list").innerHTML = list.slice(0, state.shown).map(row).join("");

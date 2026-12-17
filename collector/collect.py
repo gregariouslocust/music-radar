@@ -339,7 +339,8 @@ def collect_musicbrainz(store: Store, cfg: dict, status: list) -> None:
         found = musicbrainz.recent_release_groups(cfg.get("days_back", 3), cfg.get("max_pages", 5), cfg.get("types"))
         for rel in found:
             store.upsert(rel["artist"], rel["title"], type=rel["type"], date=rel["date"], tags=rel["tags"], musicbrainz_id=rel["musicbrainz_id"])
-        status.append({"name": "MusicBrainz", "ok": True, "items": len(found)})
+        failed = getattr(musicbrainz.recent_release_groups, "failed_days", [])
+        status.append({"name": "MusicBrainz", "ok": True, "items": len(found), **({"busy_days": failed} if failed else {})})
     except Exception as exc:  # keep going if one source fails
         status.append({"name": "MusicBrainz", "ok": False, "error": describe(exc)})
 
@@ -646,8 +647,9 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
         r["buzz"] = [x for x in r["buzz"] if outlet_of(x.get("source", ""))]
         r["picks"] = [x for x in r.get("picks", []) if x.get("outlet") and (not OUTLETS or x["outlet"] in OUTLETS.values())]
         r["outlets"] = outlet_list(r)
-        if not r["outlets"]:
-            continue
+        if not r["outlets"] and not (r.get("musicbrainz_id") and r.get("date_source", "release") == "release"
+                                     and (r.get("deezer_url") or r.get("apple_url"))):
+            continue  # not covered by a followed outlet, and not a confirmed new release on a store
         hint = (r.get("hints") or [None])[0]
         r["genres"], r["subgenres"] = taxonomy.classify(r["tags"], hint)
         r["score"] = our_score(r["reviews"])

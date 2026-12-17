@@ -45,16 +45,22 @@ def recent_release_groups(days_back: int = 3, max_pages: int = 8, types: list[st
     type_q = " OR ".join(f"primarytype:{t}" for t in types)
     pages = max(1, min(max_pages, 5))  # the search API stops at 500 results
     out: list[dict] = []
+    failed: list[str] = []
     for back in range(days_back + 1):
         day = (today - timedelta(days=back)).isoformat()
         for page in range(pages):
-            data = _get({"query": f'firstreleasedate:"{day}" AND ({type_q})', "fmt": "json", "limit": 100, "offset": page * 100})
+            try:
+                data = _get({"query": f'firstreleasedate:"{day}" AND ({type_q})', "fmt": "json", "limit": 100, "offset": page * 100})
+            except Exception:
+                failed.append(day)  # one busy day shouldn't lose the others
+                break
             groups = data.get("release-groups", [])
             # The search also matches releases dated only by year: keep exact days.
             out.extend(to_release(g) for g in groups if g.get("first-release-date") == day)
             time.sleep(2)
             if len(groups) < 100:
                 break
+    recent_release_groups.failed_days = failed
     return [r for r in out if r]
 
 

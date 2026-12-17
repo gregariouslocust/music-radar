@@ -16,13 +16,13 @@
   },
   "musicbrainz": {
     "enabled": true,
-    "days_back": 3,
-    "max_pages": 2,
+    "days_back": 7,
+    "max_pages": 5,
     "types": [
       "album",
       "ep"
     ],
-    "_comment": "Used only as a matching pool (so a blog mention can be tied to a real release); MusicBrainz-only releases are not shown."
+    "_comment": "New albums/EPs by release day. Shown under Newest once found on Apple Music or Deezer; Ranked shows only outlet coverage."
   },
   "feeds": [
     {
