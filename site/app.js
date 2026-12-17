@@ -88,7 +88,7 @@
       const src = r.description_url ? ` <cite>${ext(r.description_url, esc(r.description_source || "Wikipedia"))}</cite>` : "";
       return [`<p class="desc">${esc(r.description)}${src}</p>`, null];
     }
-    const x = [...revs].sort((a, b) => (a.published || "").localeCompare(b.published || "")).find((v) => v.blurb);
+    const x = [...revs].sort((a, b) => (a.published || "").localeCompare(b.published || "")).find((v) => v.blurb && v.blurb.trim().length > 25);
     if (!x) return ["", null];
     return [`<p class="desc">${esc(x.blurb)} <cite>${ext(x.url, "via " + esc(x.outlet))}</cite></p>`, x.url];
   }
