@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-16T23:36:27+00:00",
+  "generated_at": "2026-12-17T00:43:58+00:00",
   "buzz_matches": 0,
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 35
+      "items": 31
     },
     {
       "name": "Pitchfork",
@@ -33,10 +33,8 @@
     },
     {
       "name": "Under the Radar",
-      "ok": true,
-      "items": 40,
-      "used": 40,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 415: Unsupported Media Type | "
     },
     {
       "name": "Stereogum",
@@ -102,16 +100,18 @@
       "scored": 0
     },
     {
-      "name": "Deezer new releases",
+      "name": "Blog-named albums",
       "ok": true,
-      "items": 0,
-      "used": 0
+      "items": 22,
+      "used": 0,
+      "waiting": 22
     },
     {
       "name": "Deezer (covers, dates, audience)",
-      "ok": true,
+      "ok": false,
       "items": 1,
-      "used": 1
+      "used": 0,
+      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;d263ca17&#46;1797468237&#46;1406dc84\n<P>https&#58;&#47;&#47;errors&#"
     },
     {
       "name": "MusicBrainz artist genres",

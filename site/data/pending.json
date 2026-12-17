@@ -1,0 +1,332 @@
+{
+"hot joy::passing day": {
+"artist": "Hot Joy",
+"title": "Passing Day",
+"kind": "named",
+"first_seen": "2026-12-16T18:13:31+00:00",
+"mentions": [
+{
+"source": "Stereogum",
+"url": "https://stereogum.com/2542270/hot-joy-announce-debut-album-passing-day-hear-mean-again/music/",
+"title": "Hot Joy Announce Debut Album Passing Day: Hear “Mean Again”",
+"published": "2026-12-16T18:13:31+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"allison lorenzen::vessyl": {
+"artist": "Allison Lorenzen",
+"title": "Vessyl",
+"kind": "named",
+"first_seen": "2026-12-15T15:46:44+00:00",
+"mentions": [
+{
+"source": "Stereogum",
+"url": "https://stereogum.com/2541601/allison-lorenzen-announces-new-album-vessyl-hear-half-life/music/",
+"title": "Allison Lorenzen Announces New Album Vessyl: Hear “Half Life”",
+"published": "2026-12-15T15:46:44+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"shudder to think::yes machine": {
+"artist": "Shudder To Think",
+"title": "Yes Machine",
+"kind": "named",
+"first_seen": "2026-12-08T15:26:04+00:00",
+"mentions": [
+{
+"source": "Brooklyn Vegan",
+"url": "https://www.brooklynvegan.com/shudder-to-think-the-whole-listen/",
+"title": "Shudder To Think announce ‘Yes Machine,’ first album in 30 years",
+"published": "2026-12-08T15:26:04+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"test dept brith gof::gododdin": {
+"artist": "Test Dept | Brith Gof",
+"title": "Gododdin",
+"kind": "dash",
+"first_seen": "2026-12-16T06:00:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/test-dept-brith-gof-gododdin-review/",
+"title": "Test Dept | Brith Gof – Gododdin",
+"published": "2026-12-16T06:00:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"pharaoh overlord::7": {
+"artist": "Pharaoh Overlord",
+"title": "7",
+"kind": "dash",
+"first_seen": "2026-12-15T06:00:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/pharaoh-overlord-7-review/",
+"title": "Pharaoh Overlord – 7",
+"published": "2026-12-15T06:00:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"oren ambarchi::prophetic perfect tense": {
+"artist": "Oren Ambarchi",
+"title": "Prophetic Perfect Tense",
+"kind": "dash",
+"first_seen": "2026-12-14T06:05:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/oren-ambarchi-prophetic-perfect-tense-review/",
+"title": "Oren Ambarchi – Prophetic Perfect Tense",
+"published": "2026-12-14T06:05:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"tom mudd::cord collisions": {
+"artist": "Tom Mudd",
+"title": "Cord Collisions",
+"kind": "dash",
+"first_seen": "2026-12-11T09:30:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/tom-mudd-cord-collisions/",
+"title": "Tom Mudd – Cord Collisions",
+"published": "2026-12-11T09:30:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"bruce gilbert::london orbital": {
+"artist": "Bruce Gilbert",
+"title": "London Orbital",
+"kind": "dash",
+"first_seen": "2026-12-11T06:00:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/bruce-gilbert-london-orbital-review/",
+"title": "Bruce Gilbert – London Orbital",
+"published": "2026-12-11T06:00:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"power chords::power chords": {
+"artist": "Power Chords",
+"title": "Power Chords",
+"kind": "dash",
+"first_seen": "2026-12-10T06:00:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/power-chords-power-chords-review/",
+"title": "Power Chords – Power Chords",
+"published": "2026-12-10T06:00:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"abstract concrete::guilty buildings": {
+"artist": "Abstract Concrete",
+"title": "Guilty Buildings",
+"kind": "dash",
+"first_seen": "2026-12-09T06:00:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/abstract-concrete-guilty-buildings-review/",
+"title": "Abstract Concrete – Guilty Buildings",
+"published": "2026-12-09T06:00:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"mohammad syfkhan::i love you ireland": {
+"artist": "Mohammad Syfkhan",
+"title": "I Love You Ireland",
+"kind": "dash",
+"first_seen": "2026-12-08T10:23:56+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/mohammad-syfkhan-i-love-you-ireland-review/",
+"title": "Mohammad Syfkhan – I Love You Ireland",
+"published": "2026-12-08T10:23:56+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"crys cole::testing the waters": {
+"artist": "Crys Cole",
+"title": "Testing The Waters",
+"kind": "dash",
+"first_seen": "2026-12-04T05:55:00+00:00",
+"mentions": [
+{
+"source": "The Quietus",
+"url": "https://thequietus.com/quietus-reviews/crys-cole-testing-the-waters-review/",
+"title": "Crys Cole – Testing The Waters",
+"published": "2026-12-04T05:55:00+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"erika de casier::whispers": {
+"artist": "Erika de Casier",
+"title": "Whispers",
+"kind": "dash",
+"first_seen": "2026-11-18T13:59:16+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/erika-de-casier-whispers/",
+"title": "Erika de Casier – Whispers",
+"published": "2026-11-18T13:59:16+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"helena deland::tip of my tongue": {
+"artist": "Helena Deland",
+"title": "Tip of My Tongue",
+"kind": "dash",
+"first_seen": "2026-10-22T12:08:06+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/helena-deland-tip-of-my-tongue/",
+"title": "Helena Deland – Tip of My Tongue",
+"published": "2026-10-22T12:08:06+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"june mcdoom::human angel": {
+"artist": "June McDoom",
+"title": "Human Angel",
+"kind": "dash",
+"first_seen": "2026-10-14T16:34:14+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/june-mcdoom-human-angel/",
+"title": "June McDoom – Human Angel",
+"published": "2026-10-14T16:34:14+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"fine::sometimes i rush": {
+"artist": "Fine",
+"title": "Sometimes i rush",
+"kind": "dash",
+"first_seen": "2026-09-30T11:07:50+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/fine-sometimes-i-rush/",
+"title": "Fine – Sometimes i rush",
+"published": "2026-09-30T11:07:50+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"helena deland::how do you like me now": {
+"artist": "Helena Deland",
+"title": "How Do You Like Me Now",
+"kind": "dash",
+"first_seen": "2026-09-15T11:07:35+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/helena-deland-how-do-you-like-me-now/",
+"title": "Helena Deland – How Do You Like Me Now",
+"published": "2026-09-15T11:07:35+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"sophia stel::i do": {
+"artist": "Sophia Stel",
+"title": "I Do",
+"kind": "dash",
+"first_seen": "2026-09-10T12:08:25+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/sophia-stel-i-do/",
+"title": "Sophia Stel – I Do",
+"published": "2026-09-10T12:08:25+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"fine::everything in the shade": {
+"artist": "Fine",
+"title": "Everything in the shade",
+"kind": "dash",
+"first_seen": "2026-09-02T12:08:46+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/fine-everything-in-the-shade/",
+"title": "Fine – Everything in the shade",
+"published": "2026-09-02T12:08:46+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"teilz::tiger": {
+"artist": "TEILZ",
+"title": "Tiger",
+"kind": "dash",
+"first_seen": "2026-08-28T12:08:21+00:00",
+"mentions": [
+{
+"source": "Gorilla vs. Bear",
+"url": "https://www.gorillavsbear.net/teilz-tiger/",
+"title": "TEILZ – Tiger",
+"published": "2026-08-28T12:08:21+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"milk n cookies::song by coi leray featuring lucky daye": {
+"artist": "Milk N Cookies",
+"title": "Song by Coi Leray featuring Lucky Daye",
+"kind": "dash",
+"first_seen": "2026-12-16T18:27:40+00:00",
+"mentions": [
+{
+"source": "HotNewHipHop",
+"url": "https://www.hotnewhiphop.com/1018433-milk-n-cookies-coi-leray-lucky-daye-2",
+"title": "Milk N Cookies – Song by Coi Leray featuring Lucky Daye",
+"published": "2026-12-16T18:27:40+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"various artists the king::curse death metal tribute to king diamond": {
+"artist": "Various Artists –The King",
+"title": "Curse: Death Metal Tribute to King Diamond",
+"kind": "named",
+"first_seen": "2026-12-16T20:00:52+00:00",
+"mentions": [
+{
+"source": "Decibel",
+"url": "https://www.decibelmagazine.com/2026/12/16/full-album-stream-various-artists-the-kings-curse-death-metal-tribute-to-king-diamond/",
+"title": "Full Album Stream: Various Artists –The King’s Curse: Death Metal Tribute to King Diamond",
+"published": "2026-12-16T20:00:52+00:00"
+}
+],
+"checked": "2026-12-17"
+}
+}
