@@ -1,20 +1,25 @@
 {
-  "generated_at": "2026-12-17T05:07:53+00:00",
-  "buzz_matches": 21,
+  "generated_at": "2026-12-17T05:35:16+00:00",
+  "buzz_matches": 20,
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 190
+      "items": 168,
+      "busy_days": [
+        "2026-12-14",
+        "2026-12-13",
+        "2026-12-10"
+      ]
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 1,
-      "page_hits": 1,
-      "items": 29,
-      "used": 1,
-      "scored": 1
+      "page_reads": 4,
+      "page_hits": 4,
+      "items": 30,
+      "used": 4,
+      "scored": 4
     },
     {
       "name": "Rolling Stone",
@@ -31,6 +36,20 @@
       "items": 10,
       "used": 0,
       "scored": 0
+    },
+    {
+      "name": "The Guardian album reviews",
+      "ok": true,
+      "page_reads": 15,
+      "page_hits": 15,
+      "items": 20,
+      "used": 12,
+      "scored": 0
+    },
+    {
+      "name": "Alternative Press reviews",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
     },
     {
       "name": "NME news",
@@ -56,10 +75,10 @@
     {
       "name": "The Guardian Music",
       "ok": true,
-      "page_reads": 3,
-      "page_hits": 3,
+      "page_reads": 2,
+      "page_hits": 2,
       "items": 28,
-      "used": 26,
+      "used": 25,
       "scored": 0
     },
     {
@@ -141,8 +160,10 @@
     },
     {
       "name": "Drowned in Sound",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Stereofox",
@@ -160,17 +181,13 @@
     },
     {
       "name": "HighClouds",
-      "ok": true,
-      "items": 8,
-      "used": 8,
-      "scored": 0
+      "ok": false,
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "name": "We All Want Someone to Shout For",
-      "ok": true,
-      "items": 10,
-      "used": 10,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 415: Unsupported Media Type | <html>\r\n<head><title>415 Unsupported Media Type</title></head>\r\n<body>\r\n<center><h1>415 Unsupported Media Type</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.inne"
     },
     {
       "name": "Indie Music Filter",
@@ -182,10 +199,10 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 13,
-      "page_hits": 13,
+      "page_reads": 11,
+      "page_hits": 11,
       "items": 15,
-      "used": 3,
+      "used": 2,
       "scored": 0
     },
     {
@@ -211,14 +228,14 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 100,
-      "used": 46,
+      "items": 93,
+      "used": 38,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 1,
+      "items": 2,
       "used": 1
     }
   ]
