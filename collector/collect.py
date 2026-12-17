@@ -141,19 +141,30 @@ def confirm_pending(store: Store, pending: dict, cfg: dict, status: list, today:
         if p.get("checked") == today.isoformat() or (p["kind"] == "dash" and p.get("checked")) or looked >= budget:
             continue
         looked += 1
-        p["checked"] = today.isoformat()
+        info = None
         try:
             info = deezer.find_album(p["artist"], p["title"])
+            source = "deezer"
         except Exception:
-            continue
-        if not info or info.get("record_type") == "single" or info.get("record_type") == "compile":
+            # Deezer sometimes blocks GitHub's servers: fall back to MusicBrainz.
+            try:
+                mb = musicbrainz.find_release_group(p["artist"], p["title"])
+                time.sleep(1.2)
+            except Exception:
+                continue  # both down: try again next run
+            source = "musicbrainz"
+            if mb:
+                info = {"record_type": mb["type"].lower(), "release_date": mb["date"], "musicbrainz_id": mb["musicbrainz_id"], "genres": mb["tags"]}
+        p["checked"] = today.isoformat()
+        if not info or info.get("record_type") in ("single", "compile", "compilation"):
             continue
         rd = info.get("release_date") or ""
-        if not rd or rd > today.isoformat():
+        if len(rd) != 10 or rd > today.isoformat():
             continue
         r = store.upsert(p["artist"], p["title"], type="EP" if info.get("record_type") == "ep" else "Album")
-        r["date"], r["date_source"], r["deezer_checked"] = rd, "release", True
-        for k in ("cover", "cover_small", "deezer_url", "deezer_id", "label", "fans"):
+        r["date"], r["date_source"] = rd, "release"
+        r["deezer_checked"] = source == "deezer"
+        for k in ("cover", "cover_small", "deezer_url", "deezer_id", "label", "fans", "musicbrainz_id"):
             if info.get(k) is not None:
                 r[k] = info[k]
         for g in info.get("genres", []):

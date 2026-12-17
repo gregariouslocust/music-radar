@@ -87,3 +87,15 @@ def artist_tags(name: str) -> list[str]:
         return []
     tags = sorted(artists[0].get("tags", []), key=lambda t: -t.get("count", 0))
     return [t["name"] for t in tags if t.get("count", 0) >= 0][:10]
+
+
+def find_release_group(artist: str, title: str) -> dict | None:
+    """Exact-ish lookup of one album by artist and title."""
+    a, t = artist.replace('"', " "), title.replace('"', " ")
+    data = _get({"query": f'releasegroup:"{t}" AND artist:"{a}"', "fmt": "json", "limit": 5})
+    from parse import norm
+    for g in data.get("release-groups", []):
+        rel = to_release(g)
+        if rel and norm(rel["title"]) == norm(title) and norm(artist) in norm(rel["artist"]):
+            return rel
+    return None
