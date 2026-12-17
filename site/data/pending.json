@@ -50,36 +50,6 @@
 ],
 "checked": "2026-12-17"
 },
-"tom mudd::cord collisions": {
-"artist": "Tom Mudd",
-"title": "Cord Collisions",
-"kind": "dash",
-"first_seen": "2026-12-11T09:30:00+00:00",
-"mentions": [
-{
-"source": "The Quietus",
-"url": "https://thequietus.com/quietus-reviews/tom-mudd-cord-collisions/",
-"title": "Tom Mudd – Cord Collisions",
-"published": "2026-12-11T09:30:00+00:00"
-}
-],
-"checked": "2026-12-17"
-},
-"bruce gilbert::london orbital": {
-"artist": "Bruce Gilbert",
-"title": "London Orbital",
-"kind": "dash",
-"first_seen": "2026-12-11T06:00:00+00:00",
-"mentions": [
-{
-"source": "The Quietus",
-"url": "https://thequietus.com/quietus-reviews/bruce-gilbert-london-orbital-review/",
-"title": "Bruce Gilbert – London Orbital",
-"published": "2026-12-11T06:00:00+00:00"
-}
-],
-"checked": "2026-12-17"
-},
 "crys cole::testing the waters": {
 "artist": "Crys Cole",
 "title": "Testing The Waters",
@@ -466,5 +436,35 @@
 "date": "2027-03-26",
 "type": "Album"
 }
+},
+"birdnote::italian escape": {
+"artist": "birdnote",
+"title": "italian escape (ft. Kappekoff, Neon Ion)",
+"kind": "dash",
+"first_seen": "2026-12-17T10:58:45+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/birdnote-italian-escape-ft-kappekoff-neon-ion/",
+"title": "birdnote – italian escape (ft. Kappekoff, Neon Ion)",
+"published": "2026-12-17T10:58:45+00:00"
+}
+],
+"checked": "2026-12-17"
+},
+"elliott skinner::that kid": {
+"artist": "Elliott Skinner",
+"title": "THAT KID (ft. Jensen McRae)",
+"kind": "dash",
+"first_seen": "2026-12-17T09:57:36+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/elliott-skinner-that-kid-ft-jensen-mcrae/",
+"title": "Elliott Skinner – THAT KID (ft. Jensen McRae)",
+"published": "2026-12-17T09:57:36+00:00"
+}
+],
+"checked": "2026-12-17"
 }
 }
