@@ -202,9 +202,11 @@ def upcoming_list(pending: dict, today: date) -> list[dict]:
     out = []
     for p in pending.values():
         u = p.get("upcoming")
-        if u and u.get("date", "") >= today.isoformat():
+        mentions = [m for m in p["mentions"] if outlet_of(m["source"])]
+        if u and u.get("date", "") >= today.isoformat() and mentions:
             out.append({"artist": p["artist"], "title": p["title"], **u,
-                        "mentions": p["mentions"][:5], "announced": p["first_seen"][:10]})
+                        "mentions": mentions[:5], "announced": p["first_seen"][:10],
+                        "outlets": sorted({outlet_of(m["source"]) for m in mentions})})
     return sorted(out, key=lambda x: x["date"])
 
 
@@ -523,10 +525,33 @@ def collect_picks(store: Store, src: dict, status: list, items: list[dict] | Non
     status.append(entry)
 
 
+OUTLETS: dict[str, str] = {}  # feed name -> outlet name, for the outlets the site follows
+
+
+def outlet_of(source: str) -> str | None:
+    """The outlet a feed belongs to, or None if the site no longer follows it.
+    With no outlet list loaded (tests), every source counts as its own outlet."""
+    if not OUTLETS:
+        return source
+    return OUTLETS.get(source) or (source if source in OUTLETS.values() else None)
+
+
+def outlet_list(r: dict) -> list[dict]:
+    """Each followed outlet that covered a release once, with a link to its piece.
+    Reviews and picks come before plain mentions."""
+    seen: dict[str, dict] = {}
+    for kind, items in (("pick", r.get("picks", [])), ("review", r["reviews"]), ("mention", r["buzz"])):
+        for x in items:
+            name = x.get("outlet") or outlet_of(x.get("source", ""))
+            if name and name not in seen:
+                seen[name] = {"name": name, "url": x.get("url"), "kind": kind}
+    return list(seen.values())
+
+
 def rank_points(r: dict) -> float:
     """How strongly critics back a release: picks count most, then good
     reviews, then any review, then blog mentions."""
-    pts = 0.0
+    pts = 3.0 * len(outlet_list(r))  # how many of the followed outlets covered it counts most
     for p in r.get("picks", []):
         pts += 4 * p.get("weight", 1.0)
     for x in r["reviews"]:
@@ -616,6 +641,13 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
             continue  # reviewed long after release: a reissue or retrospective
         if not r.get("date_source"):
             r["date_source"] = "release" if r.get("musicbrainz_id") else "review"
+        # Keep only coverage from the outlets the site follows; skip anything none of them covered.
+        r["reviews"] = [x for x in r["reviews"] if outlet_of(x.get("source", ""))]
+        r["buzz"] = [x for x in r["buzz"] if outlet_of(x.get("source", ""))]
+        r["picks"] = [x for x in r.get("picks", []) if x.get("outlet") and (not OUTLETS or x["outlet"] in OUTLETS.values())]
+        r["outlets"] = outlet_list(r)
+        if not r["outlets"]:
+            continue
         hint = (r.get("hints") or [None])[0]
         r["genres"], r["subgenres"] = taxonomy.classify(r["tags"], hint)
         r["score"] = our_score(r["reviews"])
@@ -634,6 +666,8 @@ def main() -> None:
     args = ap.parse_args()
 
     sources = json.loads((ROOT / "config" / "sources.json").read_text())
+    OUTLETS.clear()
+    OUTLETS.update({f["name"]: f.get("outlet", f["name"]) for f in sources["feeds"] if f.get("enabled", True)})
     taxonomy = Taxonomy(ROOT / "config" / "genres.json")
     old = json.loads(DATA.read_text()).get("releases", []) if DATA.exists() else []
     store = Store(old)
@@ -655,7 +689,6 @@ def main() -> None:
         confirm_pending(store, pending, sources.get("deezer", {}), status, date.today())
         PENDING.write_text(json.dumps(pending, ensure_ascii=False, indent=0))
         enrich_deezer(store, sources.get("deezer", {}), status)
-        enrich_lastfm(store, sources.get("lastfm", {}), status)
         fill_artist_genres(store, taxonomy, sources.get("artist_genres", {}), status)
     buzz_hits = attach_buzz(store, news)
     releases = finalize(store, taxonomy, date.today())
@@ -664,7 +697,8 @@ def main() -> None:
     DATA.write_text(json.dumps({
         "generated_at": now_iso(),
         "genres": taxonomy.tree,
-        "audience": sources.get("audience", {}),
+        "outlets": sorted({outlet_of(f["name"]) for f in sources["feeds"] if f.get("enabled", True)}),
+        "unavailable": sources.get("unavailable", []),
         "upcoming": upcoming_list(globals().get("_PENDING") or (json.loads(PENDING.read_text()) if PENDING.exists() else {}), date.today()),
         "releases": releases,
     }, separators=(",", ":"), ensure_ascii=False))

@@ -4,53 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Music Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <h1>Music Radar</h1>
-      <p class="sub">New releases, merged from critics, blogs and MusicBrainz. <span id="updated"></span></p>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="logo" href="#">Music Radar</a>
+      <p class="dek">New releases, ranked by how many of your favorite critics and music blogs are covering them.</p>
+      <nav class="tabs" id="tabs">
+        <button data-tab="out">Out now</button>
+        <button data-tab="soon">Coming soon</button>
+      </nav>
     </div>
-    <nav class="periods" id="periods" aria-label="Time period">
-      <button data-period="today">Today</button>
-      <button data-period="week">This week</button>
-      <button data-period="month">This month</button>
-      <button data-period="all">Last 4 months</button>
-    </nav>
   </header>
 
-  <section class="filters">
-    <div class="chips" id="genres" aria-label="Genres"></div>
-    <div class="chips subs" id="subgenres" aria-label="Subgenres"></div>
-    <div class="chips audience" id="audience" aria-label="Artist size"></div>
-    <p class="tiernote" id="tierNote"></p>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search artist or album" aria-label="Search">
-      <select id="type" aria-label="Release type">
-        <option value="">Albums and EPs</option>
-        <option value="Album">Albums only</option>
-        <option value="EP">EPs only</option>
-        <option value="Single">Singles only</option>
-      </select>
-      <select id="sort" aria-label="Sort">
-        <option value="date">Newest first</option>
-        <option value="score">Our score</option>
-        <option value="coverage">Most coverage</option>
-      </select>
-      <label class="toggle"><input id="covered" type="checkbox"> Only releases critics or blogs covered</label>
+  <section class="controls wrap" id="controls">
+    <div class="row" id="periodRow">
+      <span class="label">When</span>
+      <div class="seg" id="period">
+        <button data-v="today">Today</button>
+        <button data-v="week">This week</button>
+        <button data-v="month">This month</button>
+        <button data-v="quarter">3 months</button>
+      </div>
+      <span class="label right">Order</span>
+      <div class="seg" id="order">
+        <button data-v="ranked">Ranked</button>
+        <button data-v="newest">Newest</button>
+      </div>
     </div>
+    <div class="row"><span class="label">Genre</span><div class="pills" id="genres"></div></div>
+    <div class="row" id="subRow" hidden><span class="label"></span><div class="pills small" id="subgenres"></div></div>
+    <div class="row"><span class="label">Outlet</span><div class="pills" id="outlets"></div></div>
   </section>
 
-  <main>
-    <p class="count" id="count"></p>
-    <ol class="grid" id="list"></ol>
+  <main class="wrap">
+    <p class="summary" id="summary"></p>
+    <ol class="ranked" id="list"></ol>
     <button class="more" id="more" hidden>Show more</button>
-    <p class="empty" id="empty" hidden>Nothing matches these filters yet.</p>
   </main>
 
-  <footer>
-    Scores are our own: a weighted average of critic scores, linked to the original reviews. Covers, release dates and artist size come from Deezer, Apple Music and MusicBrainz. Artist size is estimated from Deezer fans, because Spotify doesn't share monthly listeners.
+  <footer class="wrap">
+    <p>A release shows up here only when at least one of the outlets below covers it. Ranking counts how many outlets cover a release, then gives extra weight to critics' picks (like Pitchfork Best New Music and Stereogum Album of the Week) and to strong review scores. Every link goes to the original piece.</p>
+    <p class="following" id="following"></p>
   </footer>
   <script src="app.js"></script>
 </body>

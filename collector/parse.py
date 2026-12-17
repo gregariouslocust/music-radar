@@ -134,7 +134,10 @@ _ANNOUNCE_QUOTED_FIRST = re.compile(
     rf"^(?P<artist>.+?)\s+(?:announces?|shares?|releases?|drops?|unveils?)\s+{_Q}(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE},?\s+(?:(?:their|her|his|a|the)\s+)?{_KIND}",
     re.I,
 )
-_FROM_ALBUM = re.compile(rf"from\s+(?:(?:their|her|his|the)\s+)?{_KIND}\s+{_Q}(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE}", re.I)
+_FROM_ALBUM = re.compile(
+    rf"from\s+(?:(?:their|her|his|the)\s+)?{_KIND}\s+(?:{_Q}(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE}"
+    rf"|(?P<bare>[A-Z0-9][^,:;()\u2013\u2014]{{0,50}}?)(?=\s*(?:[,:;(\u2013\u2014-]|\s+(?:out|due|via|on|is)\b|$)))",
+    re.I)
 _LABELLED = re.compile(
     rf"^(?:album of the (?:day|week)|premature evaluation|best new (?:album|music)|full album stream|album stream)\s*:\s*(?P<artist>[^,\u201c\"\u2018]+?),?\s+{_Q}?(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE}?\s*$",
     re.I,
@@ -160,10 +163,12 @@ def release_from_headline(title: str) -> tuple[str, str, str] | None:
             if artist and album and not _NOT_AN_ARTIST.search(artist) and len(artist.split()) <= 6:
                 return artist, album, "named"
     m = _FROM_ALBUM.search(t)
+    if m and m.group("bare") and not (m.group("bare")[0].isupper() or m.group("bare")[0].isdigit()):
+        m = None
     if m:
         head = _HEADLINE_VERBS.split(t[: m.start()])[0]
         head = re.split(r"\s+(?:announces?|shares?|releases?|drops?|unveils?|turns?|shares)\b", head, flags=re.I)[0]
-        artist, album = _clean(head), _clean(m.group("q"))
+        artist, album = _clean(head), _clean(m.group("q") or m.group("bare") or "")
         if artist and album and not _NOT_AN_ARTIST.search(artist) and len(artist.split()) <= 6:
             return artist, album, "named"
     if _NOT_AN_ARTIST.search(t) or ":" in t.split(" \u2013 ")[0]:

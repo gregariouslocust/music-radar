@@ -1,227 +1,216 @@
-// Music Radar front end: loads data/releases.json and filters it in the browser.
-// Filters live in the URL hash, so a link you send a friend opens the same view.
+// Music Radar: new releases ranked by critics' backing, plus a Coming soon calendar.
+// The view lives in the URL hash so any view can be shared as a link.
 (() => {
-  const PAGE = 60;
-  const state = { period: "week", genre: "", sub: "", size: "emerging", q: "", type: "", sort: "date", covered: false, shown: PAGE };
-  let data = { releases: [], genres: {} };
+  const PAGE = 40;
+  const state = { tab: "out", period: "month", order: "ranked", genre: "", sub: "", outlet: "", shown: PAGE };
+  let data = { releases: [], genres: {}, upcoming: [] };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KEYS = ["tab", "period", "order", "genre", "sub", "outlet"];
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    for (const k of ["period", "genre", "sub", "size", "q", "type", "sort"]) if (p.has(k)) state[k] = p.get(k);
-    state.covered = p.get("covered") === "1";
+    for (const k of KEYS) if (p.has(k)) state[k] = p.get(k);
   }
   function writeHash() {
     const p = new URLSearchParams();
-    for (const k of ["period", "genre", "sub", "size", "q", "type", "sort"]) if (state[k]) p.set(k, state[k]);
-    if (state.covered) p.set("covered", "1");
+    for (const k of KEYS) if (state[k]) p.set(k, state[k]);
     history.replaceState(null, "", "#" + p.toString());
   }
 
+  // ---- dates --------------------------------------------------------------
+  const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const parseDay = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fmtDay = (s, opts = { month: "short", day: "numeric" }) => (s && s.length === 10 ? parseDay(s).toLocaleDateString(undefined, opts) : s || "");
   const dayOf = (r) => (r.date || r.first_seen || "").slice(0, 10);
-  // Dates in the visitor's own time zone, not UTC.
-  const localIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
   function inPeriod(r) {
-    if (state.period === "all") return true;
     const d = dayOf(r);
-    if (d.length < 10) return false; // year-only or month-only dates
-    // "Today" means released today: a review date isn't a release date.
+    if (d.length < 10) return false;
     if (state.period === "today" && r.date_source === "review") return false;
-    const today = new Date();
-    const days = { today: 0, week: 6, month: 29 }[state.period] ?? 6;
-    const start = new Date(today); start.setDate(today.getDate() - days);
-    return d >= localIso(start) && d <= localIso(today);
+    const days = { today: 0, week: 6, month: 29, quarter: 89 }[state.period] ?? 29;
+    const start = new Date(); start.setDate(start.getDate() - days);
+    return d >= localIso(start) && d <= localIso(new Date());
   }
 
-  // Artist size tiers. Last.fm listeners are the better signal when we have them; Deezer fans otherwise.
-  const DEFAULT_AUDIENCE = { min_fans: 250, min_lastfm: 10000, tiers: [
-    { id: "basement", name: "Basement", about: "≈25k–100k monthly listeners", fans: 1000, lastfm: 40000 },
-    { id: "club", name: "Club", about: "≈100k–200k monthly listeners", fans: 2000, lastfm: 80000 },
-    { id: "theater", name: "Theater", about: "≈200k–350k monthly listeners", fans: 3500, lastfm: 150000 },
-    { id: "arena", name: "Arena", about: "≈350k–500k monthly listeners", fans: 6000, lastfm: 250000 },
-  ] };
-  const audience = () => (data.audience && data.audience.tiers ? data.audience : DEFAULT_AUDIENCE);
-  function sizeOf(r) {
-    const a = audience();
-    const useLastfm = r.lastfm_listeners != null;
-    const v = useLastfm ? r.lastfm_listeners : r.fans;
-    if (v == null) return "unknown";
-    if (v < (useLastfm ? a.min_lastfm : a.min_fans)) return "small";
-    for (const t of a.tiers) if (v <= (useLastfm ? t.lastfm : t.fans)) return t.id;
-    return "big";
-  }
-  const isEmerging = (size) => audience().tiers.some((t) => t.id === size);
+  // ---- outlets ------------------------------------------------------------
+  const outletsOf = (r) => r.outlets || [];
+  const outletOk = (r) => !state.outlet || outletsOf(r).some((o) => o.name === state.outlet);
+  const playable = (r) => Boolean(r.deezer_url || r.apple_url || outletsOf(r).length);
 
-  // Only releases you can actually find: on Deezer or Apple Music, or covered by a critic or blog.
-  const playable = (r) => Boolean(r.deezer_url || r.apple_url || r.coverage > 0);
-
-  function baseFiltered() {
-    const q = state.q.trim().toLowerCase();
-    return data.releases.filter((r) =>
-      playable(r) &&
-      inPeriod(r) &&
-      (!state.type || r.type === state.type) &&
-      (!state.covered || r.coverage > 0) &&
-      (!state.size || state.size === "all" || (state.size === "emerging" ? isEmerging(sizeOf(r)) : sizeOf(r) === state.size)) &&
-      (!q || r.artist.toLowerCase().includes(q) || r.title.toLowerCase().includes(q))
-    );
+  // ---- cards --------------------------------------------------------------
+  function cover(r, cls = "") {
+    const src = r.cover || (r.musicbrainz_id ? `https://coverartarchive.org/release-group/${r.musicbrainz_id}/front-500` : "");
+    const hue = [...(r.artist + r.title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+    const ph = `<div class="ph" style="--h:${hue}">${esc((r.artist || "?").slice(0, 1))}</div>`;
+    return `<div class="cover ${cls}">${ph}${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>`;
   }
 
-  function scoreClass(s) {
-    if (s == null) return "none";
-    return s >= 75 ? "good" : s >= 60 ? "mid" : "low";
-  }
-
-  function listenLinks(r) {
+  function links(r) {
     const q = encodeURIComponent(`${r.artist} ${r.title}`);
-    const links = [
+    const out = [
       ["Spotify", `https://open.spotify.com/search/${q}`],
-      ["Apple Music", `https://music.apple.com/us/search?term=${q}`],
+      ["Apple Music", r.apple_url || `https://music.apple.com/us/search?term=${q}`],
       ["Bandcamp", `https://bandcamp.com/search?q=${q}&item_type=a`],
       ["YouTube", `https://music.youtube.com/search?q=${q}`],
-      ["AOTY", `https://www.albumoftheyear.org/search/?q=${q}`],
     ];
-    if (r.apple_url) links[1] = ["Apple Music", r.apple_url];
-    if (r.deezer_url) links.push(["Deezer", r.deezer_url]);
-    if (r.musicbrainz_id) links.push(["MusicBrainz", `https://musicbrainz.org/release-group/${r.musicbrainz_id}`]);
-    return links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+    if (r.deezer_url) out.push(["Deezer", r.deezer_url]);
+    return out.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
   }
 
-  const fmtNum = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(n);
-  const fmtDate = (d) => {
-    if (!d || d.length < 10) return d || "";
-    const [y, m, day] = d.split("-").map(Number);
-    return new Date(y, m - 1, day).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  };
-
-  function coverHtml(r) {
-    const src = r.cover || (r.musicbrainz_id ? `https://coverartarchive.org/release-group/${r.musicbrainz_id}/front-500` : "");
-    const initials = esc((r.artist || "?").slice(0, 1) + (r.title || "").slice(0, 1));
-    const ph = `<div class="ph" style="--h:${[...(r.artist + r.title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}">${initials}</div>`;
-    const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-    const s = r.score;
-    const badge = s == null ? "" :
-      `<div class="badge ${scoreClass(s)}" title="Our score from ${r.review_count} review(s)">${(s / 10).toFixed(1)}<small>${r.review_count} rev</small></div>`;
-    return `<div class="cover">${ph}${img}${badge}</div>`;
+  function badges(r) {
+    return (r.picks || []).map((p) =>
+      `<a class="badge" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.outlet)}</b> ${esc(p.badge)}</a>`).join("");
   }
 
-  function quotes(r) {
-    const withText = r.reviews.filter((x) => x.blurb);
-    const shown = withText.slice(0, 2).map((x) =>
-      `<blockquote><p>“${esc(x.blurb)}”</p><cite><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>${x.raw ? ` · ${esc(x.raw)}` : ""}</cite></blockquote>`).join("");
-    const rest = [
-      ...r.reviews.filter((x) => !shown.includes(esc(x.url))).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} review</a>${x.raw ? ` · ${esc(x.raw)}` : ""}</li>`),
-      ...r.buzz.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>: ${esc(x.title)}</li>`),
-    ].join("");
-    return shown + (rest ? `<details><summary>More coverage</summary><ul>${rest}</ul></details>` : "");
+  function critics(r) {
+    const scored = r.reviews.filter((x) => x.score != null);
+    const parts = [];
+    if (r.score != null) parts.push(`<span class="score">${(r.score / 10).toFixed(1)}</span> critics' average from ${scored.length} score${scored.length === 1 ? "" : "s"}`);
+    const os = outletsOf(r);
+    if (os.length) parts.push(`<b>${os.length} outlet${os.length === 1 ? "" : "s"}</b>: ` +
+      os.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.kind)}">${esc(o.name)}</a>`).join(", "));
+    return parts.length ? `<p class="critics">${parts.join(" · ")}</p>` : "";
   }
 
-  function row(r) {
-    const tags = [
-      ...r.genres.map((g) => `<span class="tag main">${esc(g)}</span>`),
-      ...r.subgenres.map((g) => `<span class="tag">${esc(g)}</span>`),
-    ].join("");
-    const tier = audience().tiers.find((t) => t.id === sizeOf(r));
+  function quote(r) {
+    const x = r.reviews.find((v) => v.blurb);
+    if (!x) return "";
+    return `<blockquote>“${esc(x.blurb)}” <cite><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>${x.raw ? `, ${esc(x.raw)}` : ""}</cite></blockquote>`;
+  }
+
+  function row(r, i) {
     const meta = [
       esc(r.type),
-      tier ? `<span class="tier" title="${esc(tier.about)}">${esc(tier.name)}</span>` : "",
-      r.date_source === "review" ? `reviewed ${esc(fmtDate(dayOf(r)))}` : esc(fmtDate(dayOf(r))),
-      r.lastfm_listeners != null ? `${fmtNum(r.lastfm_listeners)} Last.fm listeners` : r.fans != null ? `${fmtNum(r.fans)} Deezer fans` : "",
-      r.label ? esc(r.label) : "",
+      r.date_source === "review" ? `reviewed ${esc(fmtDay(dayOf(r)))}` : `out ${esc(fmtDay(dayOf(r)))}`,
+      ...r.genres.slice(0, 2).map(esc),
     ].filter(Boolean).join(" · ");
-    return `<li class="card">
-      ${coverHtml(r)}
-      <div class="body">
-        <div class="title">${esc(r.title)}</div>
-        <div class="artist">${esc(r.artist)}</div>
-        <div class="meta">${meta}</div>
-        ${tags ? `<div class="tags">${tags}</div>` : ""}
-        <div class="quotes">${quotes(r)}</div>
-        <div class="listen">${listenLinks(r)}</div>
+    return `<li class="item">
+      <div class="num">${state.order === "ranked" ? i + 1 : ""}</div>
+      ${cover(r)}
+      <div class="info">
+        <h2>${esc(r.title)}</h2>
+        <p class="artist">${esc(r.artist)}</p>
+        <p class="meta">${meta}</p>
+        ${badges(r) ? `<div class="badges">${badges(r)}</div>` : ""}
+        ${critics(r)}
+        ${quote(r)}
+        <div class="links">${links(r)}</div>
       </div>
     </li>`;
   }
 
-  function chip(label, value, count, on, attr) {
-    return `<button data-${attr}="${esc(value)}" class="${on ? "on" : ""}">${esc(label)}${count != null ? `<span class="n">${count}</span>` : ""}</button>`;
+  function soonCard(u) {
+    const m = (u.mentions || [])[0];
+    return `<li class="soon">
+      ${cover(u, "small")}
+      <div class="info">
+        <p class="date">${esc(fmtDay(u.date, { weekday: "short", month: "short", day: "numeric" }))}</p>
+        <h2>${esc(u.title)}</h2>
+        <p class="artist">${esc(u.artist)}</p>
+        <p class="meta">${esc(u.type || "Album")}${m ? ` · announced via <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc((u.outlets || [m.source])[0])}</a>` : ""}</p>
+        <div class="links">${u.apple_url ? `<a href="${esc(u.apple_url)}" target="_blank" rel="noopener">Pre-save on Apple Music</a>` : ""}${u.deezer_url ? `<a href="${esc(u.deezer_url)}" target="_blank" rel="noopener">Deezer</a>` : ""}</div>
+      </div>
+    </li>`;
+  }
+
+  // ---- filters ------------------------------------------------------------
+  function pill(label, value, count, on, key, title = "") {
+    return `<button class="${on ? "on" : ""}" data-k="${key}" data-v="${esc(value)}"${title ? ` title="${esc(title)}"` : ""}>${esc(label)}${count != null ? `<span>${count}</span>` : ""}</button>`;
   }
 
   function render() {
     writeHash();
-    document.querySelectorAll("#periods button").forEach((b) => b.classList.toggle("on", b.dataset.period === state.period));
+    document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
+    document.querySelectorAll("#period button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.period));
+    document.querySelectorAll("#order button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.order));
+    $("periodRow").hidden = state.tab !== "out";
 
-    const saved = state.size; state.size = "all";
-    const preSize = baseFiltered();
-    state.size = saved;
-    const sCount = { all: preSize.length };
-    preSize.forEach((r) => (sCount[sizeOf(r)] = (sCount[sizeOf(r)] || 0) + 1));
-    sCount.emerging = audience().tiers.reduce((n, t) => n + (sCount[t.id] || 0), 0);
-    const tierChips = audience().tiers.map((t) =>
-      chip(t.name, t.id, sCount[t.id] || 0, state.size === t.id, "size").replace("<button ", `<button title="${esc(t.about)}" `)).join("");
-    $("audience").innerHTML =
-      chip("All emerging", "emerging", sCount.emerging, state.size === "emerging", "size") +
-      `<span class="sep"></span>` + tierChips + `<span class="sep"></span>` +
-      chip("All artists", "all", sCount.all, state.size === "all", "size");
-    const cur = audience().tiers.find((t) => t.id === state.size);
-    $("tierNote").textContent = cur ? `${cur.name}: ${cur.about} (estimated)` : state.size === "emerging" ? "All emerging: ≈25k–500k monthly listeners (estimated)" : "";
-    const base = baseFiltered();
-    // Genre chips with counts for the current period and filters.
+    if (state.tab === "soon") return renderSoon();
+
+    // Ranked shows only what critics or blogs backed; Newest shows every playable release.
+    const pool = data.releases.filter((r) => playable(r) && inPeriod(r) && outletsOf(r).length);
+    const sized = pool.filter(outletOk);
+
     const gCount = {};
-    base.forEach((r) => r.genres.forEach((g) => (gCount[g] = (gCount[g] || 0) + 1)));
-    const mains = Object.keys(data.genres);
-    $("genres").innerHTML = chip("All genres", "", base.length, !state.genre, "genre") +
-      mains.map((g) => chip(g, g, gCount[g] || 0, state.genre === g, "genre")).join("");
+    sized.forEach((r) => r.genres.forEach((g) => (gCount[g] = (gCount[g] || 0) + 1)));
+    $("genres").innerHTML = pill("All", "", sized.length, !state.genre, "genre") +
+      Object.keys(data.genres).filter((g) => gCount[g]).map((g) => pill(g, g, gCount[g], state.genre === g, "genre")).join("");
 
-    let list = state.genre ? base.filter((r) => r.genres.includes(state.genre)) : base;
+    let list = state.genre ? sized.filter((r) => r.genres.includes(state.genre)) : sized;
+    $("subRow").hidden = !state.genre;
     if (state.genre) {
-      const sCount = {};
-      list.forEach((r) => r.subgenres.forEach((s) => (sCount[s] = (sCount[s] || 0) + 1)));
-      const subs = data.genres[state.genre] || [];
-      $("subgenres").innerHTML = chip("All " + state.genre, "", null, !state.sub, "sub") +
-        subs.map((s) => chip(s, s, sCount[s] || 0, state.sub === s, "sub")).join("");
-    } else {
-      $("subgenres").innerHTML = "";
+      const sc = {};
+      list.forEach((r) => r.subgenres.forEach((s) => (sc[s] = (sc[s] || 0) + 1)));
+      $("subgenres").innerHTML = pill("All " + state.genre, "", null, !state.sub, "sub") +
+        (data.genres[state.genre] || []).filter((s) => sc[s]).map((s) => pill(s, s, sc[s], state.sub === s, "sub")).join("");
     }
     if (state.sub) list = list.filter((r) => r.subgenres.includes(state.sub));
 
-    const by = {
-      date: (a, b) => dayOf(b).localeCompare(dayOf(a)) || b.coverage - a.coverage,
-      score: (a, b) => (b.score ?? -1) - (a.score ?? -1) || b.review_count - a.review_count,
-      coverage: (a, b) => b.coverage - a.coverage || (b.score ?? -1) - (a.score ?? -1),
-    }[state.sort] || ((a, b) => 0);
-    list = [...list].sort(by);
+    const genreOk = (r) => (!state.genre || r.genres.includes(state.genre)) && (!state.sub || r.subgenres.includes(state.sub));
+    const oCount = {};
+    pool.filter(genreOk).forEach((r) => outletsOf(r).forEach((o) => (oCount[o.name] = (oCount[o.name] || 0) + 1)));
+    const names = (data.outlets || Object.keys(oCount)).filter((n) => oCount[n] || n === state.outlet);
+    names.sort((x, y) => (oCount[y] || 0) - (oCount[x] || 0) || x.localeCompare(y));
+    $("outlets").innerHTML = pill("All outlets", "", pool.filter(genreOk).length, !state.outlet, "outlet") +
+      names.map((n) => pill(n, n, oCount[n] || 0, state.outlet === n, "outlet")).join("");
 
-    $("count").textContent = `${list.length} release${list.length === 1 ? "" : "s"}`;
+    list = [...list].sort(state.order === "ranked"
+      ? (a, b) => b.rank - a.rank || (b.score ?? 0) - (a.score ?? 0) || dayOf(b).localeCompare(dayOf(a))
+      : (a, b) => dayOf(b).localeCompare(dayOf(a)) || b.rank - a.rank);
+
+    const when = { today: "today", week: "this week", month: "this month", quarter: "in the last 3 months" }[state.period];
+    $("summary").textContent = list.length
+      ? `${list.length} release${list.length === 1 ? "" : "s"} ${when}${state.order === "ranked" ? ", ranked by how many outlets cover them" : ", newest first"}`
+      : `Nothing ${when} matches these filters yet. Try a longer time range or another outlet.`;
+    $("list").className = "ranked";
     $("list").innerHTML = list.slice(0, state.shown).map(row).join("");
     $("more").hidden = list.length <= state.shown;
-    $("empty").hidden = list.length > 0;
+  }
+
+  function renderSoon() {
+    const today = localIso(new Date());
+    const items = (data.upcoming || []).filter((u) => u.date >= today);
+    $("genres").innerHTML = ""; $("outlets").innerHTML = ""; $("subRow").hidden = true;
+    $("summary").textContent = items.length
+      ? `${items.length} announced album${items.length === 1 ? "" : "s"} with release dates`
+      : "No announced release dates yet. Albums named in blog announcements show up here once a store lists their date.";
+    let html = "", month = "";
+    for (const u of items) {
+      const m = fmtDay(u.date, { month: "long", year: "numeric" });
+      if (m !== month) { html += `<li class="month">${esc(m)}</li>`; month = m; }
+      html += soonCard(u);
+    }
+    $("list").className = "soonlist";
+    $("list").innerHTML = html;
+    $("more").hidden = true;
   }
 
   function bind() {
-    $("periods").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.period = b.dataset.period; state.shown = PAGE; render(); } });
-    $("genres").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.genre = b.dataset.genre; state.sub = ""; state.shown = PAGE; render(); } });
-    $("audience").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.size = b.dataset.size; state.shown = PAGE; render(); } });
-    $("subgenres").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.sub = b.dataset.sub; state.shown = PAGE; render(); } });
-    $("search").addEventListener("input", (e) => { state.q = e.target.value; state.shown = PAGE; render(); });
-    $("type").addEventListener("change", (e) => { state.type = e.target.value; render(); });
-    $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
-    $("covered").addEventListener("change", (e) => { state.covered = e.target.checked; render(); });
+    $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; state.shown = PAGE; render(); } });
+    $("period").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.period = b.dataset.v; state.shown = PAGE; render(); } });
+    $("order").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.order = b.dataset.v; state.shown = PAGE; render(); } });
+    $("controls").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-k]"); if (!b) return;
+      state[b.dataset.k] = b.dataset.v;
+      if (b.dataset.k === "genre") state.sub = "";
+      state.shown = PAGE; render();
+    });
     $("more").addEventListener("click", () => { state.shown += PAGE; render(); });
   }
 
   async function init() {
-    readHash();
-    $("search").value = state.q; $("type").value = state.type; $("sort").value = state.sort; $("covered").checked = state.covered;
-    bind();
+    readHash(); bind();
     try {
       const res = await fetch("data/releases.json", { cache: "no-cache" });
       data = await res.json();
-      if (data.generated_at) $("updated").textContent = "Updated " + new Date(data.generated_at).toLocaleString();
     } catch (err) {
-      $("empty").textContent = "Couldn't load the release data yet. The first daily update fills it in.";
+      $("summary").textContent = "Couldn't load the release data.";
     }
+    const un = data.unavailable || [];
+    $("following").innerHTML = (data.outlets || []).length
+      ? `Following: ${data.outlets.map(esc).join(", ")}.` + (un.length ? ` Not connected yet: ${un.map((u) => `<span title="${esc(u.why)}">${esc(u.outlet)}</span>`).join(", ")}.` : "")
+      : "";
     render();
   }
   init();

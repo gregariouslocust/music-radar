@@ -208,3 +208,20 @@ def test_picks_and_upcoming(monkeypatch):
     collect.confirm_pending(store, pending, {}, [], date(2026, 12, 16))
     up = collect.upcoming_list(pending, date(2026, 12, 16))
     assert up[0]["title"] == "Vessyl" and up[0]["date"] == "2027-03-05"
+
+
+def test_outlet_headlines_and_coverage():
+    from parse import release_from_headline as f
+    assert f("Wednesday share new song \u201cElderberry Wine\u201d from new album Bleeds") == ("Wednesday", "Bleeds", "named")
+    assert f("Ros\u00eda unveils third album, Lux")[1] == "Lux"
+    assert f("Song from the album of the year") is None
+    import collect
+    collect.OUTLETS.clear()
+    collect.OUTLETS.update({"Pitchfork": "Pitchfork", "Pitchfork news": "Pitchfork", "Stereogum": "Stereogum"})
+    try:
+        r = {"picks": [{"outlet": "Pitchfork", "url": "p"}], "reviews": [{"source": "Pitchfork", "url": "r"}],
+             "buzz": [{"source": "Pitchfork news", "url": "n"}, {"source": "Stereogum", "url": "s"}, {"source": "Brooklyn Vegan", "url": "b"}]}
+        names = [o["name"] for o in collect.outlet_list(r)]
+        assert names == ["Pitchfork", "Stereogum"]
+    finally:
+        collect.OUTLETS.clear()

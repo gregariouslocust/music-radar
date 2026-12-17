@@ -1,5 +1,5 @@
 {
-  "_comment": "kind: 'review' feeds count toward our score when a score can be read from the feed; 'news' feeds count toward buzz. weight: how much an outlet counts in our score (bigger outlets a bit more). genre: a hint used when an item carries no genre tags. Set enabled to false to switch a source off.",
+  "_comment": "Only the outlets chosen by the site owner. A release shows on the site only if at least one of them covers it.",
   "read_review_pages": true,
   "_read_review_pages": "Open each new review page once to read the score and album name it publishes for search engines (schema.org). Nothing else from the page is kept.",
   "deezer": {
@@ -9,41 +9,6 @@
     "days_back": 7,
     "include_singles": false,
     "max_lookups": 500
-  },
-  "audience": {
-    "_note": "Spotify no longer shares monthly listeners with developers, so artist size is estimated: from Last.fm listeners when a LASTFM_API_KEY secret is set, otherwise from Deezer fans (roughly 1 Deezer fan per 100 Spotify monthly listeners; Deezer is weaker in the US and UK, so some artists will be misjudged). Each tier's 'fans' and 'lastfm' value is its upper limit; 'min_*' is where the first tier starts.",
-    "min_fans": 250,
-    "min_lastfm": 10000,
-    "tiers": [
-      {
-        "id": "basement",
-        "name": "Basement",
-        "about": "≈25k–100k monthly listeners",
-        "fans": 1000,
-        "lastfm": 40000
-      },
-      {
-        "id": "club",
-        "name": "Club",
-        "about": "≈100k–200k monthly listeners",
-        "fans": 2000,
-        "lastfm": 80000
-      },
-      {
-        "id": "theater",
-        "name": "Theater",
-        "about": "≈200k–350k monthly listeners",
-        "fans": 3500,
-        "lastfm": 150000
-      },
-      {
-        "id": "arena",
-        "name": "Arena",
-        "about": "≈350k–500k monthly listeners",
-        "fans": 6000,
-        "lastfm": 250000
-      }
-    ]
   },
   "artist_genres": {
     "enabled": true,
@@ -56,7 +21,8 @@
     "types": [
       "album",
       "ep"
-    ]
+    ],
+    "_comment": "Used only as a matching pool (so a blog mention can be tied to a real release); MusicBrainz-only releases are not shown."
   },
   "feeds": [
     {
@@ -83,173 +49,223 @@
       "kind": "review",
       "weight": 1.5,
       "score_pattern": "\"rating\":\\s*([0-9]+(?:\\.[0-9])?)\\b",
-      "score_scale": 10
+      "score_scale": 10,
+      "outlet": "Pitchfork"
     },
     {
       "name": "Rolling Stone",
       "url": "https://www.rollingstone.com/music/music-album-reviews/feed/",
       "site": "https://www.rollingstone.com/",
       "kind": "review",
-      "weight": 1.3
+      "weight": 1.3,
+      "outlet": "Rolling Stone"
     },
     {
       "name": "NME",
       "url": "https://www.nme.com/reviews/album/feed",
       "site": "https://www.nme.com/",
       "kind": "review",
+      "weight": 1.2,
+      "outlet": "NME"
+    },
+    {
+      "name": "NME news",
+      "outlet": "NME",
+      "url": "https://www.nme.com/news/music/feed",
+      "site": "https://www.nme.com/",
+      "kind": "news",
       "weight": 1.2
     },
     {
-      "name": "Slant",
-      "enabled": false,
-      "note": "feed address now serves a web page",
-      "url": "https://www.slantmagazine.com/music/feed/",
-      "site": "https://www.slantmagazine.com/",
-      "kind": "review",
+      "name": "The FADER",
+      "outlet": "The FADER",
+      "url": "https://www.thefader.com/feed",
+      "site": "https://www.thefader.com/",
+      "kind": "news",
+      "weight": 1.2
+    },
+    {
+      "name": "FACT",
+      "outlet": "FACT",
+      "url": "https://www.factmag.com/feed/",
+      "site": "https://www.factmag.com/",
+      "kind": "news",
       "weight": 1.1
     },
     {
-      "name": "Paste",
-      "enabled": false,
-      "note": "blocks automated feed readers (403)",
-      "url": "https://www.pastemagazine.com/music/rss",
-      "site": "https://www.pastemagazine.com/",
-      "kind": "review",
-      "weight": 1.1
+      "name": "The Guardian Music",
+      "outlet": "The Guardian Music",
+      "url": "https://www.theguardian.com/music/rss",
+      "site": "https://www.theguardian.com/music",
+      "kind": "news",
+      "weight": 1.3
     },
     {
-      "name": "The Line of Best Fit",
-      "enabled": false,
-      "note": "feed address not found (404)",
-      "url": "https://www.thelineofbestfit.com/feeds/reviews",
-      "site": "https://www.thelineofbestfit.com/",
-      "kind": "review",
-      "weight": 1.1
+      "name": "The Guardian Music Blog",
+      "outlet": "The Guardian Music",
+      "url": "https://www.theguardian.com/music/musicblog/rss",
+      "site": "https://www.theguardian.com/music/musicblog",
+      "kind": "news",
+      "weight": 1.3
     },
     {
-      "name": "Exclaim!",
-      "enabled": false,
-      "note": "blocks automated readers (429 checkpoint)",
-      "url": "https://exclaim.ca/music/reviews/rss",
-      "site": "https://exclaim.ca/",
-      "kind": "review",
-      "weight": 1.0
-    },
-    {
-      "name": "Under the Radar",
-      "url": "https://www.undertheradarmag.com/site/rss",
-      "site": "https://www.undertheradarmag.com/",
+      "name": "Alternative Press",
+      "outlet": "Alternative Press",
+      "url": "https://www.altpress.com/feed/",
+      "site": "https://www.altpress.com/",
       "kind": "news",
       "weight": 1.0
     },
     {
-      "name": "Treble",
-      "enabled": false,
-      "note": "blocks automated feed readers (403)",
-      "url": "https://www.treblezine.com/feed/",
-      "site": "https://www.treblezine.com/",
-      "kind": "review",
-      "weight": 1.0
+      "name": "Rolling Stone news",
+      "outlet": "Rolling Stone",
+      "url": "https://www.rollingstone.com/music/feed/",
+      "site": "https://www.rollingstone.com/",
+      "kind": "news",
+      "weight": 1.3
     },
     {
-      "name": "Sputnikmusic",
-      "enabled": false,
-      "note": "blocks automated feed readers (403)",
-      "url": "https://www.sputnikmusic.com/feed/reviews",
-      "site": "https://www.sputnikmusic.com/",
-      "kind": "review",
-      "weight": 0.9
+      "name": "Billboard",
+      "outlet": "Billboard",
+      "url": "https://www.billboard.com/c/music/feed/",
+      "site": "https://www.billboard.com/",
+      "kind": "news",
+      "weight": 1.2
+    },
+    {
+      "name": "Pitchfork news",
+      "outlet": "Pitchfork",
+      "url": "https://pitchfork.com/feed/feed-news/rss",
+      "site": "https://pitchfork.com/",
+      "kind": "news",
+      "weight": 1.5
+    },
+    {
+      "name": "uDiscover Music",
+      "outlet": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/feed/",
+      "site": "https://www.udiscovermusic.com/",
+      "kind": "news",
+      "weight": 0.8
     },
     {
       "name": "Stereogum",
+      "outlet": "Stereogum",
       "url": "https://www.stereogum.com/feed/",
       "site": "https://www.stereogum.com/",
       "kind": "news",
-      "weight": 1.0
+      "weight": 1.2
     },
     {
-      "name": "Brooklyn Vegan",
-      "url": "https://www.brooklynvegan.com/feed/",
-      "site": "https://www.brooklynvegan.com/",
+      "name": "Nialler9",
+      "outlet": "Nialler9",
+      "url": "https://www.nialler9.com/feed/",
+      "site": "https://www.nialler9.com/",
       "kind": "news",
       "weight": 1.0
     },
     {
-      "name": "Consequence",
-      "url": "https://consequence.net/feed/",
-      "site": "https://consequence.net/",
-      "kind": "news",
-      "weight": 1.0
-    },
-    {
-      "name": "The Quietus",
-      "url": "https://thequietus.com/feed/",
-      "site": "https://thequietus.com/",
+      "name": "Aquarium Drunkard",
+      "outlet": "Aquarium Drunkard",
+      "url": "https://aquariumdrunkard.com/feed/",
+      "site": "https://aquariumdrunkard.com/",
       "kind": "news",
       "weight": 1.0
     },
     {
       "name": "Gorilla vs. Bear",
+      "outlet": "Gorilla vs. Bear",
       "url": "https://www.gorillavsbear.net/feed/",
       "site": "https://www.gorillavsbear.net/",
-      "kind": "news",
-      "weight": 0.8
-    },
-    {
-      "name": "Bandcamp Daily",
-      "url": "https://daily.bandcamp.com/feed",
-      "site": "https://daily.bandcamp.com/",
       "kind": "news",
       "weight": 1.0
     },
     {
-      "name": "Resident Advisor",
-      "enabled": false,
-      "note": "blocks automated readers (403)",
-      "url": "https://ra.co/xml/rss_news.xml",
-      "site": "https://ra.co/",
+      "name": "Obscure Sound",
+      "outlet": "Obscure Sound",
+      "url": "https://www.obscuresound.com/feed/",
+      "site": "https://www.obscuresound.com/",
       "kind": "news",
-      "weight": 1.0,
-      "genre": "Electronic"
+      "weight": 1.0
     },
     {
-      "name": "HotNewHipHop",
-      "url": "https://www.hotnewhiphop.com/feed",
-      "site": "https://www.hotnewhiphop.com/",
+      "name": "Drowned in Sound",
+      "outlet": "Drowned in Sound",
+      "url": "https://drownedinsound.substack.com/feed",
+      "site": "https://drownedinsound.substack.com/",
       "kind": "news",
-      "weight": 0.8,
-      "genre": "Hip-Hop"
+      "weight": 1.0
     },
     {
-      "name": "HipHopDX",
-      "enabled": false,
-      "note": "feed removed (410)",
-      "url": "https://hiphopdx.com/feed",
-      "site": "https://hiphopdx.com/",
+      "name": "Stereofox",
+      "outlet": "Stereofox",
+      "url": "https://www.stereofox.com/feed/",
+      "site": "https://www.stereofox.com/",
       "kind": "news",
-      "weight": 0.9,
-      "genre": "Hip-Hop"
+      "weight": 1.0
     },
     {
-      "name": "Invisible Oranges",
-      "url": "https://www.invisibleoranges.com/feed/",
-      "site": "https://www.invisibleoranges.com/",
+      "name": "New Music Buff",
+      "outlet": "New Music Buff",
+      "url": "https://newmusicbuff.com/feed/",
+      "site": "https://newmusicbuff.com/",
       "kind": "news",
-      "weight": 0.9,
-      "genre": "Metal"
+      "weight": 1.0
     },
     {
-      "name": "Decibel",
-      "url": "https://www.decibelmagazine.com/feed/",
-      "site": "https://www.decibelmagazine.com/",
+      "name": "HighClouds",
+      "outlet": "HighClouds",
+      "url": "https://highclouds.org/feed/",
+      "site": "https://highclouds.org/",
       "kind": "news",
-      "weight": 0.9,
-      "genre": "Metal"
+      "weight": 1.0
+    },
+    {
+      "name": "We All Want Someone to Shout For",
+      "outlet": "We All Want Someone to Shout For",
+      "url": "https://weallwantsomeone.org/feed/",
+      "site": "https://weallwantsomeone.org/",
+      "kind": "news",
+      "weight": 1.0
+    },
+    {
+      "name": "Indie Music Filter",
+      "outlet": "Indie Music Filter",
+      "url": "https://www.indiemusicfilter.com/feed/",
+      "site": "https://www.indiemusicfilter.com/",
+      "kind": "news",
+      "weight": 1.0
+    },
+    {
+      "name": "Atwood Magazine",
+      "outlet": "Atwood Magazine",
+      "url": "https://atwoodmagazine.com/feed/",
+      "site": "https://atwoodmagazine.com/",
+      "kind": "news",
+      "weight": 1.0
     }
   ],
-  "lastfm": {
-    "enabled": true,
-    "max_lookups": 150
-  },
-  "_kinds": "'review' feeds give scores and quotes; 'pick' feeds are critics' picks (badges) and count most in the ranking; 'news' feeds count as mentions and name upcoming albums."
+  "_kinds": "'review' feeds give scores and quotes; 'pick' feeds are critics' picks (badges) and count most in the ranking; 'news' feeds count as mentions and name upcoming albums.",
+  "unavailable": [
+    {
+      "outlet": "AllMusic Blog",
+      "why": "Blocks automated readers (403 on every feed URL)."
+    },
+    {
+      "outlet": "Indie Shuffle",
+      "why": "No working RSS feed (404)."
+    },
+    {
+      "outlet": "Fluxblog",
+      "why": "Feed timed out; retry later."
+    },
+    {
+      "outlet": "The Burning Ear",
+      "why": "Feed exists but is empty."
+    },
+    {
+      "outlet": "Ones to Watch",
+      "why": "No working RSS feed (404 / empty)."
+    }
+  ]
 }

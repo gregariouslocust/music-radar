@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Radar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Music Radar</h1>
+      <p class="sub">New releases, merged from critics, blogs and MusicBrainz. <span id="updated"></span></p>
+    </div>
+    <nav class="periods" id="periods" aria-label="Time period">
+      <button data-period="today">Today</button>
+      <button data-period="week">This week</button>
+      <button data-period="month">This month</button>
+      <button data-period="all">Last 4 months</button>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <div class="chips" id="genres" aria-label="Genres"></div>
+    <div class="chips subs" id="subgenres" aria-label="Subgenres"></div>
+    <div class="chips audience" id="audience" aria-label="Artist size"></div>
+    <p class="tiernote" id="tierNote"></p>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search artist or album" aria-label="Search">
+      <select id="type" aria-label="Release type">
+        <option value="">Albums and EPs</option>
+        <option value="Album">Albums only</option>
+        <option value="EP">EPs only</option>
+        <option value="Single">Singles only</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="date">Newest first</option>
+        <option value="score">Our score</option>
+        <option value="coverage">Most coverage</option>
+      </select>
+      <label class="toggle"><input id="covered" type="checkbox"> Only releases critics or blogs covered</label>
+    </div>
+  </section>
+
+  <main>
+    <p class="count" id="count"></p>
+    <ol class="grid" id="list"></ol>
+    <button class="more" id="more" hidden>Show more</button>
+    <p class="empty" id="empty" hidden>Nothing matches these filters yet.</p>
+  </main>
+
+  <footer>
+    Scores are our own: a weighted average of critic scores, linked to the original reviews. Covers, release dates and artist size come from Deezer, Apple Music and MusicBrainz. Artist size is estimated from Deezer fans, because Spotify doesn't share monthly listeners.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
