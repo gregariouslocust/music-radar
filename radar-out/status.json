@@ -1,39 +1,37 @@
 {
- "generated_at": "2026-12-17T19:22:55.293577+00:00",
- "seconds": 1360,
- "albums": 719,
- "reviewed": 132,
- "with_cover": 711,
+ "generated_at": "2026-12-17T20:57:15.229530+00:00",
+ "seconds": 1478,
+ "albums": 1310,
+ "reviewed": 134,
+ "with_cover": 1302,
  "budget": {
-  "deezer_lookups": 1109,
-  "apple_lookups": 32,
-  "page_reads": 300,
-  "wikipedia": 0,
+  "deezer_lookups": 2334,
+  "apple_lookups": 0,
+  "page_reads": 31,
+  "wikipedia": 120,
   "lastfm": 0
  },
  "calls": {
-  "pitchfork.com": 37,
-  "www.theguardian.com": 17,
-  "www.rollingstone.com": 13,
-  "www.nme.com": 12,
+  "pitchfork.com": 3,
+  "www.theguardian.com": 7,
+  "www.rollingstone.com": 3,
+  "www.nme.com": 2,
   "www.stereogum.com": 3,
-  "www.clashmusic.com": 10,
-  "thequietus.com": 26,
-  "diymag.com": 4,
-  "beatsperminute.com": 30,
-  "www.popmatters.com": 102,
-  "www.angrymetalguy.com": 13,
-  "www.rapreviews.com": 5,
-  "americana-uk.com": 8,
-  "www.musicomh.com": 20,
+  "www.clashmusic.com": 6,
+  "thequietus.com": 7,
+  "diymag.com": 2,
+  "beatsperminute.com": 3,
+  "www.popmatters.com": 13,
+  "www.angrymetalguy.com": 3,
+  "www.rapreviews.com": 1,
+  "americana-uk.com": 2,
+  "www.musicomh.com": 1,
   "atwoodmagazine.com": 2,
-  "daily.bandcamp.com": 16,
-  "stereogum.com": 15,
-  "api.deezer.com": 2601,
-  "itunes.apple.com": 31,
+  "daily.bandcamp.com": 4,
+  "api.deezer.com": 3860,
   "rss.marketingtools.apple.com": 2,
   "api.listenbrainz.org": 1,
-  "musicbrainz.org": 43,
+  "musicbrainz.org": 15,
   "www.thefader.com": 1,
   "www.factmag.com": 1,
   "www.billboard.com": 1,
@@ -48,12 +46,13 @@
   "highclouds.org": 1,
   "weallwantsomeone.org": 1,
   "www.indiemusicfilter.com": 1,
-  "xlr8r.com": 1
+  "xlr8r.com": 1,
+  "en.wikipedia.org": 150
  },
  "failures": {
   "musicbrainz.org": 2,
   "drownedinsound.substack.com": 1,
-  "daily.bandcamp.com": 1
+  "en.wikipedia.org": 1
  },
  "sources": [
   {
@@ -150,7 +149,7 @@
    "outlet": "musicOMH",
    "feed": "https://www.musicomh.com/reviews/albums/feed",
    "ok": true,
-   "items": 20
+   "items": 0
   },
   {
    "outlet": "Atwood Magazine",
@@ -167,12 +166,12 @@
   {
    "source": "Apple Music US chart",
    "ok": true,
-   "items": 100
+   "items": 95
   },
   {
    "source": "Apple Music UK chart",
    "ok": true,
-   "items": 100
+   "items": 92
   },
   {
    "source": "Deezer chart",
@@ -182,12 +181,12 @@
   {
    "source": "ListenBrainz fresh releases",
    "ok": true,
-   "releases": 5287
+   "releases": 5290
   },
   {
    "source": "MusicBrainz",
    "ok": true,
-   "releases": 5205
+   "releases": 5207
   },
   {
    "blog": "NME",
@@ -291,8 +290,8 @@
   },
   {
    "blog": "Bandcamp Daily",
-   "ok": false,
-   "error": "<HTTPError 503: 'No healthy backends'>"
+   "ok": true,
+   "items": 39
   },
   {
    "blog": "The Quietus",
@@ -312,54 +311,50 @@
  ],
  "log": [
   "feed Pitchfork: 30 items, 0s",
-  "feed Pitchfork: 30 items, 1s",
+  "feed Pitchfork: 30 items, 0s",
   "feed The Guardian: 20 items, 0s",
   "feed Rolling Stone: 20 items, 1s",
   "feed NME: 10 items, 0s",
   "feed Stereogum: 40 items, 0s",
-  "feed Stereogum: 40 items, 1s",
+  "feed Stereogum: 40 items, 0s",
   "feed Clash: 10 items, 0s",
   "feed The Quietus: 64 items, 2s",
   "feed DIY: 50 items, 2s",
-  "feed Beats Per Minute: 60 items, 5s",
-  "feed PopMatters: 200 items, 0s",
+  "feed Beats Per Minute: 60 items, 2s",
+  "feed PopMatters: 200 items, 1s",
   "feed Angry Metal Guy: 20 items, 1s",
   "feed RapReviews: 6 items, 1s",
-  "feed Americana UK: 10 items, 0s",
-  "feed musicOMH: 20 items, 1s",
-  "feed Atwood Magazine: 15 items, 0s",
+  "feed Americana UK: 10 items, 1s",
+  "feed musicOMH: 0 items, 0s",
+  "feed Atwood Magazine: 15 items, 1s",
   "feed Bandcamp Daily: 39 items, 0s",
-  "seeding 296 reviews from the previous site",
-  "reviews Pitchfork: {'new': 34, 'matched': 34, 'skipped': 0, 'unconfirmed': 5}",
-  "reviews The Guardian: {'new': 20, 'matched': 10, 'skipped': 5, 'unconfirmed': 2}",
-  "reviews Rolling Stone: {'new': 10, 'matched': 9, 'skipped': 0, 'unconfirmed': 0}",
-  "reviews NME: {'new': 10, 'matched': 10, 'skipped': 0, 'unconfirmed': 0}",
-  "reviews Stereogum: {'new': 18, 'matched': 9, 'skipped': 0, 'unconfirmed': 0}",
-  "reviews Clash: {'new': 10, 'matched': 8, 'skipped': 1, 'unconfirmed': 0}",
-  "reviews The Quietus: {'new': 66, 'matched': 17, 'skipped': 43, 'unconfirmed': 0}",
-  "reviews DIY: {'new': 50, 'matched': 2, 'skipped': 48, 'unconfirmed': 0}",
-  "reviews Beats Per Minute: {'new': 30, 'matched': 29, 'skipped': 0, 'unconfirmed': 0}",
-  "reviews PopMatters: {'new': 173, 'matched': 117, 'skipped': 5, 'unconfirmed': 0}",
-  "reviews Angry Metal Guy: {'new': 20, 'matched': 10, 'skipped': 9, 'unconfirmed': 0}",
-  "reviews RapReviews: {'new': 6, 'matched': 4, 'skipped': 2, 'unconfirmed': 0}",
-  "reviews Americana UK: {'new': 10, 'matched': 6, 'skipped': 3, 'unconfirmed': 0}",
-  "reviews musicOMH: {'new': 20, 'matched': 19, 'skipped': 1, 'unconfirmed': 0}",
-  "reviews Atwood Magazine: {'new': 15, 'matched': 0, 'skipped': 15, 'unconfirmed': 0}",
-  "reviews Bandcamp Daily: {'new': 39, 'matched': 10, 'skipped': 27, 'unconfirmed': 0}",
-  "calls so far: {'pitchfork.com': 36, 'www.theguardian.com': 16, 'www.rollingstone.com': 12, 'www.nme.com': 11, 'www.stereogum.com': 2, 'www.clashmusic.com': 10, 'thequietus.com': 25, 'diymag.com': 3, 'beatsperminute.com': 30, 'www.popmatters.com': 102, 'www.angrymetalguy.com': 13, 'www.rapreviews.com': 5, 'americana-uk.com': 8, 'www.musicomh.com': 20, 'atwoodmagazine.com': 1, 'daily.bandcamp.com': 13, 'stereogum.com': 15, 'api.deezer.com': 112, 'itunes.apple.com': 31}",
-  "step reviews: 231s",
+  "reviews Pitchfork: {'new': 0, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews The Guardian: {'new': 5, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Rolling Stone: {'new': 0, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews NME: {'new': 0, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Stereogum: {'new': 0, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Clash: {'new': 5, 'matched': 5, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews The Quietus: {'new': 4, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews DIY: {'new': 0, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Beats Per Minute: {'new': 1, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews PopMatters: {'new': 12, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Angry Metal Guy: {'new': 1, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews RapReviews: {'new': 0, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Americana UK: {'new': 1, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "reviews Atwood Magazine: {'new': 1, 'matched': 0, 'skipped': 1, 'unconfirmed': 0}",
+  "reviews Bandcamp Daily: {'new': 2, 'matched': 0, 'skipped': 0, 'unconfirmed': 0}",
+  "calls so far: {'pitchfork.com': 2, 'www.theguardian.com': 6, 'www.rollingstone.com': 2, 'www.nme.com': 1, 'www.stereogum.com': 2, 'www.clashmusic.com': 6, 'thequietus.com': 6, 'diymag.com': 1, 'beatsperminute.com': 3, 'www.popmatters.com': 13, 'www.angrymetalguy.com': 3, 'www.rapreviews.com': 1, 'americana-uk.com': 2, 'www.musicomh.com': 1, 'atwoodmagazine.com': 1, 'daily.bandcamp.com': 3, 'api.deezer.com': 6}",
+  "step reviews: 32s",
   "step charts: 2s",
-  "ListenBrainz: 5287 releases",
+  "ListenBrainz: 5290 releases",
   "MusicBrainz 2026-12-17: <HTTPError 503: 'Service Temporarily Unavailable'>",
-  "MusicBrainz 2026-12-17: 19 releases, 97s",
-  "MusicBrainz 2026-12-16: 48 releases, 58s",
-  "MusicBrainz 2026-12-15: 40 releases, 104s",
-  "MusicBrainz 2026-12-14: <HTTPError 503: 'Service Temporarily Unavailable'>",
-  "MusicBrainz 2026-12-14: 26 releases, 32s",
-  "releases: time limit reached at 2026-12-03; the next run carries on",
-  "releases: 5205 from ListenBrainz/MusicBrainz, 583 kept",
-  "step releases: 1088s",
-  "step enrich: 0s"
+  "MusicBrainz 2026-12-17: 19 releases, 38s",
+  "MusicBrainz 2026-12-16: <HTTPError 503: 'Service Temporarily Unavailable'>",
+  "MusicBrainz 2026-12-16: 48 releases, 66s",
+  "releases: time limit reached at 2026-11-26; the next run carries on",
+  "releases: 5207 from ListenBrainz/MusicBrainz, 1191 kept",
+  "step releases: 1047s",
+  "step enrich: 385s"
  ],
  "lastfm": false
 }

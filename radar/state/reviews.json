@@ -90,7 +90,7 @@
 "outlet": "Americana UK",
 "quote": "Slow-paced and serene songs for a Texas-based songwriter with a guest appearance from Will Oldham. There’s joy, and there’s melancholy. And although there’s plenty of the latter in Nicole Hale’s music, beyond the surface you can [...]",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://americana-uk.com/nicole-hale-there-is-a-place",
 "weight": 0.9
 },
@@ -104,6 +104,16 @@
 "tries": 1,
 "url": "https://americana-uk.com/windsong-human-conditions",
 "weight": 0.9
+},
+"https://atwoodmagazine.com/2026-eps-of-the-year/": {
+"date": "2026-12-17T19:00:28+00:00",
+"headline": "The 26 Best EPs of 2026",
+"outlet": "Atwood Magazine",
+"quote": "Atwood Magazine celebrates the music that had the greatest impact on our lives this year. From Little Simz, Oh Wonder, and KiiiKiii to Sarkodie, Debbii Dawson, corook, néomí, and Witch Post, here are the 26 Best EPs of 2026!",
+"reason": "not a review page",
+"tries": 1,
+"url": "https://atwoodmagazine.com/2026-eps-of-the-year/",
+"weight": 0.8
 },
 "https://atwoodmagazine.com/cpbf-camp-bedford-sos-polaroids-on-your-wall-ep-interview-music-video-premiere/": {
 "date": "2026-12-10T18:54:19+00:00",
@@ -442,39 +452,6 @@
 "url": "https://beatsperminute.com/album-review-kee-avil-vapor/",
 "weight": 1.0
 },
-"https://beatsperminute.com/album-review-le-ren-dont-be-funny-without-me/": {
-"album": "le ren::dont be funny without me",
-"date": "2026-10-01T04:01:27+00:00",
-"headline": "",
-"how": "address",
-"outlet": "Beats Per Minute",
-"quote": "There are some artists who just sound so inherently comfortable in their music that it’s impossible to imagine them never not making it.",
-"tries": 1,
-"url": "https://beatsperminute.com/album-review-le-ren-dont-be-funny-without-me/",
-"weight": 1.0
-},
-"https://beatsperminute.com/album-review-leon-majcen-the-leaving-kind/": {
-"album": "leon majcen::leaving kind",
-"date": "2026-10-06T04:01:48+00:00",
-"headline": "",
-"how": "address",
-"outlet": "Beats Per Minute",
-"quote": "A life on the road isn’t for everyone, but it’s definitely for Leon Majcen. When not between motel rooms and rowdy bars, he’s in Nashville churning out enough music to label him prolific in his field.",
-"tries": 1,
-"url": "https://beatsperminute.com/album-review-leon-majcen-the-leaving-kind/",
-"weight": 1.0
-},
-"https://beatsperminute.com/album-review-logic1000-confirmation/": {
-"album": "logic1000::confirmation",
-"date": "2026-10-02T04:01:29+00:00",
-"headline": "Album Review: Logic1000 – Confirmation!",
-"how": "headline",
-"outlet": "Beats Per Minute",
-"quote": "As sound as it is to build around a track featuring Christine & The Queens, the remainder of Logic1000’s sophomore album ends up feeling like a loose collection of compilation cuts and B-sides instead of an exclusive compendium.",
-"tries": 1,
-"url": "https://beatsperminute.com/album-review-logic1000-confirmation/",
-"weight": 1.0
-},
 "https://beatsperminute.com/album-review-max-richter-while-the-flood-rages/": {
 "album": "max richter::while flood rages",
 "date": "2026-10-20T04:01:21+00:00",
@@ -530,17 +507,6 @@
 "url": "https://beatsperminute.com/album-review-they-are-gutting-a-body-of-water-kool-faith-loosies-ii/",
 "weight": 1.0
 },
-"https://beatsperminute.com/album-review-tinashe-popstar/": {
-"album": "tinashe::popstar",
-"date": "2026-10-05T04:01:17+00:00",
-"headline": "Album Review: Tinashe – Popstar",
-"how": "headline",
-"outlet": "Beats Per Minute",
-"quote": "The title is the whole argument. Tinashe has spent the latter part of her career to date being the example everybody reached for when they wanted to talk about leaving a major label.",
-"tries": 1,
-"url": "https://beatsperminute.com/album-review-tinashe-popstar/",
-"weight": 1.0
-},
 "https://beatsperminute.com/album-review-troye-sivan-shes-the-best/": {
 "album": "troye sivan::shes best",
 "date": "2026-10-15T04:01:54+00:00",
@@ -569,7 +535,7 @@
 "outlet": "Beats Per Minute",
 "quote": "Ivan Pavlovich has a figure he keeps coming back to, and it is worth sitting with for a second. Rockstar’s vice president of music says there are over 800 in Grand Theft Auto VI right now.",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://beatsperminute.com/album-review-various-artists-grand-theft-auto-vi-the-album/",
 "weight": 1.0
 },
@@ -651,7 +617,7 @@
 "outlet": "Bandcamp Daily",
 "quote": "Dope bars, steady beats, kickback vibes: The New York hip-hop mainstays never miss. Read full story on the Bandcamp Daily .",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review",
 "weight": 0.8
 },
@@ -722,7 +688,7 @@
 "outlet": "Bandcamp Daily",
 "quote": "Analog Africa celebrates the shape-shifting grooves—and indomitable spirit—of Johannesburg's townships under apartheid. Read full story on the Bandcamp Daily .",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review",
 "weight": 0.8
 },
@@ -1976,89 +1942,6 @@
 "url": "https://pitchfork.com/reviews/albums/yuma-koda-amid-kinos/",
 "weight": 1.5
 },
-"https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week/": {
-"album": "westside cowboy::it goes on",
-"badge": "Album of the Week",
-"date": "2026-08-18T14:16:12+00:00",
-"headline": "",
-"how": "address",
-"outlet": "Stereogum",
-"tries": 1,
-"url": "https://stereogum.com/2508517/album-of-the-week-westside-cowboy-it-goes-on/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2509250/album-of-the-week-maripool-rotten-luck/reviews/album-of-the-week/": {
-"album": "maripool::rotten luck",
-"badge": "Album of the Week",
-"date": "2026-08-25T15:15:54+00:00",
-"headline": "",
-"how": "address",
-"outlet": "Stereogum",
-"tries": 1,
-"url": "https://stereogum.com/2509250/album-of-the-week-maripool-rotten-luck/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week/": {
-"badge": "Album of the Week",
-"date": "2026-09-01T15:42:53+00:00",
-"headline": "Album Of The Week: Lily Seabird 'Lightspheres On Their Way'",
-"outlet": "Stereogum",
-"reason": "not about one album",
-"tries": 1,
-"url": "https://stereogum.com/2509424/album-of-the-week-lily-seabird-lightspheres-on-their-way/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week/": {
-"album": "this is lorelei::singer in my band",
-"badge": "Album of the Week",
-"date": "2026-09-08T14:05:45+00:00",
-"headline": "",
-"how": "address",
-"outlet": "Stereogum",
-"tries": 1,
-"url": "https://stereogum.com/2510281/album-of-the-week-this-is-lorelei-the-singer-in-my-band/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2511446/album-of-the-week-slow-pulp-melodie/reviews/album-of-the-week/": {
-"badge": "Album of the Week",
-"date": "2026-09-15T15:27:35+00:00",
-"headline": "Album Of The Week: Slow Pulp 'Melodie'",
-"outlet": "Stereogum",
-"reason": "not about one album",
-"tries": 1,
-"url": "https://stereogum.com/2511446/album-of-the-week-slow-pulp-melodie/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2511953/album-of-the-week-gilla-band-pugnello/reviews/album-of-the-week/": {
-"badge": "Album of the Week",
-"date": "2026-09-22T14:08:27+00:00",
-"headline": "Album Of The Week: Gilla Band 'Pugnello'",
-"outlet": "Stereogum",
-"reason": "not about one album",
-"tries": 1,
-"url": "https://stereogum.com/2511953/album-of-the-week-gilla-band-pugnello/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week/": {
-"badge": "Album of the Week",
-"date": "2026-09-29T13:42:50+00:00",
-"headline": "Album Of The Week: Greg Freeman 'All Set The Bone'",
-"outlet": "Stereogum",
-"reason": "not about one album",
-"tries": 1,
-"url": "https://stereogum.com/2512728/album-of-the-week-greg-freeman-all-set-the-bone/reviews/album-of-the-week/",
-"weight": 1.2
-},
-"https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week/": {
-"badge": "Album of the Week",
-"date": "2026-10-06T15:00:16+00:00",
-"headline": "Album Of The Week: Cameron Winter 'Live At Carnegie Hall'",
-"outlet": "Stereogum",
-"reason": "not about one album",
-"tries": 1,
-"url": "https://stereogum.com/2513341/album-of-the-week-cameron-winter-live-at-carnegie-hall/reviews/album-of-the-week/",
-"weight": 1.2
-},
 "https://stereogum.com/2514364/album-of-the-week-sophia-stel-the-greatest-album-of-all-time/reviews/album-of-the-week/": {
 "badge": "Album of the Week",
 "date": "2026-10-13T14:38:41+00:00",
@@ -2468,7 +2351,7 @@
 "outlet": "The Quietus",
 "quote": "The trashy hedonism of the Kirkwood, Missouri, singer-songwriter marks a refreshing and invigorating break from the clean girls and high school plastics dominating the current pop scene, finds Kate French-Morris Who is the worst man in…",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://thequietus.com/quietus-reviews/album-of-the-week/slayyyter-worst-man-in-america-review/",
 "weight": 1.1
 },
@@ -2489,7 +2372,7 @@
 "outlet": "The Quietus",
 "quote": "Bruce Gilbert London Orbital The Wire co-founder's soundtrack to Chris Petit's psychogeographical film from 2002 feels eerily prescient of our own boring future London Orbital by Bruce Gilbert Anyone who has been eagerly awaiting the…",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://thequietus.com/quietus-reviews/bruce-gilbert-london-orbital-review/",
 "weight": 1.1
 },
@@ -2499,7 +2382,7 @@
 "outlet": "The Quietus",
 "quote": "Crys Cole Testing The Waters Originally conceived as a 2023 radio commission from Germany’s WDR 3, the new album from the Berlin-based Canadian sound artist rewards deep engagement from its listeners Testing the Waters by crys cole Crys…",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://thequietus.com/quietus-reviews/crys-cole-testing-the-waters-review/",
 "weight": 1.1
 },
@@ -2683,7 +2566,7 @@
 "outlet": "The Quietus",
 "quote": "Tom Mudd Cord Collisions The British computer music wizard recreates the guitar from scratch – as software PP-19: Cord Collisions by Tom Mudd A throughline in much of the AI slop I’ve encountered over the past few years is an obsession…",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://thequietus.com/quietus-reviews/tom-mudd-cord-collisions/",
 "weight": 1.1
 },
@@ -3026,11 +2909,11 @@
 "date": "2026-12-16T17:18:55+00:00",
 "headline": "Szivilizs – Totätänzer Review",
 "outlet": "Angry Metal Guy",
-"quote": "\"For some inexplicable reason, the promo pit in December is regularly littered with absurd projects, crappy-looking one-man basement black metal, and a new Ulver .",
+"quote": "For some inexplicable reason, the promo pit in December is regularly littered with absurd projects, crappy-looking one-man basement black metal, and a new Ulver .",
 "raw": "4.0/5",
 "reason": "album not identified",
 "score": 80.0,
-"tries": 1,
+"tries": 2,
 "url": "https://www.angrymetalguy.com/szivilizs-totatanzer-review/",
 "weight": 0.9
 },
@@ -3079,6 +2962,17 @@
 "url": "https://www.clashmusic.com/reviews/cosign-this-is-what-it-feels-like/",
 "weight": 1.1
 },
+"https://www.clashmusic.com/reviews/django-django-doveland/": {
+"album": "django django::doveland",
+"date": "2026-11-09T09:30:05+00:00",
+"headline": "Django Django – Doveland",
+"how": "headline",
+"outlet": "Clash",
+"quote": "Somewhere in Wisconsin, it’s said, there’s a town called Doveland. People claim their grandparents lived there and even keep souvenirs as proof, yet it doesn’t appear on any map and almost certainly never existed.",
+"tries": 1,
+"url": "https://www.clashmusic.com/reviews/django-django-doveland/",
+"weight": 1.1
+},
 "https://www.clashmusic.com/reviews/don-toliver-nitrous/": {
 "album": "don toliver::nitrous",
 "date": "2026-12-04T09:44:48+00:00",
@@ -3111,6 +3005,17 @@
 "url": "https://www.clashmusic.com/reviews/james-getting-away-with-it-the-story-of-a-remarkable-band/",
 "weight": 1.1
 },
+"https://www.clashmusic.com/reviews/la-roux-old-flames/": {
+"album": "la roux::old flames",
+"date": "2026-11-12T10:02:18+00:00",
+"headline": "La Roux – Old Flames",
+"how": "headline",
+"outlet": "Clash",
+"quote": "The flagship lyric of La Roux’s new album—“Old flames burn out”—is its simplest and most poignant.",
+"tries": 1,
+"url": "https://www.clashmusic.com/reviews/la-roux-old-flames/",
+"weight": 1.1
+},
 "https://www.clashmusic.com/reviews/peter-gabriel-oi/": {
 "album": "peter gabriel::oi",
 "date": "2026-11-26T12:17:17+00:00",
@@ -3122,6 +3027,28 @@
 "url": "https://www.clashmusic.com/reviews/peter-gabriel-oi/",
 "weight": 1.1
 },
+"https://www.clashmusic.com/reviews/radie-peat-no-human-tongue-can-tell/": {
+"album": "radie peat::no human tongue can tell",
+"date": "2026-11-13T11:47:30+00:00",
+"headline": "Radie Peat – No Human Tongue Can Tell",
+"how": "headline",
+"outlet": "Clash",
+"quote": "Lankum have emerged as a profound force in Irish music, matching the well-spring of traditional song to some intense, groundbreaking arrangements.",
+"tries": 1,
+"url": "https://www.clashmusic.com/reviews/radie-peat-no-human-tongue-can-tell/",
+"weight": 1.1
+},
+"https://www.clashmusic.com/reviews/rex-orange-county-dream-fatigue/": {
+"album": "rex orange county::dream fatigue",
+"date": "2026-11-11T09:46:37+00:00",
+"headline": "Rex Orange County – Dream Fatigue",
+"how": "headline",
+"outlet": "Clash",
+"quote": "Now a decade in, Rex Orange County remains one of music’s most poetic sentimentalists.",
+"tries": 1,
+"url": "https://www.clashmusic.com/reviews/rex-orange-county-dream-fatigue/",
+"weight": 1.1
+},
 "https://www.clashmusic.com/reviews/serpentwithfeet-sentinel/": {
 "album": "serpentwithfeet::sentinel",
 "date": "2026-12-04T09:56:21+00:00",
@@ -3131,6 +3058,17 @@
 "quote": "Arriving two years after his paean to queer love and nightlife, ‘GRIP’, serpentwithfeet returns with a transitional EP of modern classical, vocal-led hymnals as confounding as they are arresting.",
 "tries": 1,
 "url": "https://www.clashmusic.com/reviews/serpentwithfeet-sentinel/",
+"weight": 1.1
+},
+"https://www.clashmusic.com/reviews/shygirl-swallow/": {
+"album": "shygirl::swallow",
+"date": "2026-11-09T16:50:30+00:00",
+"headline": "Shygirl – SWALLOW!",
+"how": "headline",
+"outlet": "Clash",
+"quote": "‘Swallow’, as defined by Merriam-Webster, can refer to either the feathered avian or the act of consuming, of taking something in.",
+"tries": 1,
+"url": "https://www.clashmusic.com/reviews/shygirl-swallow/",
 "weight": 1.1
 },
 "https://www.clashmusic.com/reviews/skepta-the-fork-and-knife/": {
@@ -3553,17 +3491,6 @@
 "url": "https://www.nme.com/reviews/album/u2-carnaval-de-luz-review-3975730",
 "weight": 1.2
 },
-"https://www.popmatters.com/a-place-for-owls-all-thieves-1": {
-"album": "a place for owls::all thieves vol 1",
-"date": "2026-09-21T13:55:00+00:00",
-"headline": "A Place for Owls Build Strength Upon Strength on 'All Thieves, Vol. 1' » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "A Place for Owls' new album demonstrates the fruitfulness of collaborating with others, whether that looks like leaning on them or borrowing from them.",
-"tries": 1,
-"url": "https://www.popmatters.com/a-place-for-owls-all-thieves-1",
-"weight": 1.0
-},
 "https://www.popmatters.com/adela-prima-review": {
 "album": "adela::prima",
 "date": "2026-11-11T13:23:12+00:00",
@@ -3614,7 +3541,7 @@
 "outlet": "PopMatters",
 "quote": "Armand Hammer's Snakes & Ladders is a testament to hip-hop's ability to dissect the reality it inhabits while still, magically, existing in a world of its own.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/armand-hammer-snakes-ladders",
 "weight": 1.0
 },
@@ -3639,16 +3566,6 @@
 "url": "https://www.popmatters.com/balthvs-concert-2026",
 "weight": 1.0
 },
-"https://www.popmatters.com/bayonne-filter-review": {
-"date": "2026-09-01T12:55:05+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "With Filter , Bayonne demonstrates how the lushness of adult pop can coexist with the modular logic of modern bedroom production.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/bayonne-filter-review",
-"weight": 1.0
-},
 "https://www.popmatters.com/beabadoobee-pylon": {
 "album": "beabadoobee::pylon",
 "date": "2026-10-27T13:15:00+00:00",
@@ -3660,17 +3577,6 @@
 "url": "https://www.popmatters.com/beabadoobee-pylon",
 "weight": 1.0
 },
-"https://www.popmatters.com/beartooth-pure-ecstasy": {
-"album": "beartooth::pure ecstasy",
-"date": "2026-08-27T12:22:33+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Pure Ecstasy 's highlight is Shomo's undeniable talent for pop songwriting; however, it also pushes Beartooth's heaviness into new directions.",
-"tries": 1,
-"url": "https://www.popmatters.com/beartooth-pure-ecstasy",
-"weight": 1.0
-},
 "https://www.popmatters.com/blodtar-monark": {
 "album": "blodtar::monark",
 "date": "2026-10-20T12:00:00+00:00",
@@ -3680,28 +3586,6 @@
 "quote": "Where Blodtår differentiate themselves, especially on their new record, is in how they open up melodic Swedish black metal heritage toward a folk application.",
 "tries": 1,
 "url": "https://www.popmatters.com/blodtar-monark",
-"weight": 1.0
-},
-"https://www.popmatters.com/bonobo-distance-in-static": {
-"album": "bonobo::distance in static",
-"date": "2026-09-21T14:00:42+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Distance in Static is like a conversation between two halves of Bonobo's brain. It's a bold statement and shows him finding new ways to connect with audiences.",
-"tries": 1,
-"url": "https://www.popmatters.com/bonobo-distance-in-static",
-"weight": 1.0
-},
-"https://www.popmatters.com/brandon-flowers-thrasher": {
-"album": "brandon flowers::thrasher",
-"date": "2026-08-25T13:39:19+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Brandon Flowers' melodies are largely airy, ebullient, even life-affirming. Articulating the troubles we face, he also, and perhaps ultimately, pays homage to our resilience.",
-"tries": 1,
-"url": "https://www.popmatters.com/brandon-flowers-thrasher",
 "weight": 1.0
 },
 "https://www.popmatters.com/brandon-locher-rahu-ketu": {
@@ -3721,7 +3605,7 @@
 "outlet": "PopMatters",
 "quote": "Buddy Miller is a remarkable collaborator, and his new solo album comes loaded with guest stars. He makes it all sound so easy that it’s possible to miss just how good it is.",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.popmatters.com/buddy-miller-self-titled",
 "weight": 1.0
 },
@@ -3734,27 +3618,6 @@
 "quote": "The former Wailin' Jenny Cara Luft battles ADHD with help from her Quadrangle of Awesomeness. The results are deeply personal and kindhearted.",
 "tries": 1,
 "url": "https://www.popmatters.com/cara-luft-my-heart-will",
-"weight": 1.0
-},
-"https://www.popmatters.com/carly-rae-jepsen-day-night": {
-"album": "carly rae jepsen::day and night",
-"date": "2026-09-30T13:05:00+00:00",
-"headline": "Carly Rae Jepsen Finds Life's Balance on 'Day and Night' » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "On Day and Night , Carly Rae Jepsen blends funk, synths, and acoustics for an eclectic but cohesive collection of tunes about love, loss, and settling down.",
-"tries": 1,
-"url": "https://www.popmatters.com/carly-rae-jepsen-day-night",
-"weight": 1.0
-},
-"https://www.popmatters.com/carly-rae-jepsen-day-night-2": {
-"date": "2026-10-06T14:26:16+00:00",
-"headline": "Carly Rae Jepsen Catches a Vibe on 'Day and Night' » PopMatters",
-"outlet": "PopMatters",
-"quote": "What makes Day and Night succeed and stand out in Carly Rae Jepsen's discography is the confidence and strength that shine through the music.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/carly-rae-jepsen-day-night-2",
 "weight": 1.0
 },
 "https://www.popmatters.com/carmen-quill-harmless": {
@@ -3779,17 +3642,6 @@
 "url": "https://www.popmatters.com/charlie-kaplan-dobro",
 "weight": 1.0
 },
-"https://www.popmatters.com/chat-pile-who-loves-the-sun": {
-"album": "chat pile::who loves sun",
-"date": "2026-09-08T13:54:54+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Oklahoma noise band Chat Pile mix more melody into their bleak message on another powerful, unsettling collection, Who Loves the Sun .",
-"tries": 1,
-"url": "https://www.popmatters.com/chat-pile-who-loves-the-sun",
-"weight": 1.0
-},
 "https://www.popmatters.com/clara-mann-wishbone": {
 "album": "clara mann::wishbone",
 "date": "2026-10-21T12:21:27+00:00",
@@ -3801,17 +3653,6 @@
 "url": "https://www.popmatters.com/clara-mann-wishbone",
 "weight": 1.0
 },
-"https://www.popmatters.com/cor-de-lux-year-of-the-horse": {
-"album": "cor de lux::year of horse",
-"date": "2026-09-23T13:25:00+00:00",
-"headline": "Cor de Lux Explode on 'Year of the Horse' » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "North Carolina's Cor de Lux level up in every way with their third release, Year of the Horse, an exhilarating blast of noise rock with heart.",
-"tries": 1,
-"url": "https://www.popmatters.com/cor-de-lux-year-of-the-horse",
-"weight": 1.0
-},
 "https://www.popmatters.com/cult-of-luna-shadow-review": {
 "date": "2026-11-03T13:58:00+00:00",
 "headline": "Cult of Luna Loom Large on 'In the Shadow of Your Shadow' » PopMatters",
@@ -3820,28 +3661,6 @@
 "reason": "album not identified",
 "tries": 1,
 "url": "https://www.popmatters.com/cult-of-luna-shadow-review",
-"weight": 1.0
-},
-"https://www.popmatters.com/dallas-burrow-modern-day": {
-"album": "dallas burrow::modern day vagabond",
-"date": "2026-09-24T12:10:00+00:00",
-"headline": "Dallas Burrow Shows He's From Texas in Hard-Earned Truths » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "Like Dallas Burrow, Townes Van Zandt was a proud Texan, and one presumes he would be pleased to see his music celebrated as part of this brilliant Lone Star fest.",
-"tries": 1,
-"url": "https://www.popmatters.com/dallas-burrow-modern-day",
-"weight": 1.0
-},
-"https://www.popmatters.com/david-virelles-creative-inspirations": {
-"album": "david virelles::creative inspirations",
-"date": "2026-09-24T12:20:00+00:00",
-"headline": "Jazz Pianist David Virelles Meets the Elders in Trio Imagination » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "Trio Imagination's David Virelles is one of the most interesting pianists on the scene, conjuring music that integrates his heritage into inquiring contemporary jazz.",
-"tries": 1,
-"url": "https://www.popmatters.com/david-virelles-creative-inspirations",
 "weight": 1.0
 },
 "https://www.popmatters.com/deathwards-realms-of-sin": {
@@ -3864,17 +3683,6 @@
 "quote": "Det Eviga Leendet stretch black metal towards the cosmic, the melodic, and the dissonant on Vehemence, without ever losing its harsher point of origin.",
 "tries": 1,
 "url": "https://www.popmatters.com/det-eviga-leendet-vehemence",
-"weight": 1.0
-},
-"https://www.popmatters.com/dexys-midnight-runners-love": {
-"album": "dexys midnight runners::love",
-"date": "2026-08-31T13:56:10+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "LOVE is the first album credited to Dexys Midnight Runners since 1985, an apposite gesture since the themes and undertones link back to Don't Stand Me Down .",
-"tries": 1,
-"url": "https://www.popmatters.com/dexys-midnight-runners-love",
 "weight": 1.0
 },
 "https://www.popmatters.com/django-django-doveland": {
@@ -3921,16 +3729,6 @@
 "url": "https://www.popmatters.com/editors-surface-echo-sound",
 "weight": 1.0
 },
-"https://www.popmatters.com/elanor-moss-the-knife": {
-"date": "2026-08-19T13:00:34+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Elanor Moss' The Knife, The Needle shows what the songwriter set out to answer: you can live with contradiction. Indeed, love is a knife and a needle.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/elanor-moss-the-knife",
-"weight": 1.0
-},
 "https://www.popmatters.com/elena-pinderhughes-i-hope-you": {
 "date": "2026-10-29T12:10:00+00:00",
 "headline": "Superb Jazz Flautist Elena Pinderhughes Debuts as a Leader » PopMatters",
@@ -3963,16 +3761,6 @@
 "url": "https://www.popmatters.com/embla-and-the-karidotters-fool",
 "weight": 1.0
 },
-"https://www.popmatters.com/emma-ruth-rundle-these-killing": {
-"date": "2026-09-17T13:38:57+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "This is the album Emma Ruth Rundle has long wanted and been destined to make. These Killing Times marks the actualization of a signature artist.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/emma-ruth-rundle-these-killing",
-"weight": 1.0
-},
 "https://www.popmatters.com/empress-of-dream-house": {
 "album": "empress of::dream house",
 "date": "2026-10-26T13:15:06+00:00",
@@ -3984,44 +3772,13 @@
 "url": "https://www.popmatters.com/empress-of-dream-house",
 "weight": 1.0
 },
-"https://www.popmatters.com/enneads-self-titled": {
-"date": "2026-09-15T14:00:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Enneads are a group rich with sonic possibilities, and their music works magnificently with a good set of headphones and an open musical mind.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/enneads-self-titled",
-"weight": 1.0
-},
-"https://www.popmatters.com/epitaphe-iii-review": {
-"album": "epitaphe::epitaphe 3",
-"date": "2026-09-30T12:30:00+00:00",
-"headline": "Epitaphe Showcase Their Progressive Death Metal on 'III' » PopMatters",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "III may have little in common on the surface with Epitaphe's early death/doom, but that history is precisely what makes their current direction work.",
-"tries": 1,
-"url": "https://www.popmatters.com/epitaphe-iii-review",
-"weight": 1.0
-},
-"https://www.popmatters.com/evil-island-terraform-afterlife": {
-"date": "2026-08-19T13:34:51+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Featuring members of the beloved Blood Brothers, Evil Island's debut shows significant growth while delivering what made their previous band so essential.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/evil-island-terraform-afterlife",
-"weight": 1.0
-},
 "https://www.popmatters.com/fabian-almazan-world-of-wound": {
 "date": "2026-12-01T15:19:13+00:00",
 "headline": "Fabian Almazan Reinvents Solo Piano for a Warming World",
 "outlet": "PopMatters",
 "quote": "On A World of Wounds , Fabian Almazan stretches solo piano with electronics and the voices of climate activists and Miami residents, and the risk pays off.",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.popmatters.com/fabian-almazan-world-of-wound",
 "weight": 1.0
 },
@@ -4069,17 +3826,6 @@
 "url": "https://www.popmatters.com/fontaines-d-c-dopamine-chamber",
 "weight": 1.0
 },
-"https://www.popmatters.com/frederico7-brasileirou-review": {
-"album": "frederico7::brasileirou",
-"date": "2026-08-19T12:53:01+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Inspired by the bossa nova and funk legends of his home country, Brazil, and the varied scenes in Austin, Texas, Frederico7 is an artist in motion.",
-"tries": 1,
-"url": "https://www.popmatters.com/frederico7-brasileirou-review",
-"weight": 1.0
-},
 "https://www.popmatters.com/galactic-concert-2026": {
 "date": "2026-11-24T14:43:19+00:00",
 "headline": "Galactic Conjure a Devilishly Groovy Halloween at the Fillmore",
@@ -4100,28 +3846,6 @@
 "url": "https://www.popmatters.com/geese-hollywood-forever-cemetery",
 "weight": 1.0
 },
-"https://www.popmatters.com/getdown-services-massive-champion": {
-"album": "getdown services::massive champion",
-"date": "2026-09-16T13:20:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Bristol duo Getdown Services turn everyday humiliations into cathartic, body‑moving anthems. Move to the beat and pay attention.",
-"tries": 1,
-"url": "https://www.popmatters.com/getdown-services-massive-champion",
-"weight": 1.0
-},
-"https://www.popmatters.com/ghost-hounds-justified": {
-"album": "ghost hounds::justified",
-"date": "2026-08-25T12:45:01+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Ghost Hounds' rocking new LP, Justified , should please Rolling Stones fans. It even includes a blistering cover of their classic \"Gimme Shelter\".",
-"tries": 1,
-"url": "https://www.popmatters.com/ghost-hounds-justified",
-"weight": 1.0
-},
 "https://www.popmatters.com/gilbert-osullivan-on-the-record": {
 "album": "gilbert osullivan::on record",
 "date": "2026-11-10T13:44:53+00:00",
@@ -4133,17 +3857,6 @@
 "url": "https://www.popmatters.com/gilbert-osullivan-on-the-record",
 "weight": 1.0
 },
-"https://www.popmatters.com/gilla-band-pugnello": {
-"album": "gilla band::pugnello",
-"date": "2026-09-30T13:10:51+00:00",
-"headline": "Gilla Band Embody Current Zeitgeist with a Noisy and Agitated LP » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "Gilla Band emerge as spokespersons for our age of solipsism, dissecting and lampooning these proclivities. If we can't laugh at ourselves, we're doomed.",
-"tries": 1,
-"url": "https://www.popmatters.com/gilla-band-pugnello",
-"weight": 1.0
-},
 "https://www.popmatters.com/girl-ultra-rrromeo": {
 "album": "girl ultra::rrromeo",
 "date": "2026-10-14T13:41:23+00:00",
@@ -4153,17 +3866,6 @@
 "quote": "Shades of new wave and disco are especially strong on Girl Ultra's RRRomeo , and the producers use them to create innovative, undeniably catchy pop.",
 "tries": 1,
 "url": "https://www.popmatters.com/girl-ultra-rrromeo",
-"weight": 1.0
-},
-"https://www.popmatters.com/godflesh-decay-review": {
-"album": "godflesh::decay",
-"date": "2026-09-23T13:30:02+00:00",
-"headline": "Godflesh Refuse to Go Gently on 'Decay' » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "The end of Godflesh is nigh, but with their first album for Relapse Records, the alpha and omega of industrial metal refuse to go gently.",
-"tries": 1,
-"url": "https://www.popmatters.com/godflesh-decay-review",
 "weight": 1.0
 },
 "https://www.popmatters.com/grace-bowers-grace-ep": {
@@ -4188,28 +3890,6 @@
 "url": "https://www.popmatters.com/great-falls-bite-that-grows-up",
 "weight": 1.0
 },
-"https://www.popmatters.com/greg-freeman-all-set-the-bone": {
-"album": "greg freeman::all set bone",
-"date": "2026-10-07T12:57:25+00:00",
-"headline": "Greg Freeman Is Ready to Inspire His Devotees » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "A contender for album of the year, Greg Freeman's All Set the Bone is an intense, stylistically varied testament to our grim reality, with lasting appeal.",
-"tries": 1,
-"url": "https://www.popmatters.com/greg-freeman-all-set-the-bone",
-"weight": 1.0
-},
-"https://www.popmatters.com/gretchen-parlato-the-wise-ones": {
-"album": "gretchen parlato::wise ones",
-"date": "2026-09-10T14:15:47+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Gretchen Parlato's The Wise Ones is the perfect place to first encounter her. I still call it jazz, but we can also call it joyful, sublimely crafted music.",
-"tries": 1,
-"url": "https://www.popmatters.com/gretchen-parlato-the-wise-ones",
-"weight": 1.0
-},
 "https://www.popmatters.com/haai-digitise-review": {
 "album": "haai::digitise",
 "date": "2026-10-19T14:06:34+00:00",
@@ -4221,17 +3901,6 @@
 "url": "https://www.popmatters.com/haai-digitise-review",
 "weight": 1.0
 },
-"https://www.popmatters.com/henry-threadgill-fifteen": {
-"album": "henry threadgill::fifteen",
-"date": "2026-09-08T13:15:41+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "For jazz that is still moving the art forward, Henry Threadgill, Vijay Iyer, and Dafnis Prieto's Fifteen is right on the money.",
-"tries": 1,
-"url": "https://www.popmatters.com/henry-threadgill-fifteen",
-"weight": 1.0
-},
 "https://www.popmatters.com/hmltd-fangs-review": {
 "album": "hmltd::fangs",
 "date": "2026-10-29T12:20:00+00:00",
@@ -4241,16 +3910,6 @@
 "quote": "On Fangs , HMLTD craft updated styles from across the broader goth spectrum by lacing them with trends in post-punk and electropop.",
 "tries": 1,
 "url": "https://www.popmatters.com/hmltd-fangs-review",
-"weight": 1.0
-},
-"https://www.popmatters.com/holding-absence-modern-life": {
-"date": "2026-09-24T12:30:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "On 'Modern Life Is Lonely', Holding Absence update post-hardcore closer to the broader hyperpop movement, yet every choice seems tailored to their roots.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/holding-absence-modern-life",
 "weight": 1.0
 },
 "https://www.popmatters.com/ibibio-sound-machine-chopping-mountain": {
@@ -4316,27 +3975,6 @@
 "url": "https://www.popmatters.com/jim-kweskin-songsters-journey",
 "weight": 1.0
 },
-"https://www.popmatters.com/joan-as-police-woman-real-life": {
-"album": "joan as police woman::real life",
-"date": "2026-08-24T12:58:33+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Joan As Police Woman revisits her 2009 debut Real Life with warm, retro-modern arrangements, showcasing her skill as a songwriter and producer.",
-"tries": 1,
-"url": "https://www.popmatters.com/joan-as-police-woman-real-life",
-"weight": 1.0
-},
-"https://www.popmatters.com/john-hollenbeck-peace-justice": {
-"date": "2026-09-17T13:30:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "John Hollenbeck's music is as distinct as Gil Evans' or Oliver Nelson's. You immediately hear the colors he whips up in distinct ways. It's a prize for our ears.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/john-hollenbeck-peace-justice",
-"weight": 1.0
-},
 "https://www.popmatters.com/john-prine-found-dogs": {
 "album": "john prine::found dogs",
 "date": "2026-10-08T12:20:00+00:00",
@@ -4348,47 +3986,14 @@
 "url": "https://www.popmatters.com/john-prine-found-dogs",
 "weight": 1.0
 },
-"https://www.popmatters.com/josaleigh-pollett-if-i-let-it-quiet": {
-"album": "josaleigh pollett::if 1 let it quiet",
-"date": "2026-08-19T12:51:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Josaleigh Pollett combines striking moments of experimentation with an uncanny knack for beautiful, often breathtaking songwriting.",
-"tries": 1,
-"url": "https://www.popmatters.com/josaleigh-pollett-if-i-let-it-quiet",
-"weight": 1.0
-},
-"https://www.popmatters.com/joshua-bassett-easier": {
-"album": "joshua bassett::easier",
-"date": "2026-09-09T13:30:01+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "With his penchant for deep emotional hooks and insight, Joshua Bassett's music has always been easy to get under your skin. Easier is his best.",
-"tries": 1,
-"url": "https://www.popmatters.com/joshua-bassett-easier",
-"weight": 1.0
-},
 "https://www.popmatters.com/joshua-redman-if-ever-you": {
 "date": "2026-11-18T14:09:10+00:00",
 "headline": "Saxophonist Joshua Redman Pays Tribute to Sonny Rollins",
 "outlet": "PopMatters",
 "quote": "Joshua Redman's new If Ever You Would Leave Us is a fitting, fun tribute, using a shifting set of duets and lineups to evoke Sonny Rollins' spirit.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/joshua-redman-if-ever-you",
-"weight": 1.0
-},
-"https://www.popmatters.com/joy-oladokun-hope-heavy-thing": {
-"album": "joy oladokun::hope is heavy thing",
-"date": "2026-09-28T14:45:00+00:00",
-"headline": "Joy Oladokun: Hope Is a Heavy Thing Review",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "In Hope Is a Heavy Thing , Joy Oladokun seamlessly pairs concerns about violence and environmental catastrophe with lamentations of her own flaws.",
-"tries": 1,
-"url": "https://www.popmatters.com/joy-oladokun-hope-heavy-thing",
 "weight": 1.0
 },
 "https://www.popmatters.com/kaitlyn-aurelia-smith-ruin": {
@@ -4413,55 +4018,13 @@
 "url": "https://www.popmatters.com/keo-put-a-smile-on-for-me",
 "weight": 1.0
 },
-"https://www.popmatters.com/king-gizzard-alien-metal": {
-"date": "2026-08-24T13:26:49+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "King Gizzard & the Lizard Wizard offer a sci-fi rave that veers between an ominous soundtrack warning of impending doom and a cathartic path toward salvation.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/king-gizzard-alien-metal",
-"weight": 1.0
-},
-"https://www.popmatters.com/lambchop-punching-the-clown": {
-"album": "lambchop::punching clown",
-"date": "2026-08-20T13:39:37+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "With acoustic guitar and banjo, Lambchop return to their Nashville roots, while the choruses create yet another idiosyncratic background for musings on America.",
-"tries": 1,
-"url": "https://www.popmatters.com/lambchop-punching-the-clown",
-"weight": 1.0
-},
-"https://www.popmatters.com/laura-fisher-the-sky-is": {
-"date": "2026-08-27T12:00:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Laura Fisher's new LP is a forward-thinking, futuristic journey that looks straight ahead while also evoking past musical trailblazers.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/laura-fisher-the-sky-is",
-"weight": 1.0
-},
-"https://www.popmatters.com/liana-flores-and-so-it-goes": {
-"album": "liana flores::and so it goes",
-"date": "2026-09-23T12:55:26+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "And So It Goes blends Liana Flores' Brazilian roots with high-quality songs and outstanding vocals, wrapped in a modern jazz-pop style.",
-"tries": 1,
-"url": "https://www.popmatters.com/liana-flores-and-so-it-goes",
-"weight": 1.0
-},
 "https://www.popmatters.com/los-bitchos-friends-vol-1": {
 "date": "2026-11-17T12:39:01+00:00",
 "headline": "Rockers Los Bitchos Add Friends with Benefits",
 "outlet": "PopMatters",
 "quote": "A carefully curated guest list amplifies the elements that make Los Bitchos unique while adding new layers, suggesting even more exciting possibilities for volume two.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/los-bitchos-friends-vol-1",
 "weight": 1.0
 },
@@ -4481,19 +4044,8 @@
 "outlet": "PopMatters",
 "quote": "Members of Veilburner, Venomous Echoes, and Sleep Paralysis form Malignant Spirit, and their debut swaps ritual for theatre in dissonant black/death.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/malignant-spirit-serpent-devour",
-"weight": 1.0
-},
-"https://www.popmatters.com/margo-cilker-little-white-cross": {
-"album": "margo cilker::little white cross",
-"date": "2026-10-05T12:51:07+00:00",
-"headline": "Margo Cilker Finds Grace in Sadness on 'Little White Cross' » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "Margo Cilker's Little White Cross succeeds not because it dwells on sadness but because it finds meaning within it. Her gifts as a storyteller give these songs weight.",
-"tries": 1,
-"url": "https://www.popmatters.com/margo-cilker-little-white-cross",
 "weight": 1.0
 },
 "https://www.popmatters.com/marianne-faithfull-eye-communication": {
@@ -4502,39 +4054,8 @@
 "outlet": "PopMatters",
 "quote": "Eye Communication captures Marianne Faithfull's October 1983 Washington, DC show, the first live release from her US tour, with \"Broken English\" and \"Guilt\".",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.popmatters.com/marianne-faithfull-eye-communication",
-"weight": 1.0
-},
-"https://www.popmatters.com/mastodon-marrow-deep": {
-"album": "mastodon::marrow deep",
-"date": "2026-09-15T14:10:56+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "The familiar Mastodon is still roaring on Marrow Deep , though there are some new gears slipped into the engine, discovering how strange the band can become.",
-"tries": 1,
-"url": "https://www.popmatters.com/mastodon-marrow-deep",
-"weight": 1.0
-},
-"https://www.popmatters.com/matt-b-alkebulan-iii": {
-"date": "2026-09-15T14:05:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Matt B's ALKEBULAN III opens at a door in Ghana and ends with the Atlantic given a speaking voice. In between is the sound of a man learning a language his family had taken from them.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/matt-b-alkebulan-iii",
-"weight": 1.0
-},
-"https://www.popmatters.com/matt-wilson-love-is-the-whole": {
-"date": "2026-09-16T13:15:14+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Jazz drummer Matt Wilson's political outrage and resistance are present but come through an embrace of love, community, and gorgeous music.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/matt-wilson-love-is-the-whole",
 "weight": 1.0
 },
 "https://www.popmatters.com/matthew-oneill-through-to-us": {
@@ -4547,48 +4068,6 @@
 "url": "https://www.popmatters.com/matthew-oneill-through-to-us",
 "weight": 1.0
 },
-"https://www.popmatters.com/melissa-auf-der-maur-bass-womb": {
-"date": "2026-09-17T13:34:03+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "In this effort to push the boundaries of artistry, the erstwhile Hole member Melissa Auf der Maur has created something vitally interesting.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/melissa-auf-der-maur-bass-womb",
-"weight": 1.0
-},
-"https://www.popmatters.com/meshell-ndegeocello-synonym": {
-"album": "meshell ndegeocello::synonym",
-"date": "2026-10-01T14:10:26+00:00",
-"headline": "Meshell Ndegeocello Offers Superb Soulful Duets of Classics » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "Meshell Ndegeocello's Synonym is a superb modern soul album filled with sensual grooves, compelling vocals, and ingenious arrangements.",
-"tries": 1,
-"url": "https://www.popmatters.com/meshell-ndegeocello-synonym",
-"weight": 1.0
-},
-"https://www.popmatters.com/midori-hirano-juniper-tree": {
-"album": "midori hirano::juniper tree",
-"date": "2026-10-01T13:55:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Midori Hirano's The Juniper Tree is fascinated by humans' place in the natural world. She has successfully found a sonic outlet for this sense of wonder",
-"tries": 1,
-"url": "https://www.popmatters.com/midori-hirano-juniper-tree",
-"weight": 1.0
-},
-"https://www.popmatters.com/mitch-woods-night-new-orleans": {
-"date": "2026-09-09T13:00:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Something sexy and sleazy is at work, even when Mitch Woods sings the blues, like the heat of a good Creole sauce can make even a crawfish feel like an epicurean pleasure.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/mitch-woods-night-new-orleans",
-"weight": 1.0
-},
 "https://www.popmatters.com/neil-young-second-song": {
 "album": "neil young::second song",
 "date": "2026-10-26T13:39:29+00:00",
@@ -4598,49 +4077,6 @@
 "quote": "Neil Young brings his characteristic looseness to Second Song , and while that ease can be appealing, it seldom leads to anything that sticks.",
 "tries": 1,
 "url": "https://www.popmatters.com/neil-young-second-song",
-"weight": 1.0
-},
-"https://www.popmatters.com/niagara-moon-cool-warm-night": {
-"album": "niagara moon::cool warm night",
-"date": "2026-10-07T12:24:26+00:00",
-"headline": "Niagara Moon Is in a Lush Mood on 'Cool Warm Night' » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "For anyone already enthralled by the cosmopolitan vibe of Niagara Moon's music, Cool Warm Night , the sixth and latest one, is the best one yet.",
-"tries": 1,
-"url": "https://www.popmatters.com/niagara-moon-cool-warm-night",
-"weight": 1.0
-},
-"https://www.popmatters.com/nicola-miller-spit": {
-"album": "nicola miller::spit",
-"date": "2026-08-31T12:00:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Nicola Miller's SPIT! is a fun, exciting, boundary-smashing jazz experiment among five deeply talented musicians with an uncommon gift for musical telepathy.",
-"tries": 1,
-"url": "https://www.popmatters.com/nicola-miller-spit",
-"weight": 1.0
-},
-"https://www.popmatters.com/nicole-atkins-drama": {
-"album": "nicole atkins::drama",
-"date": "2026-09-29T12:30:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Six years after her last LP, noir pop singer-songwriter Nicole Atkins returns with a resplendent record that turns isolation into theater.",
-"tries": 1,
-"url": "https://www.popmatters.com/nicole-atkins-drama",
-"weight": 1.0
-},
-"https://www.popmatters.com/novae-militiae-apocryphon-unborn": {
-"date": "2026-09-29T12:00:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Novae Militiae's Apocryphon of the Unborn Light distils many of orthodox black metal’s defining qualities into a condensed form.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/novae-militiae-apocryphon-unborn",
 "weight": 1.0
 },
 "https://www.popmatters.com/ohana-festival-2026": {
@@ -4662,60 +4098,6 @@
 "quote": "Rising band Oso Oso have left emo behind and broken free of genre conventions to embrace alternative rock on this strong collection.",
 "tries": 1,
 "url": "https://www.popmatters.com/oso-oso-exchange-information",
-"weight": 1.0
-},
-"https://www.popmatters.com/otis-shanty-shadow-of-doubt": {
-"album": "otis shanty::shadow of doubt",
-"date": "2026-09-28T13:40:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Shadow of Doubt sees Otis Shanty continue to build on their sound with no compromise, plus another truckload of impeccable songs.",
-"tries": 1,
-"url": "https://www.popmatters.com/otis-shanty-shadow-of-doubt",
-"weight": 1.0
-},
-"https://www.popmatters.com/overmono-pure-devotion": {
-"album": "overmono::pure devotion",
-"date": "2026-08-26T12:30:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Overmono's new LP feels like a step forward as they push into new directions, crafting expansive dance music that retains a deep sense of humanity.",
-"tries": 1,
-"url": "https://www.popmatters.com/overmono-pure-devotion",
-"weight": 1.0
-},
-"https://www.popmatters.com/paris-paloma-the-fatal-flaw": {
-"album": "paris paloma::fatal flaw",
-"date": "2026-09-14T15:05:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Paris Paloma tackles art, love, and everything in between through a feminist lens in her empowered sophomore album The Fatal Flaw .",
-"tries": 1,
-"url": "https://www.popmatters.com/paris-paloma-the-fatal-flaw",
-"weight": 1.0
-},
-"https://www.popmatters.com/patrick-shiroishi-here-i-am": {
-"date": "2026-09-29T12:10:13+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Patrick Shiroishi and Jason Nazary fuse experimental instrumentation and arrangements with jazz sensibilities on here i am no i .",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/patrick-shiroishi-here-i-am",
-"weight": 1.0
-},
-"https://www.popmatters.com/penelope-isles-3-review": {
-"album": "penelope isles::3",
-"date": "2026-10-01T14:00:15+00:00",
-"headline": "Penelope Isles' New LP '3' Is Both Comforting and Sad » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "Penelope Isles' 3 is a sad album, something of a song cycle about heartbreak, reflection, and uncertainty. Yet it's usually more comforting than depressing.",
-"tries": 1,
-"url": "https://www.popmatters.com/penelope-isles-3-review",
 "weight": 1.0
 },
 "https://www.popmatters.com/pharaoh-overlord-7": {
@@ -4740,17 +4122,6 @@
 "url": "https://www.popmatters.com/phillip-golub-loop-8-9",
 "weight": 1.0
 },
-"https://www.popmatters.com/plum-bodies-in-motion": {
-"album": "plum::bodies in motion",
-"date": "2026-09-09T13:05:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Plum are a hugely talented post-punk band and the songs on Bodies in Motion are tight, smart, and infectious. Turn the music up loud and dance like it's 1980.",
-"tries": 1,
-"url": "https://www.popmatters.com/plum-bodies-in-motion",
-"weight": 1.0
-},
 "https://www.popmatters.com/pretty-lights-concert-2026": {
 "date": "2026-12-14T10:00:00+00:00",
 "headline": "Pretty Lights Get Lit with a Dazzling Sonic Landscape",
@@ -4772,37 +4143,6 @@
 "url": "https://www.popmatters.com/queens-of-the-stone-age-perfecth",
 "weight": 1.0
 },
-"https://www.popmatters.com/ray-wylie-hubbard-reel-2-reel-4-real": {
-"album": "ray wylie hubbard::reel 2 reel 4 real",
-"date": "2026-09-10T14:10:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "As Ray Wylie Hubbard rocks through Texas and southern swamps, he doesn't sound like he's running out of steam. Reel 2 Reel 4 Real should be a continuation, not a capstone.",
-"tries": 1,
-"url": "https://www.popmatters.com/ray-wylie-hubbard-reel-2-reel-4-real",
-"weight": 1.0
-},
-"https://www.popmatters.com/red-spirit-singers-land-sun": {
-"date": "2026-09-22T13:42:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "In its instrumental simplicity, Land of the Sun is exceptionally vibrant, an album in which Red Spirit Singers remind us that tradition is not only alive but part of today.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/red-spirit-singers-land-sun",
-"weight": 1.0
-},
-"https://www.popmatters.com/rhiannon-giddens-hope-is-the-thing": {
-"date": "2026-09-29T12:44:38+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Rhiannon Giddens summons brilliance and reimagines American folk music in her latest release Hope Is the Thing with Feathers .",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/rhiannon-giddens-hope-is-the-thing",
-"weight": 1.0
-},
 "https://www.popmatters.com/richard-thompson-hippies-thugs": {
 "album": "richard thompson::hippies thugs and heroes",
 "date": "2026-10-19T14:00:00+00:00",
@@ -4812,38 +4152,6 @@
 "quote": "British folk-rock legend Richard Thompson sneeringly releases another album that reveals the complex nature of the human condition.",
 "tries": 1,
 "url": "https://www.popmatters.com/richard-thompson-hippies-thugs",
-"weight": 1.0
-},
-"https://www.popmatters.com/rodrigo-y-gabriela-ourhome": {
-"album": "rodrigo y gabriela::ourhome",
-"date": "2026-10-06T14:30:29+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Richly talented composers and musicians, Rodrigo y Gabriela are comfortable in their own skin, and OurHome finds them comfortably at home with their music in Japan.",
-"tries": 1,
-"url": "https://www.popmatters.com/rodrigo-y-gabriela-ourhome",
-"weight": 1.0
-},
-"https://www.popmatters.com/role-model-chuck-timely": {
-"date": "2026-10-05T12:16:35+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "On Chuck Timely and the Hourglass , Role Model uses an affable alter ego to navigate relationships, commitment, and what it means to be a pop star.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/role-model-chuck-timely",
-"weight": 1.0
-},
-"https://www.popmatters.com/ruthie-foster-just-say-yes": {
-"album": "ruthie foster::just say yes",
-"date": "2026-08-31T13:22:54+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Ruthie Foster's new LP succeeds because its optimism is carried by a voice that remains one of the most expressive instruments in contemporary roots music today.",
-"tries": 1,
-"url": "https://www.popmatters.com/ruthie-foster-just-say-yes",
 "weight": 1.0
 },
 "https://www.popmatters.com/seffarine-abaraz-review": {
@@ -4889,16 +4197,6 @@
 "url": "https://www.popmatters.com/sian-pottok-animal",
 "weight": 1.0
 },
-"https://www.popmatters.com/snag-all-the-cages-holding": {
-"date": "2026-08-24T12:30:49+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Rather than redefining screamo, snag. demonstrate just how much expressive range exists within the genre, bringing forgotten possibilities back into focus.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/snag-all-the-cages-holding",
-"weight": 1.0
-},
 "https://www.popmatters.com/sofy-how-to-perform-magic": {
 "album": "sofy::how to perform magic",
 "date": "2026-10-08T14:08:35+00:00",
@@ -4919,16 +4217,6 @@
 "quote": "Song People make a distinctly song-led brand of post-punk with clear roots in British folk traditions. Think Sandy Denny fronting Durutti Column.",
 "tries": 1,
 "url": "https://www.popmatters.com/song-people-tho-i-seem-tame",
-"weight": 1.0
-},
-"https://www.popmatters.com/sova-sophia-vastek-alight": {
-"date": "2026-09-24T12:00:00+00:00",
-"headline": "Sova Beautifully Reinvents Her Sound on 'Alight!' » PopMatters",
-"outlet": "PopMatters",
-"quote": "Sova's Alight! is filled with sonic possibilities, borrowing bits and pieces from jazz, classical, soul, and ambient experimentalism.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/sova-sophia-vastek-alight",
 "weight": 1.0
 },
 "https://www.popmatters.com/spanish-love-songs-future-nausea": {
@@ -4990,40 +4278,8 @@
 "outlet": "PopMatters",
 "quote": "Temple Nightside's Cenotaph Severance blends black metal and death/doom, with the influences out in the open rather than buried in the death metal framework.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/temple-nightside-cenotaph-severance",
-"weight": 1.0
-},
-"https://www.popmatters.com/terrestrial-hospice-omnicide-1": {
-"date": "2026-10-07T12:00:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Terrestrial Hospice refuse to become hostage to the throwback exercise, pretending that they are still operating as if it were the 1990s.",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/terrestrial-hospice-omnicide-1",
-"weight": 1.0
-},
-"https://www.popmatters.com/tess-clare-diva-98": {
-"album": "tess clare::diva 98",
-"date": "2026-09-08T13:10:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Tess Clare's debut album, Diva 98 , is made by someone who decided she had waited long enough and mostly proves she was right.",
-"tries": 1,
-"url": "https://www.popmatters.com/tess-clare-diva-98",
-"weight": 1.0
-},
-"https://www.popmatters.com/the-afghan-whigs-soft-control": {
-"album": "afghan whigs::soft control",
-"date": "2026-08-18T12:45:18+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Soft Control would be a great place to dig in if you're new to the Afghan Whigs, but it is also another rewarding collection for devotees.",
-"tries": 1,
-"url": "https://www.popmatters.com/the-afghan-whigs-soft-control",
 "weight": 1.0
 },
 "https://www.popmatters.com/the-bamboos-sugar-on-top": {
@@ -5037,36 +4293,14 @@
 "url": "https://www.popmatters.com/the-bamboos-sugar-on-top",
 "weight": 1.0
 },
-"https://www.popmatters.com/the-bird-calls-take-leave": {
-"album": "bird calls::take leave",
-"date": "2026-09-08T13:12:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "The Bird Calls have crafted yet another album combining sterling songwriting with exquisite musical arrangements. It's Sam Sodomsky's best work yet.",
-"tries": 1,
-"url": "https://www.popmatters.com/the-bird-calls-take-leave",
-"weight": 1.0
-},
 "https://www.popmatters.com/the-body-cel-genesis-whole-wide": {
 "date": "2026-11-10T14:22:51+00:00",
 "headline": "The Body and Cel Genesis Unleash Joyful Destruction",
 "outlet": "PopMatters",
 "quote": "On Whole Wide World , the Body and Cel Genesis take their distortion further, make the drums heavier, push the electronics harder, and see what survives.",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.popmatters.com/the-body-cel-genesis-whole-wide",
-"weight": 1.0
-},
-"https://www.popmatters.com/the-durutti-column-renascent": {
-"album": "durutti column::renascent",
-"date": "2026-08-25T13:36:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "The Durutti Column's Renascent is a superb snapshot of their late period, with sounds and textures creating gorgeous soundscapes.",
-"tries": 1,
-"url": "https://www.popmatters.com/the-durutti-column-renascent",
 "weight": 1.0
 },
 "https://www.popmatters.com/the-iron-roses-molotov-nights": {
@@ -5078,28 +4312,6 @@
 "quote": "Political punks, the Iron Roses' latest collection, Molotov Nights , is their strongest yet, a state of the union that enrages and inspires.",
 "tries": 1,
 "url": "https://www.popmatters.com/the-iron-roses-molotov-nights",
-"weight": 1.0
-},
-"https://www.popmatters.com/the-jayhawks-sanctuary-park": {
-"album": "jayhawks::sanctuary park",
-"date": "2026-08-27T12:20:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "The Jayhawks' new LP veers too far into familiar classic rock territory but, as a player in the Americana scene, remind us how great they have always been and still can be.",
-"tries": 1,
-"url": "https://www.popmatters.com/the-jayhawks-sanctuary-park",
-"weight": 1.0
-},
-"https://www.popmatters.com/the-male-pattern-i-was-shot": {
-"album": "male pattern::1 was shot in heart",
-"date": "2026-09-30T13:00:00+00:00",
-"headline": "The Male Pattern Creates a Brilliant Concept Album » PopMatters",
-"how": "headline",
-"outlet": "PopMatters",
-"quote": "The Male Pattern's I Was Shot in the Heart! uniquely chronicles one man's struggles with heartbreak, money, and drugs on a brilliant concept album.",
-"tries": 1,
-"url": "https://www.popmatters.com/the-male-pattern-i-was-shot",
 "weight": 1.0
 },
 "https://www.popmatters.com/the-overlook-say-it": {
@@ -5119,7 +4331,7 @@
 "outlet": "PopMatters",
 "quote": "March of the Zolephants is so many things: a party record, surf rock at its finest, and refreshingly and unpretentiously experimental.",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.popmatters.com/the-zolephants-march-of",
 "weight": 1.0
 },
@@ -5134,23 +4346,13 @@
 "url": "https://www.popmatters.com/thief-sermons-from-the-pit",
 "weight": 1.0
 },
-"https://www.popmatters.com/this-is-lorelei-inger-in-my-band": {
-"date": "2026-09-22T13:48:00+00:00",
-"headline": "",
-"outlet": "PopMatters",
-"quote": "Nate Amos' most heralded project, This Is Lorelei, swaps out electropop for bluegrass and folk with The Singer in My Band .",
-"reason": "album not identified",
-"tries": 1,
-"url": "https://www.popmatters.com/this-is-lorelei-inger-in-my-band",
-"weight": 1.0
-},
 "https://www.popmatters.com/trentemoller-self-titled-2026": {
 "date": "2026-11-23T14:36:50+00:00",
 "headline": "Trentemøller Goes Full Shoegaze Mode on New Album",
 "outlet": "PopMatters",
 "quote": "On Trentemøller , Anders goes full shoegaze mode. He sounds louder, lighter, and more upbeat than ever before. Gone are the icy, sub-zero sonic wastelands.",
 "reason": "album not identified",
-"tries": 2,
+"tries": 3,
 "url": "https://www.popmatters.com/trentemoller-self-titled-2026",
 "weight": 1.0
 },
@@ -5198,17 +4400,6 @@
 "url": "https://www.popmatters.com/twin-talk-delights",
 "weight": 1.0
 },
-"https://www.popmatters.com/upper-wilds-mercury": {
-"album": "upper wilds::mercury",
-"date": "2026-09-10T14:05:33+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Upper Wilds' Mercury is for anyone raised on stoner rock, punk, or a combination of the two, who's constantly complaining that nobody makes that kind of music anymore.",
-"tries": 1,
-"url": "https://www.popmatters.com/upper-wilds-mercury",
-"weight": 1.0
-},
 "https://www.popmatters.com/urarv-nychta-psychis": {
 "album": "urarv::nychta psychis",
 "date": "2026-11-04T14:10:00+00:00",
@@ -5231,17 +4422,6 @@
 "url": "https://www.popmatters.com/v-v-lightbody-period-piece",
 "weight": 1.0
 },
-"https://www.popmatters.com/victony-starlife-review": {
-"album": "victony::starlife",
-"date": "2026-08-24T14:05:33+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Two albums called Stubborn later, the Nigerian Afrobeats singer Victony stops explaining himself and starts enjoying the view on STARLIFE .",
-"tries": 1,
-"url": "https://www.popmatters.com/victony-starlife-review",
-"weight": 1.0
-},
 "https://www.popmatters.com/visions-of-nar-awakening": {
 "album": "visions of nar::awakening",
 "date": "2026-10-20T12:55:00+00:00",
@@ -5251,28 +4431,6 @@
 "quote": "Haunting and exotic, Visions of Nar's second record, Awakening , takes us on a tone-colour trek across cultures. It's a brilliant, modern ethno-jazz sound.",
 "tries": 1,
 "url": "https://www.popmatters.com/visions-of-nar-awakening",
-"weight": 1.0
-},
-"https://www.popmatters.com/wesley-stace-one-last-heist": {
-"album": "wesley stace::one last heist",
-"date": "2026-09-16T13:10:00+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "Prolific singer-songwriter Wesley Stace continues to mine a delightful jazz-lounge groove on his latest beguiling record, One Last Heist .",
-"tries": 1,
-"url": "https://www.popmatters.com/wesley-stace-one-last-heist",
-"weight": 1.0
-},
-"https://www.popmatters.com/wild-pink-still-coming-down": {
-"album": "wild pink::still coming down",
-"date": "2026-08-20T13:14:55+00:00",
-"headline": "",
-"how": "address",
-"outlet": "PopMatters",
-"quote": "On Still Coming Down , the John Ross-fronted Wild Pink keep things crunchy and concise on a record meant to be played on repeat.",
-"tries": 1,
-"url": "https://www.popmatters.com/wild-pink-still-coming-down",
 "weight": 1.0
 },
 "https://www.popmatters.com/willi-carlisle-universal-bubba": {
@@ -5292,7 +4450,7 @@
 "outlet": "PopMatters",
 "quote": "Revisiting Mermaid Avenue through 16 unreleased demos and alternate takes, a Woody Guthrie collaboration that proves to be far more than a tribute.",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.popmatters.com/woody-guthrie-mermaid-avenue",
 "weight": 1.0
 },
@@ -5539,7 +4697,7 @@
 "outlet": "The Guardian",
 "quote": "Federico Colli (Chandos) Tatyana Nikolayeva’s reimagining of Peter and the Wolf is the standout surprise in this collection of reimagined music that also includes fun, finger-shredding moments from Peer Gynt",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.theguardian.com/music/2026/dec/03/cross-roads-album-review-federico-colli",
 "weight": 1.3
 },
@@ -5644,7 +4802,7 @@
 "outlet": "The Guardian",
 "quote": "Lott/Johnson (Hyperion) We lost a truly singular talent with the death of Dame Felicity Lott earlier this year. This box-set brings together some of the British soprano’s finest recordings",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.theguardian.com/music/2026/nov/19/flottiana-album-review-dame-felicity-lott",
 "weight": 1.3
 },
@@ -5687,7 +4845,7 @@
 "outlet": "The Guardian",
 "quote": "(Atlantic) Justice bring some 80s nostalgia but this compilation of new material from music’s A-list – from Dua Lipa to Travis Scott and a host of Latin talent – stays at the cutting edge",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.theguardian.com/music/2026/nov/25/grand-theft-auto-vi-the-album-review",
 "weight": 1.3
 },
@@ -5697,7 +4855,7 @@
 "outlet": "The Guardian",
 "quote": "Laura van der Heijden/Jâms Coleman (Chandos) The piano-cello duo explore the consoling beauty of works by Franck, Fauré and Mel Bonis, with a welcome rediscovery among the highlights",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.theguardian.com/music/2026/nov/26/lumiere-album-review-laura-van-der-heijden-jams-coleman",
 "weight": 1.3
 },
@@ -5718,7 +4876,7 @@
 "outlet": "The Guardian",
 "quote": "(Last Night from Glasgow) Russo’s latest album Pe Unde Trece Dorul, roughly translated as Where Longing Goes, is full of surprises – and shows what a fantastically versatile singer she is",
 "reason": "album not identified",
-"tries": 1,
+"tries": 2,
 "url": "https://www.theguardian.com/music/2026/nov/27/the-months-best-folk-album-lizabett-russo-pe-unde-trece-dorul-review",
 "weight": 1.3
 },
