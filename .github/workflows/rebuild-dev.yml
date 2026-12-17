@@ -1,0 +1,39 @@
+name: Rebuild dev runs (branch only)
+
+on:
+  push:
+    branches: [claude/project-thread-mgm179]
+    paths: [tools/**, radar/**, .github/workflows/rebuild-dev.yml, config/**]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-dev
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Probe
+        if: hashFiles('tools/RUN_PROBE') != ''
+        run: python tools/probe.py
+      - name: Build
+        if: hashFiles('radar/build.py') != ''
+        run: python radar/build.py --out radar-out
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      - name: Save results to the branch
+        run: |
+          git config user.name "music-radar-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f probe radar-out radar/cache 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Dev run results [skip ci]"
+          git push
