@@ -385,7 +385,7 @@ def match_known(store: Store, text: str) -> dict | None:
 _REVIEW_WORD = re.compile(r"\breview(?:ed)?\b|^\s*(?:album|ep|lp)\s+review|premature evaluation", re.I)
 _NOT_ALBUM_REVIEW = re.compile(
     r"\b(?:live|gig|concert|show|tour|festival|track|song|single|film|movie|book|tv|series|game|theatre|theater|musical|"
-    r"opera|podcast|documentary|memoir|roundtable|interview|premiere|playlist|year in review|in review|reviews? of the year|review round-?up|reissue|box set)\b", re.I)
+    r"opera|podcast|documentary|memoir|roundtable|interview|premiere|playlist|we missed|the year in|best albums|round-?up|year in review|in review|reviews? of the year|review round-?up|reissue|box set)\b", re.I)
 _REVIEW_CATS = re.compile(r"^(?:album reviews?|reviews?|ep reviews?|record reviews?|premature evaluation|album of the week)$", re.I)
 
 
@@ -443,7 +443,10 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
                 entry.setdefault("page_error", f"{it['link']}: {describe(exc)}")
             time.sleep(1)
 
-        if page and page.get("artist") and page.get("title"):
+        headline = split_headline(it["title"]) if src.get("trust_headline") else None
+        if headline:
+            artist, title = headline  # outlets whose page metadata names the article, not the album
+        elif page and page.get("artist") and page.get("title"):
             artist, title = page["artist"], page["title"]
         else:
             known = match_known(store, it["title"])
