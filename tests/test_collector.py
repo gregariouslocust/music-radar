@@ -163,3 +163,13 @@ def test_apple_fallback_for_covers(monkeypatch):
     collect.enrich_deezer(store, {}, status, date(2026, 12, 16))
     assert r["cover"].endswith("600x600bb.jpg") and r["date"] == "2026-12-05" and r["apple_url"]
     assert status[0]["apple_covers"] == 1
+
+
+def test_loose_title_match():
+    from parse import artist_match, title_match
+    assert title_match("Grand Theft Auto VI: Original Score", "Grand Theft Auto 6: Original Score")
+    assert title_match("WOR$T MAN IN AMERICA", "Wor$t Man In America")
+    assert title_match("Moisturizer (Deluxe Edition)", "Moisturizer")
+    assert not title_match("Computer World (Remastered)", "Ralf & Florian")
+    assert not title_match("Live", "Alive in Paris")
+    assert artist_match("Slayyyter", "Slayyyter") and not artist_match("Michael Hunter", "Justice")

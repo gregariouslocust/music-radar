@@ -10,7 +10,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from parse import norm
+from parse import artist_match, norm, title_match
 
 API = "https://api.deezer.com"
 USER_AGENT = "MusicRadar/0.3 (+https://github.com/gregariouslocust/music-radar)"
@@ -45,8 +45,18 @@ def find_album(artist: str, title: str, album_id: int | None = None) -> dict | N
     for q in queries:
         data = _get("/search/album", {"q": q, "limit": 10})
         for hit in data.get("data", []):
-            if _same(hit.get("artist", {}).get("name", ""), artist) and _same(hit.get("title", ""), title):
+            if artist_match(hit.get("artist", {}).get("name", ""), artist) and title_match(hit.get("title", ""), title):
                 return album_details(hit["id"])
+    # Fall back to the artist's own album list and match the title loosely.
+    data = _get("/search/artist", {"q": artist, "limit": 3})
+    for art in data.get("data", []):
+        if not artist_match(art.get("name", ""), artist):
+            continue
+        albums = _get(f"/artist/{art['id']}/albums", {"limit": 100})
+        for alb in albums.get("data", []):
+            if title_match(alb.get("title", ""), title):
+                return album_details(alb["id"])
+        break
     return None
 
 

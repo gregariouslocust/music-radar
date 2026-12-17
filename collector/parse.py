@@ -177,3 +177,32 @@ def release_from_headline(title: str) -> tuple[str, str, str] | None:
         if artist and album and len(artist.split()) <= 6 and len(album) <= 80 and not artist.lower().startswith("various"):
             return artist, album, "dash"
     return None
+
+
+_ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
+_FILLER = {"deluxe", "edition", "remastered", "remaster", "expanded", "version", "anniversary", "the", "a", "ep", "lp", "single"}
+
+
+def _tokens(text: str) -> list[str]:
+    text = norm(text.replace("$", "s"))
+    return [_ROMAN.get(w, w) for w in text.split() if w not in _FILLER]
+
+
+def title_match(a: str, b: str) -> bool:
+    """Loose album-title match across catalogs ('VI' = '6', '$' = 's', extra
+    words like 'Deluxe Edition' ignored)."""
+    ta, tb = _tokens(a), _tokens(b)
+    if not ta or not tb:
+        return False
+    if ta == tb:
+        return True
+    sa, sb = set(ta), set(tb)
+    short, long_ = (sa, sb) if len(sa) <= len(sb) else (sb, sa)
+    if len(short) >= 2 and short <= long_:
+        return True
+    return len(sa & sb) / len(sa | sb) >= 0.75
+
+
+def artist_match(a: str, b: str) -> bool:
+    a, b = norm(a.replace("$", "s")), norm(b.replace("$", "s"))
+    return bool(a and b) and (a == b or a.startswith(b + " ") or b.startswith(a + " ") or f" {a} " in f" {b} ")
