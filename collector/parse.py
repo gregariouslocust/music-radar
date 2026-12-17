@@ -211,3 +211,36 @@ def title_match(a: str, b: str) -> bool:
 def artist_match(a: str, b: str) -> bool:
     a, b = norm(a.replace("$", "s")), norm(b.replace("$", "s"))
     return bool(a and b) and (a == b or a.startswith(b + " ") or b.startswith(a + " ") or f" {a} " in f" {b} ")
+
+
+_SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "vs"}
+
+
+def pair_from_slug(slug_words: str, headline: str) -> tuple[str, str] | None:
+    """Split a review URL slug ('dominic fike how to quit smoking') into artist and
+    album, using the headline to see where the artist's name ends."""
+    words = slug_words.split()
+    head = f" {norm(headline)} "
+    cut = 0
+    for i in range(1, len(words)):
+        if f" {norm(' '.join(words[:i]))} " in head:
+            cut = i
+    if not cut or cut >= len(words):
+        return None
+    artist_norm = norm(" ".join(words[:cut]))
+    # Keep the headline's own spelling of the artist when we can find it.
+    artist = " ".join(words[:cut]).title()
+    for m in re.finditer(r"[^\s]+(?:\s+[^\s]+){0,6}", headline):
+        pass
+    toks = headline.split()
+    for i in range(len(toks)):
+        for j in range(i + 1, min(len(toks), i + 8) + 1):
+            if norm(" ".join(toks[i:j])) == artist_norm:
+                artist = " ".join(toks[i:j]).rstrip(":,")
+                break
+        else:
+            continue
+        break
+    rest = words[cut:]
+    album = " ".join(w if i and w in _SMALL else w.capitalize() for i, w in enumerate(rest))
+    return artist, album

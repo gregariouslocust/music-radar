@@ -24,7 +24,7 @@ import lastfm  # noqa: E402
 import musicbrainz  # noqa: E402
 import reviews  # noqa: E402
 from genres import Taxonomy  # noqa: E402
-from parse import extract_score, mentions, norm, release_from_headline, release_key, split_headline  # noqa: E402
+from parse import extract_score, mentions, norm, pair_from_slug, release_from_headline, release_key, split_headline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data" / "releases.json"
@@ -459,10 +459,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
                 slug = re.sub(r"-\d{5,}$", "", it["link"].rstrip("/").rsplit("/", 1)[-1])
                 slug = re.sub(r"-(?:album-)?review$", "", slug).replace("-", " ")
                 slug = re.sub(r"\b(?:album|review|new|lp)\b", " ", slug)
-                try:
-                    pair = apple.pair_from_slug(slug)
-                except Exception:
-                    pair = None
+                pair = pair_from_slug(slug, it["title"])
             if not pair:
                 entry.setdefault("skipped", []).append(f"no artist/album: {it['title'][:80]} <{it['link']}>")
                 continue
