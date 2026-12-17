@@ -213,6 +213,9 @@ def upcoming_list(pending: dict, today: date) -> list[dict]:
 
 
 def _apply(r: dict, info: dict, keys: tuple) -> None:
+    if r.get("cover_source") == "review" and info.get("cover"):
+        r.pop("cover", None)  # a store's real album art beats an image from a review page
+        r["cover_source"] = "store"
     for k in keys:
         if info.get(k) is not None and not r.get(k):
             r[k] = info[k]
@@ -235,7 +238,9 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
     budget, apple_budget = cfg.get("max_lookups", 300), cfg.get("max_apple_lookups", 60)
 
     def due(r):
-        if r.get("cover") and r.get("deezer_checked"):
+        if r.get("cover_source") == "review" and not r.get("art_rechecked"):
+            return True  # look once for real album art to replace a review-page image
+        if r.get("cover") and r.get("deezer_checked") and r.get("cover_source") != "review":
             return False
         last = r.get("enrich_checked_on")
         return not last or last <= retry_before
@@ -248,6 +253,7 @@ def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = No
     deezer_ok, error, apple_error = True, None, None
     for r in todo[:budget]:
         looked += 1
+        r["art_rechecked"] = True
         info = None
         if deezer_ok:
             try:
@@ -392,7 +398,7 @@ _NOT_ALBUM_REVIEW = re.compile(
 _REVIEW_CATS = re.compile(r"^(?:album reviews?|reviews?|ep reviews?|record reviews?|premature evaluation|album of the week)$", re.I)
 
 
-_NOT_AN_ALBUM = re.compile(r"\b(?:roundtable|discussion|interview|premiere|playlist|we missed|the year in|best albums|round-?up)\b", re.I)
+_NOT_AN_ALBUM = re.compile(r"\b(?:roundtable|discussion|interview|premiere|playlist|we missed|the year in|best albums|round-?up|concert \d{4})\b", re.I)
 
 
 def looks_like_review(it: dict) -> bool:
@@ -450,6 +456,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
                 entry.setdefault("page_error", f"{it['link']}: {describe(exc)}")
             time.sleep(1)
 
+        guessed = False
         headline = split_headline(it["title"]) if src.get("trust_headline") else None
         if headline:
             artist, title = headline  # outlets whose page metadata names the article, not the album
@@ -468,6 +475,7 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
                 entry.setdefault("skipped", []).append(f"no artist/album: {it['title'][:80]} <{it['link']}>")
                 continue
             artist, title = pair
+            guessed = bool(not known and src.get("slug_lookup") and not split_headline(it["title"]))
         r = store.upsert(artist, title, date=None, first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
         if not r.get("date"):
             r["date"], r["date_source"] = published[:10], "review"
@@ -482,9 +490,12 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             "checked": page is not None or not read_pages,
             "blurb": blurb(it["summary"]),
             "image_tried": page is not None or not read_pages,
+            **({"guessed": True} if guessed else {}),
         })
         if page and page.get("image") and not r.get("cover"):
-            r["cover"], r["cover_source"] = page["image"], "review"
+            # Only some outlets lead with the album cover (Pitchfork); others use press photos.
+            if src.get("page_image_is_cover"):
+                r["cover"], r["cover_source"] = page["image"], "review"
         for x in r["reviews"]:
             if x["url"] == it["link"] and page is not None:
                 x["image_tried"] = True
@@ -692,8 +703,13 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
         except ValueError:
             d = today
         # Features misread as albums ("Roundtable Discussion – A", interviews, playlists).
-        if _NOT_AN_ALBUM.search(f"{r['artist']} {r['title']}") or len(norm(r["title"])) < 2:
+        if _NOT_AN_ALBUM.search(f"{r['artist']} {r['title']}") or not norm(r["title"]):
             DROPPED.append(f"not an album: {r['artist']} - {r['title']}")
+            continue
+        # Names read from a URL slug are guesses: show them only once a store confirms the album exists.
+        if r["reviews"] and all(x.get("guessed") for x in r["reviews"]) and r.get("deezer_checked") \
+                and not (r.get("deezer_url") or r.get("apple_url")):
+            DROPPED.append(f"unconfirmed name: {r['artist']} - {r['title']}")
             continue
         recent_review = any((x.get("published") or "")[:10] >= cutoff.isoformat() for x in r["reviews"])
         if d < cutoff and not recent_review:

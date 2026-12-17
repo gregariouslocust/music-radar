@@ -100,7 +100,7 @@
     const rows = revs.map((x) => `<li><span class="outlet">${esc(x.outlet)}</span><span class="rscore">${x.raw ? esc(x.raw) : x.writeup ? '<span class="wu">Write-up</span>' : ""}</span>` +
       `<span class="q">${pickTag(x)}${x.blurb && x.url !== usedUrl ? "“" + esc(x.blurb) + "”" : x.writeup ? esc(x.writeup) : ""}</span>${ext(x.url, x.writeup ? "Read" : "Read review")}</li>`).join("");
     return `<li class="album${rank ? " ranked" : ""}">${rank ? `<div class="rank">${rank}</div>` : ""}${cover(r)}<div class="body">
-      <div class="head"><div><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><p class="meta">${meta(r)}</p></div>${scoreBox(r, revs)}</div>
+      <div class="head"><div><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><p class="meta">${meta(r)}</p></div></div>
       ${desc}<ul class="reviews">${rows}</ul>${listen(r)}</div></li>`;
   }
   const dailyCard = (r) => albumCard(r);
