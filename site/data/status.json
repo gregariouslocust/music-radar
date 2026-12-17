@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T06:42:10+00:00",
-  "buzz_matches": 20,
+  "generated_at": "2026-12-17T07:25:24+00:00",
+  "buzz_matches": 24,
   "dropped_reviewed": [],
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 182,
+      "items": 194,
       "busy_days": [
-        "2026-12-15"
+        "2026-12-13"
       ]
     },
     {
@@ -26,11 +26,11 @@
     {
       "name": "Rolling Stone",
       "ok": true,
-      "page_reads": 7,
-      "page_hits": 7,
+      "page_reads": 3,
+      "page_hits": 3,
       "items": 10,
-      "used": 7,
-      "scored": 2
+      "used": 3,
+      "scored": 0
     },
     {
       "name": "NME",
@@ -191,13 +191,17 @@
     },
     {
       "name": "HighClouds",
-      "ok": false,
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "ok": true,
+      "items": 8,
+      "used": 8,
+      "scored": 0
     },
     {
       "name": "We All Want Someone to Shout For",
-      "ok": false,
-      "error": "HTTP Error 415: Unsupported Media Type | <html>\r\n<head><title>415 Unsupported Media Type</title></head>\r\n<body>\r\n<center><h1>415 Unsupported Media Type</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.inne"
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
     },
     {
       "name": "Indie Music Filter",
@@ -251,17 +255,16 @@
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
-      "ok": false,
-      "items": 35,
-      "used": 0,
-      "apple_covers": 18,
-      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;6a6c3817&#46;1797489465&#46;ca4fc41\n<P>https&#58;&#47;&#47;errors&#4"
+      "ok": true,
+      "items": 31,
+      "used": 30,
+      "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 14,
-      "used": 11
+      "items": 1,
+      "used": 1
     }
   ]
 }
