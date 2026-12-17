@@ -1,5 +1,221 @@
 {
-  "generated_at": "2026-12-17T03:02:00+00:00",
-  "buzz_matches": 0,
-  "sources": []
+  "generated_at": "2026-12-17T03:09:15+00:00",
+  "buzz_matches": 20,
+  "sources": [
+    {
+      "name": "MusicBrainz",
+      "ok": true,
+      "items": 31
+    },
+    {
+      "name": "Pitchfork",
+      "ok": true,
+      "page_reads": 1,
+      "page_hits": 1,
+      "items": 29,
+      "used": 1,
+      "scored": 1
+    },
+    {
+      "name": "Rolling Stone",
+      "ok": true,
+      "page_reads": 8,
+      "page_hits": 8,
+      "items": 10,
+      "used": 3,
+      "scored": 0
+    },
+    {
+      "name": "NME",
+      "ok": true,
+      "items": 10,
+      "used": 0,
+      "scored": 0
+    },
+    {
+      "name": "NME news",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "The FADER",
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
+    },
+    {
+      "name": "FACT",
+      "ok": true,
+      "items": 30,
+      "used": 30,
+      "scored": 0
+    },
+    {
+      "name": "The Guardian Music",
+      "ok": true,
+      "items": 28,
+      "used": 28,
+      "scored": 0
+    },
+    {
+      "name": "The Guardian Music Blog",
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
+    },
+    {
+      "name": "Alternative Press",
+      "ok": true,
+      "items": 9,
+      "used": 9,
+      "scored": 0
+    },
+    {
+      "name": "Rolling Stone news",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "Billboard",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "Pitchfork news",
+      "ok": true,
+      "items": 30,
+      "used": 30,
+      "scored": 0
+    },
+    {
+      "name": "uDiscover Music",
+      "ok": true,
+      "items": 100,
+      "used": 100,
+      "scored": 0
+    },
+    {
+      "name": "Stereogum",
+      "ok": true,
+      "items": 40,
+      "used": 40,
+      "scored": 0
+    },
+    {
+      "name": "Nialler9",
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
+    },
+    {
+      "name": "Aquarium Drunkard",
+      "ok": true,
+      "items": 15,
+      "used": 15,
+      "scored": 0
+    },
+    {
+      "name": "Gorilla vs. Bear",
+      "ok": true,
+      "items": 35,
+      "used": 35,
+      "scored": 0
+    },
+    {
+      "name": "Obscure Sound",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "Drowned in Sound",
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+    },
+    {
+      "name": "Stereofox",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "New Music Buff",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "HighClouds",
+      "ok": true,
+      "items": 8,
+      "used": 8,
+      "scored": 0
+    },
+    {
+      "name": "We All Want Someone to Shout For",
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
+    },
+    {
+      "name": "Indie Music Filter",
+      "ok": true,
+      "items": 16,
+      "used": 16,
+      "scored": 0
+    },
+    {
+      "name": "Atwood Magazine",
+      "ok": true,
+      "items": 15,
+      "used": 15,
+      "scored": 0
+    },
+    {
+      "name": "Pitchfork Best New Music",
+      "ok": true,
+      "items": 30,
+      "used": 30
+    },
+    {
+      "name": "Stereogum Album of the Week",
+      "ok": true,
+      "items": 40,
+      "used": 40
+    },
+    {
+      "name": "Blog-named albums",
+      "ok": true,
+      "items": 20,
+      "used": 5,
+      "upcoming": 2,
+      "waiting": 30
+    },
+    {
+      "name": "Deezer + Apple (covers, dates, audience)",
+      "ok": true,
+      "items": 62,
+      "used": 41,
+      "apple_covers": 2
+    },
+    {
+      "name": "MusicBrainz artist genres",
+      "ok": true,
+      "items": 1,
+      "used": 1
+    }
+  ]
 }
