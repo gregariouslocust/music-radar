@@ -173,3 +173,17 @@ def test_loose_title_match():
     assert not title_match("Computer World (Remastered)", "Ralf & Florian")
     assert not title_match("Live", "Alive in Paris")
     assert artist_match("Slayyyter", "Slayyyter") and not artist_match("Michael Hunter", "Justice")
+
+
+def test_retrospective_skipped_and_review_art():
+    import reviews
+    page = ('<meta property="og:image" content="https://img/cover.jpg">'
+            '<script type="application/ld+json">{"@type":"Review","thumbnailUrl":"https://img/thumb.jpg",'
+            '"itemReviewed":{"@type":"MusicRecording","name":"Wet Leg: Moisturizer"}}</script>')
+    assert reviews.from_html(page)["image"] == "https://img/thumb.jpg"
+    store = collect.Store([])
+    items = [{"title": "Kraftwerk: Ralf & Florian", "link": "u1", "categories": [], "published": None,
+              "summary": "Each Sunday, Pitchfork takes an in-depth look at a significant album from the past."},
+             {"title": "Wet Leg – Moisturizer", "link": "u2", "categories": [], "published": None, "summary": "Great."}]
+    collect.collect_feed(store, {"name": "P", "kind": "review"}, [], [], items=items)
+    assert [r["artist"] for r in store.all()] == ["Wet Leg"]

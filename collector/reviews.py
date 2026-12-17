@@ -64,9 +64,36 @@ def score_from_markup(page: str, pattern: str | None = None, scale: float = 10.0
     return None
 
 
+_OG_IMAGE = re.compile(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', re.I)
+
+
+def _image(page: str) -> str | None:
+    """The album art the review page shows (schema.org image or og:image)."""
+    for block in _LD.findall(page):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            continue
+        for node in _walk(data):
+            if "review" in _types(node):
+                for key in ("thumbnailUrl", "image"):
+                    v = node.get(key)
+                    if isinstance(v, dict):
+                        v = v.get("url")
+                    if isinstance(v, list):
+                        v = v[0] if v and isinstance(v[0], str) else None
+                    if isinstance(v, str) and v.startswith("http"):
+                        return v
+    m = _OG_IMAGE.search(page)
+    return html.unescape(m.group(1)) if m else None
+
+
 def from_html(page: str, pattern: str | None = None, scale: float = 10.0) -> dict | None:
-    """Return {score (0-100), raw, artist, title} or None."""
+    """Return {score (0-100), raw, artist, title, image} or None."""
     out = _from_json_ld(page) or {}
+    img = _image(page)
+    if img:
+        out["image"] = img
     if out.get("score") is None:
         found = score_from_markup(page, pattern, scale)
         if found:
@@ -74,7 +101,7 @@ def from_html(page: str, pattern: str | None = None, scale: float = 10.0) -> dic
     if out.get("title") and not out.get("artist") and ": " in out["title"]:
         # Pitchfork names the item "Artist: Album".
         out["artist"], out["title"] = [x.strip() for x in out["title"].split(": ", 1)]
-    return out if (out.get("score") is not None or out.get("artist")) else None
+    return out if (out.get("score") is not None or out.get("artist") or out.get("image")) else None
 
 
 def _from_json_ld(page: str) -> dict | None:

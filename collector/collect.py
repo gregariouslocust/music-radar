@@ -49,6 +49,9 @@ def describe(exc: Exception) -> str:
     return text[:400]
 
 
+RETROSPECTIVE = re.compile(r"\b(sunday review|album from the past|in-depth look at a significant album|classic album|revisit(?:s|ing)? (?:the|their|his|her)|years? later|turns \d+|at \d+:)", re.I)
+
+
 def blurb(text: str, limit: int = 240) -> str:
     """A short excerpt of the outlet's own summary, cut at a sentence or word."""
     text = (text or "").strip()
@@ -368,7 +371,9 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             used += 1
             continue
 
-        if it["link"] in known_urls and known_urls[it["link"]].get("checked"):
+        if RETROSPECTIVE.search(it["title"] + " " + it["summary"][:400]):
+            continue  # a look back at an old album, not a new release
+        if it["link"] in known_urls and known_urls[it["link"]].get("checked") and known_urls[it["link"]].get("image_tried", True):
             if not known_urls[it["link"]].get("blurb"):
                 known_urls[it["link"]]["blurb"] = blurb(it["summary"])
             continue  # already read on an earlier run
@@ -409,7 +414,13 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
             "weight": src.get("weight", 1.0),
             "checked": page is not None or not read_pages,
             "blurb": blurb(it["summary"]),
+            "image_tried": page is not None or not read_pages,
         })
+        if page and page.get("image") and not r.get("cover"):
+            r["cover"], r["cover_source"] = page["image"], "review"
+        for x in r["reviews"]:
+            if x["url"] == it["link"] and page is not None:
+                x["image_tried"] = True
         for x in r["reviews"]:  # fill in quotes on reviews saved before we kept them
             if x["url"] == it["link"] and not x.get("blurb"):
                 x["blurb"] = blurb(it["summary"])
@@ -490,6 +501,12 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
         noted = r["tags"] or r["reviews"] or r["buzz"]
         if not noted and d < cutoff_unnoted:
             continue
+        if r["reviews"] and all(RETROSPECTIVE.search(x.get("blurb") or "") for x in r["reviews"]) and not r.get("musicbrainz_id"):
+            continue
+        first_review = min((x.get("published") or "9999")[:10] for x in r["reviews"]) if r["reviews"] else None
+        if first_review and r.get("date_source") == "release" and r.get("date") and len(r["date"]) == 10 \
+                and r["date"] < (date.fromisoformat(first_review) - timedelta(days=365)).isoformat():
+            continue  # reviewed long after release: a reissue or retrospective
         if not r.get("date_source"):
             r["date_source"] = "release" if r.get("musicbrainz_id") else "review"
         hint = (r.get("hints") or [None])[0]
