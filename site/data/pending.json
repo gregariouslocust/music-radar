@@ -11,7 +11,8 @@
 "title": "Hot Joy Announce Debut Album Passing Day: Hear “Mean Again”",
 "published": "2026-12-16T18:13:31+00:00"
 }
-]
+],
+"checked": "2026-12-17"
 },
 "allison lorenzen::vessyl": {
 "artist": "Allison Lorenzen",
@@ -25,7 +26,14 @@
 "title": "Allison Lorenzen Announces New Album Vessyl: Hear “Half Life”",
 "published": "2026-12-15T15:46:44+00:00"
 }
-]
+],
+"checked": "2026-12-17",
+"upcoming": {
+"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/21/da/db21da80-91ad-6cc2-c352-d0e6ba73d270/769152434803.jpg/600x600bb.jpg",
+"apple_url": "https://music.apple.com/us/album/vessyl/6822036380?uo=4",
+"date": "2027-03-05",
+"type": "Album"
+}
 },
 "shudder to think::yes machine": {
 "artist": "Shudder To Think",
@@ -39,7 +47,8 @@
 "title": "Shudder To Think announce ‘Yes Machine,’ first album in 30 years",
 "published": "2026-12-08T15:26:04+00:00"
 }
-]
+],
+"checked": "2026-12-17"
 },
 "tom mudd::cord collisions": {
 "artist": "Tom Mudd",
@@ -218,6 +227,7 @@
 "title": "Full Album Stream: Various Artists –The King’s Curse: Death Metal Tribute to King Diamond",
 "published": "2026-12-16T20:00:52+00:00"
 }
-]
+],
+"checked": "2026-12-17"
 }
 }

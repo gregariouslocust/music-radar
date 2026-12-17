@@ -1,20 +1,18 @@
 {
-  "generated_at": "2026-12-17T01:47:19+00:00",
-  "buzz_matches": 7,
+  "generated_at": "2026-12-17T02:40:59+00:00",
+  "buzz_matches": 13,
   "sources": [
     {
       "name": "MusicBrainz",
-      "ok": true,
-      "items": 31
+      "ok": false,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 3,
-      "page_hits": 3,
       "items": 29,
-      "used": 3,
-      "scored": 3
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Rolling Stone",
@@ -103,24 +101,38 @@
       "scored": 0
     },
     {
+      "name": "Pitchfork Best New Music",
+      "ok": true,
+      "items": 30,
+      "used": 30
+    },
+    {
+      "name": "Stereogum Album of the Week",
+      "ok": true,
+      "items": 40,
+      "used": 40
+    },
+    {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 0,
+      "items": 4,
       "used": 0,
+      "upcoming": 1,
       "waiting": 15
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 0,
-      "used": 0,
+      "items": 62,
+      "used": 60,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": true,
-      "items": 0,
-      "used": 0
+      "ok": false,
+      "items": 1,
+      "used": 0,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     }
   ]
 }
