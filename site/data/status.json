@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T03:47:44+00:00",
+  "generated_at": "2026-12-17T05:07:53+00:00",
   "buzz_matches": 21,
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 185
+      "items": 190
     },
     {
       "name": "Pitchfork",
@@ -56,8 +56,10 @@
     {
       "name": "The Guardian Music",
       "ok": true,
+      "page_reads": 3,
+      "page_hits": 3,
       "items": 28,
-      "used": 28,
+      "used": 26,
       "scored": 0
     },
     {
@@ -111,8 +113,10 @@
     },
     {
       "name": "Nialler9",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Aquarium Drunkard",
@@ -178,8 +182,10 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
+      "page_reads": 13,
+      "page_hits": 13,
       "items": 15,
-      "used": 15,
+      "used": 3,
       "scored": 0
     },
     {
@@ -205,9 +211,9 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 195,
-      "used": 138,
-      "apple_covers": 7
+      "items": 100,
+      "used": 46,
+      "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
