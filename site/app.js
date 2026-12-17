@@ -70,6 +70,7 @@
       ["YouTube", `https://music.youtube.com/search?q=${q}`],
       ["AOTY", `https://www.albumoftheyear.org/search/?q=${q}`],
     ];
+    if (r.apple_url) links[1] = ["Apple Music", r.apple_url];
     if (r.deezer_url) links.push(["Deezer", r.deezer_url]);
     if (r.musicbrainz_id) links.push(["MusicBrainz", `https://musicbrainz.org/release-group/${r.musicbrainz_id}`]);
     return links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");

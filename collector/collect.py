@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import feeds  # noqa: E402
+import apple  # noqa: E402
 import deezer  # noqa: E402
 import lastfm  # noqa: E402
 import musicbrainz  # noqa: E402
@@ -177,38 +178,68 @@ def confirm_pending(store: Store, pending: dict, cfg: dict, status: list, today:
     status.append({"name": "Blog-named albums", "ok": True, "items": looked, "used": confirmed, "waiting": len(pending)})
 
 
-def enrich_deezer(store: Store, cfg: dict, status: list) -> None:
-    """Cover art, real release date, genres and artist audience from Deezer."""
+def _apply(r: dict, info: dict, keys: tuple) -> None:
+    for k in keys:
+        if info.get(k) is not None and not r.get(k):
+            r[k] = info[k]
+    rd = info.get("release_date")
+    if rd and len(rd) == 10 and rd != "0000-00-00" and (r.get("date_source") != "release" or not r.get("musicbrainz_id")):
+        r["date"], r["date_source"] = rd, "release"
+    for g in info.get("genres", []):
+        if g.lower() not in {t.lower() for t in r["tags"]}:
+            r["tags"].append(g)
+
+
+def enrich_deezer(store: Store, cfg: dict, status: list, today: date | None = None) -> None:
+    """Cover art, real release date, genres and artist audience. Deezer first,
+    then Apple's catalog for covers and dates Deezer doesn't have. Misses are
+    retried weekly."""
     if not cfg.get("enabled", True):
         return
-    budget = cfg.get("max_lookups", 300)
-    todo = [r for r in store.all() if not r.get("deezer_checked")]
+    today = today or date.today()
+    retry_before = (today - timedelta(days=7)).isoformat()
+    budget, apple_budget = cfg.get("max_lookups", 300), cfg.get("max_apple_lookups", 60)
+
+    def due(r):
+        if r.get("cover") and r.get("deezer_checked"):
+            return False
+        last = r.get("enrich_checked_on")
+        return not last or last <= retry_before
+    todo = [r for r in store.all() if due(r)]
     # Reviewed and talked-about releases first, then the newest.
     todo.sort(key=lambda r: r.get("date") or "", reverse=True)
     todo.sort(key=lambda r: len(r["reviews"]) + len(r["buzz"]), reverse=True)
-    looked = found = 0
-    try:
-        for r in todo[:budget]:
-            looked += 1
-            info = deezer.find_album(r["artist"], r["title"], r.get("deezer_id"))
-            r["deezer_checked"] = True
-            if not info:
-                continue
+    looked = found = apple_found = 0
+    deezer_ok, error = True, None
+    for r in todo[:budget]:
+        looked += 1
+        info = None
+        if deezer_ok:
+            try:
+                info = deezer.find_album(r["artist"], r["title"], r.get("deezer_id"))
+                r["deezer_checked"] = True
+            except Exception as exc:  # blocked: stop asking Deezer this run
+                deezer_ok, error = False, describe(exc)
+        if info:
             found += 1
-            for k in ("cover", "cover_small", "deezer_url", "deezer_id", "label", "fans"):
-                if info.get(k) is not None:
-                    r[k] = info[k]
-            rd = info.get("release_date")
-            if rd and rd != "0000-00-00" and (r.get("date_source") != "release" or not r.get("musicbrainz_id")):
-                r["date"], r["date_source"] = rd, "release"
+            _apply(r, info, ("cover", "cover_small", "deezer_url", "deezer_id", "label", "fans"))
             if info.get("record_type") in ("ep", "single") and r.get("type") == "Album" and not r.get("musicbrainz_id"):
                 r["type"] = "EP" if info["record_type"] == "ep" else "Single"
-            for g in info.get("genres", []):
-                if g.lower() not in {t.lower() for t in r["tags"]}:
-                    r["tags"].append(g)
-        status.append({"name": "Deezer (covers, dates, audience)", "ok": True, "items": looked, "used": found})
-    except Exception as exc:
-        status.append({"name": "Deezer (covers, dates, audience)", "ok": False, "items": looked, "used": found, "error": describe(exc)})
+        if not r.get("cover") and apple_budget > 0:
+            apple_budget -= 1
+            try:
+                ainfo = apple.find_album(r["artist"], r["title"])
+            except Exception:
+                ainfo = None
+            if ainfo:
+                apple_found += 1
+                _apply(r, ainfo, ("cover", "cover_small", "apple_url"))
+        if r.get("cover") or deezer_ok:
+            r["enrich_checked_on"] = today.isoformat()
+    entry = {"name": "Deezer + Apple (covers, dates, audience)", "ok": deezer_ok, "items": looked, "used": found, "apple_covers": apple_found}
+    if error:
+        entry["error"] = error
+    status.append(entry)
 
 
 def now_iso() -> str:

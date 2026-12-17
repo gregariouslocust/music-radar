@@ -148,3 +148,18 @@ def test_headline_releases_and_pending(monkeypatch):
     r = store.by_key[collect.release_key("Oren Ambarchi", "Prophetic Perfect Tense")]
     assert r["date"] == "2026-12-12" and r["buzz"][0]["source"] == "The Quietus"
     assert len(store.all()) == 1 and status[0]["used"] == 1
+
+
+def test_apple_fallback_for_covers(monkeypatch):
+    import apple
+    import deezer
+    from datetime import date
+    store = collect.Store([])
+    r = store.upsert("Tom Mudd", "Cord Collisions")
+    r["deezer_checked"] = True  # an old miss: should be retried
+    monkeypatch.setattr(deezer, "find_album", lambda a, t, i=None: None)
+    monkeypatch.setattr(apple, "find_album", lambda a, t: {"cover": "https://a/600x600bb.jpg", "release_date": "2026-12-05", "genres": ["Electronic"], "apple_url": "https://music.apple.com/x"})
+    status = []
+    collect.enrich_deezer(store, {}, status, date(2026, 12, 16))
+    assert r["cover"].endswith("600x600bb.jpg") and r["date"] == "2026-12-05" and r["apple_url"]
+    assert status[0]["apple_covers"] == 1
