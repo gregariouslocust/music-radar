@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T00:43:58+00:00",
-  "buzz_matches": 0,
+  "generated_at": "2026-12-17T00:50:09+00:00",
+  "buzz_matches": 1,
   "sources": [
     {
       "name": "MusicBrainz",
@@ -33,8 +33,10 @@
     },
     {
       "name": "Under the Radar",
-      "ok": false,
-      "error": "HTTP Error 415: Unsupported Media Type | "
+      "ok": true,
+      "items": 40,
+      "used": 40,
+      "scored": 0
     },
     {
       "name": "Stereogum",
@@ -102,16 +104,15 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 22,
-      "used": 0,
+      "items": 1,
+      "used": 1,
       "waiting": 22
     },
     {
       "name": "Deezer (covers, dates, audience)",
-      "ok": false,
-      "items": 1,
-      "used": 0,
-      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;d263ca17&#46;1797468237&#46;1406dc84\n<P>https&#58;&#47;&#47;errors&#"
+      "ok": true,
+      "items": 3,
+      "used": 1
     },
     {
       "name": "MusicBrainz artist genres",
