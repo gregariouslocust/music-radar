@@ -37,10 +37,10 @@
 
   // Artist size tiers. Last.fm listeners are the better signal when we have them; Deezer fans otherwise.
   const DEFAULT_AUDIENCE = { min_fans: 250, min_lastfm: 10000, tiers: [
-    { id: "underground", name: "Underground", about: "≈25k–100k monthly listeners", fans: 1000, lastfm: 40000 },
-    { id: "rising", name: "Rising", about: "≈100k–200k monthly listeners", fans: 2000, lastfm: 80000 },
-    { id: "breakout", name: "Breakout", about: "≈200k–350k monthly listeners", fans: 3500, lastfm: 150000 },
-    { id: "verge", name: "On the Verge", about: "≈350k–500k monthly listeners", fans: 6000, lastfm: 250000 },
+    { id: "basement", name: "Basement", about: "≈25k–100k monthly listeners", fans: 1000, lastfm: 40000 },
+    { id: "club", name: "Club", about: "≈100k–200k monthly listeners", fans: 2000, lastfm: 80000 },
+    { id: "theater", name: "Theater", about: "≈200k–350k monthly listeners", fans: 3500, lastfm: 150000 },
+    { id: "arena", name: "Arena", about: "≈350k–500k monthly listeners", fans: 6000, lastfm: 250000 },
   ] };
   const audience = () => (data.audience && data.audience.tiers ? data.audience : DEFAULT_AUDIENCE);
   function sizeOf(r) {
