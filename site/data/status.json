@@ -1,15 +1,19 @@
 {
-  "generated_at": "2026-12-17T05:52:59+00:00",
-  "buzz_matches": 23,
+  "generated_at": "2026-12-17T05:59:55+00:00",
+  "buzz_matches": 24,
+  "dropped_reviewed": [],
   "sources": [
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 182
+      "items": 194
     },
     {
       "name": "Pitchfork",
       "ok": true,
+      "skipped": [
+        "retrospective: Ralf & Florian"
+      ],
       "page_reads": 1,
       "page_hits": 1,
       "items": 30,
@@ -19,11 +23,17 @@
     {
       "name": "Rolling Stone",
       "ok": true,
-      "page_reads": 8,
-      "page_hits": 8,
+      "page_reads": 7,
+      "page_hits": 7,
+      "skipped": [
+        "no artist/album: Dominic Fike Might Be Growing Up, But He\u2019s Angsty as Ever",
+        "no artist/album: On the New Queens of the Stone Age album, Josh Homme Picks Up the Pieces",
+        "no artist/album: Rachel Chinouriri: An Indie-Pop Leading Light Gets Very Real",
+        "no artist/album: Fontaines D.C. Make Dystopian Rock That Hits Just Right for Dark Times"
+      ],
       "items": 10,
-      "used": 4,
-      "scored": 1
+      "used": 3,
+      "scored": 0
     },
     {
       "name": "NME",
@@ -35,10 +45,19 @@
     {
       "name": "The Guardian album reviews",
       "ok": true,
-      "page_reads": 15,
-      "page_hits": 15,
+      "page_reads": 9,
+      "page_hits": 9,
+      "skipped": [
+        "no artist/album: The month\u2019s best jazz album: Mongolia finds its first great jazz piano star in S",
+        "no artist/album: Cross Roads album review \u2013 delightful, and even surprising, transcriptions via a",
+        "no artist/album: Pummelling electronic trio Factory Floor\u2019s first album in a decade shows signs o",
+        "no artist/album: Lumi\u00e8re album review \u2013 finding solace in the rich, lyrical world of French cello",
+        "no artist/album: Flottiana album review \u2013 10-cd collection celebrates a very, very great Dame",
+        "no artist/album: Is Lorenzo Senni\u2019s All Ages the year\u2019s wildest electronic album?",
+        "no artist/album: Not All Those Who Wander Are Lost album review \u2013 Anna Lapwood journeys to middle"
+      ],
       "items": 20,
-      "used": 13,
+      "used": 2,
       "scored": 0
     },
     {
@@ -67,6 +86,10 @@
       "ok": true,
       "page_reads": 2,
       "page_hits": 2,
+      "skipped": [
+        "no artist/album: Placebo review \u2013 indie veterans roll back the years with spine-tingling \u201830th bi",
+        "no artist/album: Bob Dylan review \u2013 at 85, he is in finer voice now than he was 40 years ago"
+      ],
       "items": 28,
       "used": 25,
       "scored": 0
@@ -177,7 +200,6 @@
     {
       "name": "We All Want Someone to Shout For",
       "ok": true,
-      "moved_to": "https://weallwantsomeone.org/comments/feed/",
       "items": 10,
       "used": 10,
       "scored": 0
@@ -192,8 +214,22 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 11,
-      "page_hits": 11,
+      "page_reads": 12,
+      "page_hits": 12,
+      "skipped": [
+        "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee",
+        "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H",
+        "no artist/album: \u201cTears Can Make the Flowers Bloom\u201d: Jordan Frye Bottles the Joy of Being Alive o",
+        "no artist/album: \u201cBecoming a Baddie Was Easy\u201d: Norway\u2019s \u201cEvil Boyband\u201d The Real Jobs Reckon with ",
+        "no artist/album: \u201cLife Is Far Too Beautiful and Far Too Short\u201d: Tennessee\u2019s Lily Hooten Cherishes",
+        "no artist/album: \u201cI Went Back to Being This Dude from Ohio\u201d: Knox on \u2018My Midwest Best,\u2019 Rediscove",
+        "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti",
+        "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti",
+        "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt",
+        "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea",
+        "no artist/album: \u201cIt\u2019s Not Like That, but Let\u2019s Pretend\u201d: London\u2019s Szou Revel in the Thrill of Fa",
+        "no artist/album: \u201cDissonance Without Decision\u201d: Brooklyn\u2019s Camp Bedford Unpack Generations of Sel"
+      ],
       "items": 15,
       "used": 2,
       "scored": 0
@@ -221,9 +257,9 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 99,
-      "used": 38,
-      "apple_covers": 1
+      "items": 31,
+      "used": 30,
+      "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
