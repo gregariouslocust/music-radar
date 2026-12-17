@@ -60,6 +60,8 @@ def pair_from_slug(slug_words: str) -> tuple[str, str] | None:
     for hit in _search({"term": slug_words, "limit": 15}):
         artist, title = hit.get("artistName", ""), _clean_title(hit.get("collectionName", ""))
         combo = norm(f"{artist} {title}")
-        if combo and (combo == target or (target.startswith(norm(artist) + " ") and title_match(title, target[len(norm(artist)) + 1:]))):
+        a, t = norm(artist), norm(title)
+        padded = f" {target} "
+        if combo and a and t and (combo == target or (f" {a} " in padded and f" {t} " in padded)):
             return artist, title
     return None

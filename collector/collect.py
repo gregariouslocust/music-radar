@@ -458,12 +458,13 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
                 # Headlines like "Fontaines D.C. Make Dystopian Rock...": the URL slug names artist + album.
                 slug = re.sub(r"-\d{5,}$", "", it["link"].rstrip("/").rsplit("/", 1)[-1])
                 slug = re.sub(r"-(?:album-)?review$", "", slug).replace("-", " ")
+                slug = re.sub(r"\b(?:album|review|new|lp)\b", " ", slug)
                 try:
                     pair = apple.pair_from_slug(slug)
                 except Exception:
                     pair = None
             if not pair:
-                entry.setdefault("skipped", []).append(f"no artist/album: {it['title'][:80]}")
+                entry.setdefault("skipped", []).append(f"no artist/album: {it['title'][:80]} <{it['link']}>")
                 continue
             artist, title = pair
         r = store.upsert(artist, title, date=None, first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
