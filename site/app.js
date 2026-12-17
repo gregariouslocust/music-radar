@@ -54,9 +54,13 @@
   }
   const isEmerging = (size) => audience().tiers.some((t) => t.id === size);
 
+  // Only releases you can actually find: on Deezer or Apple Music, or covered by a critic or blog.
+  const playable = (r) => Boolean(r.deezer_url || r.apple_url || r.coverage > 0);
+
   function baseFiltered() {
     const q = state.q.trim().toLowerCase();
     return data.releases.filter((r) =>
+      playable(r) &&
       inPeriod(r) &&
       (!state.type || r.type === state.type) &&
       (!state.covered || r.coverage > 0) &&
