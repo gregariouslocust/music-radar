@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="logo" href="#">Music Radar</a>
+      <p class="dek">New music, ranked by what critics and music blogs are backing right now.</p>
+      <nav class="tabs" id="tabs">
+        <button data-tab="out">Out now</button>
+        <button data-tab="soon">Coming soon</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="controls wrap" id="controls">
+    <div class="row" id="periodRow">
+      <span class="label">When</span>
+      <div class="seg" id="period">
+        <button data-v="today">Today</button>
+        <button data-v="week">This week</button>
+        <button data-v="month">This month</button>
+        <button data-v="quarter">3 months</button>
+      </div>
+      <span class="label right">Order</span>
+      <div class="seg" id="order">
+        <button data-v="ranked">Ranked</button>
+        <button data-v="newest">Newest</button>
+      </div>
+    </div>
+    <div class="row"><span class="label">Genre</span><div class="pills" id="genres"></div></div>
+    <div class="row" id="subRow" hidden><span class="label"></span><div class="pills small" id="subgenres"></div></div>
+    <div class="row"><span class="label">Artist size</span><div class="pills" id="sizes"></div></div>
+  </section>
+
+  <main class="wrap">
+    <p class="summary" id="summary"></p>
+    <ol class="ranked" id="list"></ol>
+    <button class="more" id="more" hidden>Show more</button>
+  </main>
+
+  <footer class="wrap">
+    <p>Rankings combine critics' picks (like Pitchfork Best New Music and Stereogum Album of the Week), review scores and blog coverage. Every badge and quote links to the original. Artist size is an estimate: Spotify doesn't share listener counts, so it's based on Deezer fans.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

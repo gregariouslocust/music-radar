@@ -60,6 +60,23 @@
   },
   "feeds": [
     {
+      "name": "Pitchfork Best New Music",
+      "url": "https://pitchfork.com/feed/reviews/best/albums/rss",
+      "kind": "pick",
+      "outlet": "Pitchfork",
+      "badge": "Best New Music",
+      "weight": 1.5
+    },
+    {
+      "name": "Stereogum Album of the Week",
+      "url": "https://www.stereogum.com/category/album-of-the-week/feed/",
+      "kind": "pick",
+      "outlet": "Stereogum",
+      "badge": "Album of the Week",
+      "weight": 1.2,
+      "is_review": true
+    },
+    {
       "name": "Pitchfork",
       "url": "https://pitchfork.com/feed/feed-album-reviews/rss",
       "site": "https://pitchfork.com/",
@@ -233,5 +250,6 @@
   "lastfm": {
     "enabled": true,
     "max_lookups": 150
-  }
+  },
+  "_kinds": "'review' feeds give scores and quotes; 'pick' feeds are critics' picks (badges) and count most in the ranking; 'news' feeds count as mentions and name upcoming albums."
 }

@@ -187,3 +187,24 @@ def test_retrospective_skipped_and_review_art():
              {"title": "Wet Leg – Moisturizer", "link": "u2", "categories": [], "published": None, "summary": "Great."}]
     collect.collect_feed(store, {"name": "P", "kind": "review"}, [], [], items=items)
     assert [r["artist"] for r in store.all()] == ["Wet Leg"]
+
+
+def test_picks_and_upcoming(monkeypatch):
+    from datetime import date
+    import apple
+    import deezer
+    store = collect.Store([])
+    items = [{"title": "Album Of The Week: Gilla Band Pugnello", "link": "s1", "summary": "Loud.", "published": None,
+              "categories": ["Album Of The Week", "Reviews", "Gilla Band"]}]
+    collect.collect_picks(store, {"name": "SG AOTW", "outlet": "Stereogum", "badge": "Album of the Week", "is_review": True}, [], items=items)
+    r = store.by_key[collect.release_key("Gilla Band", "Pugnello")]
+    assert r["picks"][0]["badge"] == "Album of the Week" and r["reviews"][0]["source"] == "Stereogum"
+    assert collect.rank_points(r) > collect.rank_points({"reviews": [{"score": 80}], "buzz": []})
+    pending = {}
+    collect.find_blog_releases([{"title": "Allison Lorenzen Announces New Album Vessyl: Hear “Half Life”", "url": "n1",
+                                 "source": "Stereogum", "published": "2026-12-15T00:00:00+00:00"}], pending)
+    monkeypatch.setattr(deezer, "find_album", lambda a, t, i=None: None)
+    monkeypatch.setattr(apple, "find_album", lambda a, t: {"record_type": "album", "release_date": "2027-03-05", "cover": "c", "apple_url": "u"})
+    collect.confirm_pending(store, pending, {}, [], date(2026, 12, 16))
+    up = collect.upcoming_list(pending, date(2026, 12, 16))
+    assert up[0]["title"] == "Vessyl" and up[0]["date"] == "2027-03-05"

@@ -128,7 +128,8 @@ def find_blog_releases(news: list[dict], pending: dict) -> int:
 def confirm_pending(store: Store, pending: dict, cfg: dict, status: list, today: date) -> None:
     """Look up blog-named albums on Deezer; once one is out, add it as a release."""
     budget = cfg.get("max_pending_lookups", 120)
-    looked = confirmed = 0
+    apple_budget = cfg.get("max_pending_apple_lookups", 30)
+    looked = confirmed = upcoming = 0
     cutoff = (today - timedelta(days=PENDING_DAYS)).isoformat()
     for key in list(pending):
         p = pending[key]
@@ -159,16 +160,31 @@ def confirm_pending(store: Store, pending: dict, cfg: dict, status: list, today:
             source = "musicbrainz"
             if mb:
                 info = {"record_type": mb["type"].lower(), "release_date": mb["date"], "musicbrainz_id": mb["musicbrainz_id"], "genres": mb["tags"]}
+        if not info and p["kind"] == "named" and apple_budget > 0:
+            # Pre-orders: Apple often lists albums before release, with the date.
+            apple_budget -= 1
+            try:
+                info = apple.find_album(p["artist"], p["title"])
+                source = "apple"
+            except Exception:
+                info = None
         p["checked"] = today.isoformat()
         if not info or info.get("record_type") in ("single", "compile", "compilation"):
             continue
         rd = info.get("release_date") or ""
-        if len(rd) != 10 or rd > today.isoformat():
+        if len(rd) != 10:
+            continue
+        if rd > today.isoformat():
+            if p["kind"] == "named":
+                p["upcoming"] = {k: info.get(k) for k in ("cover", "deezer_url", "apple_url", "fans", "label") if info.get(k) is not None}
+                p["upcoming"]["date"] = rd
+                p["upcoming"]["type"] = "EP" if info.get("record_type") == "ep" else "Album"
+                upcoming += 1
             continue
         r = store.upsert(p["artist"], p["title"], type="EP" if info.get("record_type") == "ep" else "Album")
         r["date"], r["date_source"] = rd, "release"
         r["deezer_checked"] = source == "deezer"
-        for k in ("cover", "cover_small", "deezer_url", "deezer_id", "label", "fans", "musicbrainz_id"):
+        for k in ("cover", "cover_small", "deezer_url", "deezer_id", "apple_url", "label", "fans", "musicbrainz_id"):
             if info.get(k) is not None:
                 r[k] = info[k]
         for g in info.get("genres", []):
@@ -178,7 +194,18 @@ def confirm_pending(store: Store, pending: dict, cfg: dict, status: list, today:
             add_once(r["buzz"], m)
         del pending[key]
         confirmed += 1
-    status.append({"name": "Blog-named albums", "ok": True, "items": looked, "used": confirmed, "waiting": len(pending)})
+    status.append({"name": "Blog-named albums", "ok": True, "items": looked, "used": confirmed, "upcoming": upcoming, "waiting": len(pending)})
+
+
+def upcoming_list(pending: dict, today: date) -> list[dict]:
+    """Announced albums with a known future release date, soonest first."""
+    out = []
+    for p in pending.values():
+        u = p.get("upcoming")
+        if u and u.get("date", "") >= today.isoformat():
+            out.append({"artist": p["artist"], "title": p["title"], **u,
+                        "mentions": p["mentions"][:5], "announced": p["first_seen"][:10]})
+    return sorted(out, key=lambda x: x["date"])
 
 
 def _apply(r: dict, info: dict, keys: tuple) -> None:
@@ -430,6 +457,86 @@ def collect_feed(store: Store, src: dict, news: list, status: list, items: list[
     status.append(entry)
 
 
+def _pick_pair(store: Store, src: dict, it: dict, known_urls: dict, read_pages: bool) -> tuple[str, str] | None:
+    """Artist and album for a critics'-pick feed item."""
+    if it["link"] in known_urls:
+        return known_urls[it["link"]]
+    title = re.sub(r"^\s*(?:album of the (?:week|day)|best new (?:music|album)|premature evaluation)\s*:\s*", "", it["title"], flags=re.I).strip()
+    # Stereogum style: "Album Of The Week: Artist Album" -- the artist is one of the post's categories.
+    for cat in sorted(it["categories"], key=len, reverse=True):
+        c = norm(cat)
+        if c and norm(title).startswith(c + " ") and len(norm(title)) > len(c) + 1:
+            words = len(cat.split())
+            return cat, " ".join(title.split()[words:]).strip(" :,–-")
+    hit = release_from_headline(title)
+    if hit and hit[2] == "named":
+        return hit[0], hit[1]
+    pair = split_headline(title)
+    if pair:
+        return pair
+    if read_pages and it["link"]:
+        try:
+            page = reviews.read(it["link"], src.get("score_pattern"), src.get("score_scale", 10.0))
+            time.sleep(1)
+        except Exception:
+            page = None
+        if page and page.get("artist") and page.get("title"):
+            return page["artist"], page["title"]
+    known = match_known(store, title)
+    return (known["artist"], known["title"]) if known else None
+
+
+def collect_picks(store: Store, src: dict, status: list, items: list[dict] | None = None, read_pages: bool = False) -> None:
+    """Critics' picks (Best New Music, Album of the Week...) become badges."""
+    entry = {"name": src["name"], "ok": True}
+    try:
+        if items is None:
+            items = load_feed(src, entry)
+    except Exception as exc:
+        status.append({"name": src["name"], "ok": False, "error": describe(exc)})
+        return
+    known_urls = {x["url"]: (r["artist"], r["title"]) for r in store.all() for x in r["reviews"]}
+    known_picks = {x["url"]: (r["artist"], r["title"]) for r in store.all() for x in r.get("picks", [])}
+    used = reads = 0
+    for it in items:
+        published = (it["published"] or datetime.now(timezone.utc)).replace(microsecond=0).isoformat()
+        if RETROSPECTIVE.search(it["title"] + " " + it["summary"][:400]):
+            continue
+        pair = known_picks.get(it["link"]) or _pick_pair(store, src, it, known_urls, read_pages and reads < 30)
+        if it["link"] not in known_urls and it["link"] not in known_picks:
+            reads += 1
+        if not pair:
+            continue
+        r = store.upsert(pair[0], pair[1], first_seen=published, tags=it["categories"], genre_hint=src.get("genre"))
+        if not r.get("date"):
+            r["date"], r["date_source"] = published[:10], "review"
+        r.setdefault("picks", [])
+        if not any(x["url"] == it["link"] for x in r["picks"]):
+            r["picks"].append({"outlet": src.get("outlet", src["name"]), "badge": src["badge"], "url": it["link"],
+                               "published": published, "weight": src.get("weight", 1.0)})
+        if src.get("is_review") and not any(x["url"] == it["link"] for x in r["reviews"]):
+            r["reviews"].append({"source": src.get("outlet", src["name"]), "url": it["link"], "published": published,
+                                 "score": None, "raw": None, "weight": src.get("weight", 1.0), "checked": True,
+                                 "blurb": blurb(it["summary"]), "image_tried": True})
+        used += 1
+    entry.update({"items": len(items), "used": used})
+    status.append(entry)
+
+
+def rank_points(r: dict) -> float:
+    """How strongly critics back a release: picks count most, then good
+    reviews, then any review, then blog mentions."""
+    pts = 0.0
+    for p in r.get("picks", []):
+        pts += 4 * p.get("weight", 1.0)
+    for x in r["reviews"]:
+        w = x.get("weight", 1.0)
+        sc = x.get("score")
+        pts += w * (1.0 if sc is None else 3.0 if sc >= 85 else 2.0 if sc >= 75 else 1.0 if sc >= 65 else 0.25)
+    pts += min(len(r["buzz"]), 6) * 0.5
+    return round(pts, 2)
+
+
 def fill_artist_genres(store: Store, taxonomy: Taxonomy, cfg: dict, status: list) -> None:
     """Releases from critics and blogs often carry no genre: look up the
     artist's tags on MusicBrainz (once per artist, a few dozen a day)."""
@@ -513,7 +620,8 @@ def finalize(store: Store, taxonomy: Taxonomy, today: date) -> list[dict]:
         r["genres"], r["subgenres"] = taxonomy.classify(r["tags"], hint)
         r["score"] = our_score(r["reviews"])
         r["review_count"] = sum(1 for x in r["reviews"] if x.get("score") is not None)
-        r["coverage"] = len(r["reviews"]) + len(r["buzz"])
+        r["coverage"] = len(r["reviews"]) + len(r["buzz"]) + len(r.get("picks", []))
+        r["rank"] = rank_points(r)
         r["tags"] = r["tags"][:12]
         out.append(r)
     out.sort(key=lambda r: ((r.get("date") or r["first_seen"])[:10], r["coverage"]), reverse=True)
@@ -535,10 +643,14 @@ def main() -> None:
     if not args.offline:
         collect_musicbrainz(store, sources.get("musicbrainz", {}), status)
         for src in sources["feeds"]:
-            if src.get("enabled", True):
+            if src.get("enabled", True) and src["kind"] != "pick":
                 collect_feed(store, src, news, status, read_pages=sources.get("read_review_pages", False))
+        for src in sources["feeds"]:
+            if src.get("enabled", True) and src["kind"] == "pick":
+                collect_picks(store, src, status, read_pages=sources.get("read_review_pages", False))
         collect_deezer_new(store, sources.get("deezer", {}), status, date.today())
         pending = json.loads(PENDING.read_text()) if PENDING.exists() else {}
+        globals()["_PENDING"] = pending
         find_blog_releases(news, pending)
         confirm_pending(store, pending, sources.get("deezer", {}), status, date.today())
         PENDING.write_text(json.dumps(pending, ensure_ascii=False, indent=0))
@@ -553,6 +665,7 @@ def main() -> None:
         "generated_at": now_iso(),
         "genres": taxonomy.tree,
         "audience": sources.get("audience", {}),
+        "upcoming": upcoming_list(globals().get("_PENDING") or (json.loads(PENDING.read_text()) if PENDING.exists() else {}), date.today()),
         "releases": releases,
     }, separators=(",", ":"), ensure_ascii=False))
     STATUS.write_text(json.dumps({"generated_at": now_iso(), "buzz_matches": buzz_hits, "sources": status}, indent=2))
