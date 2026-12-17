@@ -106,7 +106,7 @@ def find(artist: str, title: str, apple: bool = True) -> dict | None:
         return None
 
 
-def find_by_words(words: str) -> dict | None:
+def find_by_words(words: str, apple: bool = True) -> dict | None:
     """Find the album whose 'artist title' spells these words (from a review's web address)."""
     target = norm(words)
     if len(target) < 4:
@@ -125,6 +125,8 @@ def find_by_words(words: str) -> dict | None:
                 return _deezer_album({"id": c["deezer_id"]}) or c
     except Exception:  # noqa: BLE001
         pass
+    if not apple:
+        return None
     try:
         data = net.get_json(ITUNES, {"term": words, "entity": "album", "media": "music", "limit": 15})
         for h in data.get("results", []):

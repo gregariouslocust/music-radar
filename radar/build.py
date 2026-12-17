@@ -41,7 +41,8 @@ WINDOW_DAYS = 35          # how far back releases and reviews are shown
 REVIEW_KEEP_DAYS = 70     # how long review records are kept
 MB_REFRESH_DAYS = 10      # MusicBrainz fills in late: re-read the newest days every run
 REISSUE_DAYS = 180        # reviewed album released this long before the review = reissue / look-back
-LIMITS = {"deezer_lookups": 2500, "page_reads": 250, "wikipedia": 120, "lastfm": 1200}
+LIMITS = {"deezer_lookups": 2500, "apple_lookups": 120, "page_reads": 300, "wikipedia": 120, "lastfm": 1200}
+RUN_MINUTES = 22          # stop new lookups after this; the next run carries on
 
 log_lines: list[str] = []
 
@@ -77,9 +78,10 @@ def iso_day(dt: str | None) -> str | None:
 class Budget:
     def __init__(self):
         self.used = {k: 0 for k in LIMITS}
+        self.deadline = time.monotonic() + RUN_MINUTES * 60
 
     def take(self, k: str) -> bool:
-        if self.used[k] >= LIMITS[k]:
+        if self.used[k] >= LIMITS[k] or time.monotonic() > self.deadline:
             return False
         self.used[k] += 1
         return True
@@ -123,7 +125,12 @@ class Albums:
             return lk
         if not budget.take("deezer_lookups"):
             return None
-        info = catalog.find(artist, title, apple=apple)
+        info = catalog.find(artist, title, apple=False)
+        if not info and apple and budget.take("apple_lookups"):
+            try:
+                info = catalog.apple_find(artist, title)
+            except Exception:  # noqa: BLE001
+                info = None
         k = self.add(info, date_from="store", confirmed=True) if info else None
         self.lookups[lk] = {"key": k, "on": date.today().isoformat()}
         return k
@@ -206,6 +213,9 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
             continue
         if rec and rec.get("tries", 0) >= 3:
             continue
+        if time.monotonic() > budget.deadline:
+            c["left_for_next_run"] = c.get("left_for_next_run", 0) + 1
+            continue
         c["new"] += 1
         rec = rec or {"outlet": src["name"], "url": url, "weight": src.get("weight", 1.0)}
         rec["date"] = (it.get("published") or now()).isoformat()
@@ -252,8 +262,8 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
             rec["sunday"] = True
         cands = outlets.candidates(src, it, page)
         found = None
-        for a, t, how in cands:
-            k = albums.confirm(a, t, budget)
+        for i, (a, t, how) in enumerate(cands):
+            k = albums.confirm(a, t, budget, apple=(i == 0))
             if k:
                 found, rec["how"] = k, how
                 break
@@ -264,7 +274,7 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
             if hit and hit.get("key"):
                 found = hit["key"]
             elif words and (not hit or (date.today() - date.fromisoformat(hit["on"])).days >= 4) and budget.take("deezer_lookups"):
-                info = catalog.find_by_words(words)
+                info = catalog.find_by_words(words, apple=budget.take("apple_lookups"))
                 found = albums.add(info, date_from="store", confirmed=True) if info else None
                 albums.lookups[lk] = {"key": found, "on": date.today().isoformat()}
             if found:
@@ -309,6 +319,9 @@ def collect_releases(albums: Albums, budget: Budget, status: list, today: date) 
     # Newest first, so a capped run still covers this week.
     confirmed = 0
     for ds in sorted(days, reverse=True):
+        if time.monotonic() > budget.deadline:
+            log(f"releases: time limit reached at {ds}; the next run carries on")
+            break
         for r in days[ds]:
             k = albums.confirm(r["artist"], r["title"], budget, retry_days=3, apple=False)
             if k:
