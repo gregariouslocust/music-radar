@@ -23,11 +23,13 @@ import lastfm  # noqa: E402
 import musicbrainz  # noqa: E402
 import reviews  # noqa: E402
 from genres import Taxonomy  # noqa: E402
-from parse import extract_score, mentions, norm, release_key, split_headline  # noqa: E402
+from parse import extract_score, mentions, norm, release_from_headline, release_key, split_headline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data" / "releases.json"
 STATUS = ROOT / "site" / "data" / "status.json"
+PENDING = ROOT / "site" / "data" / "pending.json"   # blog-named albums waiting for release
+PENDING_DAYS = 120
 KEEP_DAYS = 120          # releases older than this drop off
 KEEP_UNNOTED_DAYS = 31   # releases with no tags and no coverage drop off sooner
 PRIOR_SCORE = 70.0       # our score leans toward this when there is only one review
@@ -99,6 +101,69 @@ def enrich_lastfm(store: Store, cfg: dict, status: list) -> None:
         status.append({"name": "Last.fm listeners", "ok": True, "items": looked})
     except Exception as exc:
         status.append({"name": "Last.fm listeners", "ok": False, "items": looked, "error": describe(exc)})
+
+
+def find_blog_releases(news: list[dict], pending: dict) -> int:
+    """Remember albums named in blog headlines until they come out."""
+    added = 0
+    for n in news:
+        hit = release_from_headline(n["title"])
+        if not hit:
+            continue
+        artist, title, kind = hit
+        key = release_key(artist, title)
+        p = pending.setdefault(key, {"artist": artist, "title": title, "kind": kind, "first_seen": n["published"], "mentions": []})
+        if kind == "named":
+            p["kind"] = "named"
+        if not any(m["url"] == n["url"] for m in p["mentions"]):
+            p["mentions"].append({"source": n["source"], "url": n["url"], "title": n["title"], "published": n["published"]})
+            added += 1
+    return added
+
+
+def confirm_pending(store: Store, pending: dict, cfg: dict, status: list, today: date) -> None:
+    """Look up blog-named albums on Deezer; once one is out, add it as a release."""
+    budget = cfg.get("max_pending_lookups", 120)
+    looked = confirmed = 0
+    cutoff = (today - timedelta(days=PENDING_DAYS)).isoformat()
+    for key in list(pending):
+        p = pending[key]
+        if p["first_seen"][:10] < cutoff:
+            del pending[key]
+            continue
+        if key in store.by_key:
+            r = store.by_key[key]
+            for m in p["mentions"]:
+                add_once(r["buzz"], m)
+            del pending[key]
+            continue
+        # Re-check named albums daily (they may come out later); bare 'Artist – Title' only once.
+        if p.get("checked") == today.isoformat() or (p["kind"] == "dash" and p.get("checked")) or looked >= budget:
+            continue
+        looked += 1
+        p["checked"] = today.isoformat()
+        try:
+            info = deezer.find_album(p["artist"], p["title"])
+        except Exception:
+            continue
+        if not info or info.get("record_type") == "single" or info.get("record_type") == "compile":
+            continue
+        rd = info.get("release_date") or ""
+        if not rd or rd > today.isoformat():
+            continue
+        r = store.upsert(p["artist"], p["title"], type="EP" if info.get("record_type") == "ep" else "Album")
+        r["date"], r["date_source"], r["deezer_checked"] = rd, "release", True
+        for k in ("cover", "cover_small", "deezer_url", "deezer_id", "label", "fans"):
+            if info.get(k) is not None:
+                r[k] = info[k]
+        for g in info.get("genres", []):
+            if g.lower() not in {t.lower() for t in r["tags"]}:
+                r["tags"].append(g)
+        for m in p["mentions"]:
+            add_once(r["buzz"], m)
+        del pending[key]
+        confirmed += 1
+    status.append({"name": "Blog-named albums", "ok": True, "items": looked, "used": confirmed, "waiting": len(pending)})
 
 
 def enrich_deezer(store: Store, cfg: dict, status: list) -> None:
@@ -411,6 +476,10 @@ def main() -> None:
             if src.get("enabled", True):
                 collect_feed(store, src, news, status, read_pages=sources.get("read_review_pages", False))
         collect_deezer_new(store, sources.get("deezer", {}), status, date.today())
+        pending = json.loads(PENDING.read_text()) if PENDING.exists() else {}
+        find_blog_releases(news, pending)
+        confirm_pending(store, pending, sources.get("deezer", {}), status, date.today())
+        PENDING.write_text(json.dumps(pending, ensure_ascii=False, indent=0))
         enrich_deezer(store, sources.get("deezer", {}), status)
         enrich_lastfm(store, sources.get("lastfm", {}), status)
         fill_artist_genres(store, taxonomy, sources.get("artist_genres", {}), status)

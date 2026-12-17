@@ -118,3 +118,62 @@ def mentions(text_norm: str, artist: str, title: str) -> bool:
         return False
     padded = f" {text_norm} "
     return f" {a} " in padded and f" {t} " in padded
+
+
+# ---- album names in blog headlines -------------------------------------
+
+_Q = "[\"'\u2018\u201c]"
+_QE = "[\"'\u2019\u201d]"
+_KIND = r"(?:new\s+|debut\s+|sophomore\s+|first\s+|second\s+|third\s+|fourth\s+|fifth\s+|surprise\s+|upcoming\s+|forthcoming\s+|solo\s+|live\s+)*(?:album|lp|ep|record|mixtape)"
+_ANNOUNCE = re.compile(
+    rf"^(?P<artist>.+?)\s+(?:announces?|shares?|releases?|drops?|unveils?|details?|reveals?|streams?|returns with|readies|preps)\s+"
+    rf"(?:(?:their|her|his|the|a)\s+)?{_KIND}\s*[,:]?\s*(?:{_Q}(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE}|(?P<bare>[A-Z0-9][^:,\u2013\u2014-]{{0,60}}?)(?=\s*(?:[:,\u2013\u2014-]|$)))",
+    re.I,
+)
+_ANNOUNCE_QUOTED_FIRST = re.compile(
+    rf"^(?P<artist>.+?)\s+(?:announces?|shares?|releases?|drops?|unveils?)\s+{_Q}(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE},?\s+(?:(?:their|her|his|a|the)\s+)?{_KIND}",
+    re.I,
+)
+_FROM_ALBUM = re.compile(rf"from\s+(?:(?:their|her|his|the)\s+)?{_KIND}\s+{_Q}(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE}", re.I)
+_LABELLED = re.compile(
+    rf"^(?:album of the (?:day|week)|premature evaluation|best new (?:album|music)|full album stream|album stream)\s*:\s*(?P<artist>[^,\u201c\"\u2018]+?),?\s+{_Q}?(?P<q>[^\"\u201d\u2019]{{1,80}}?){_QE}?\s*$",
+    re.I,
+)
+_NOT_AN_ARTIST = re.compile(r"\b(best|top|albums of|songs of|of the year|year in|in review|interview|podcast|tour|festival|photos?|video|mix|playlist|q&a)\b", re.I)
+
+
+def release_from_headline(title: str) -> tuple[str, str, str] | None:
+    """Find (artist, album, kind) in a news headline. kind is 'named' when the
+    headline says it is an album/EP, or 'dash' for a bare 'Artist – Title'
+    (which may be a single: we only keep it if Deezer says it's an album/EP)."""
+    t = re.sub(r"\s+", " ", (title or "").strip())
+    t = re.sub(r"^(?:listen to|stream|hear|watch|new)\s+", "", t, flags=re.I)
+    for rx in (_LABELLED, _ANNOUNCE_QUOTED_FIRST, _ANNOUNCE):
+        m = rx.search(t)
+        if m:
+            artist = _clean(m.group("artist"))
+            bare = m.groupdict().get("bare")
+            if bare and (not bare[0].isupper() and not bare[0].isdigit() or re.match(r"(?:share|hear|stream|unleash|watch|listen|in|with|and|plus)\b", bare, re.I)):
+                continue
+            album = _clean(m.groupdict().get("q") or bare or "")
+            artist = re.sub(r"(?:\u2019s|'s)$", "", artist).strip()
+            if artist and album and not _NOT_AN_ARTIST.search(artist) and len(artist.split()) <= 6:
+                return artist, album, "named"
+    m = _FROM_ALBUM.search(t)
+    if m:
+        head = _HEADLINE_VERBS.split(t[: m.start()])[0]
+        head = re.split(r"\s+(?:announces?|shares?|releases?|drops?|unveils?|turns?|shares)\b", head, flags=re.I)[0]
+        artist, album = _clean(head), _clean(m.group("q"))
+        if artist and album and not _NOT_AN_ARTIST.search(artist) and len(artist.split()) <= 6:
+            return artist, album, "named"
+    if _NOT_AN_ARTIST.search(t) or ":" in t.split(" \u2013 ")[0]:
+        return None
+    parts = re.split(r"\s+[\u2013\u2014-]\s+", t, maxsplit=1)
+    # 'Artist – "Title"' in quotes is a song in blog style; albums go unquoted.
+    if len(parts) == 2 and not re.match(rf"\s*{_Q}", parts[1]):
+        artist, album = _clean(parts[0]), _clean(parts[1])
+        if "/" in album or album.lower().startswith(("live", "video")):
+            return None
+        if artist and album and len(artist.split()) <= 6 and len(album) <= 80 and not artist.lower().startswith("various"):
+            return artist, album, "dash"
+    return None

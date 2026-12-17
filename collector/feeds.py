@@ -102,7 +102,10 @@ def parse(data: bytes) -> list[dict]:
     try:
         root = ET.fromstring(data)
     except ET.ParseError:
-        root = ET.fromstring(_sanitize(data))
+        try:
+            root = ET.fromstring(_sanitize(data))
+        except ET.ParseError:
+            return _parse_loose(data)
     items: list[dict] = []
     for el in root.iter():
         name = _local(el.tag)
@@ -131,5 +134,36 @@ def parse(data: bytes) -> list[dict]:
             "summary": summary[:1500],
             "published": published,
             "categories": categories,
+        })
+    return items
+
+
+_BLOCK = re.compile(r"<(item|entry)\b[^>]*>(.*?)</\1>", re.S | re.I)
+_CDATA = re.compile(r"<!\[CDATA\[(.*?)\]\]>", re.S)
+
+
+def _field(block: str, *names: str) -> str:
+    for n in names:
+        m = re.search(rf"<{n}\b[^>]*>(.*?)</{n}>", block, re.S | re.I)
+        if m:
+            return _CDATA.sub(lambda x: x.group(1), m.group(1)).strip()
+        if n == "link":
+            m = re.search(r'<link\b[^>]*href="([^"]+)"', block, re.I)
+            if m:
+                return m.group(1)
+    return ""
+
+
+def _parse_loose(data: bytes) -> list[dict]:
+    """Last resort for feeds that aren't valid XML: pull items out with regexes."""
+    text = data.decode("utf-8", "replace")
+    items = []
+    for _, block in _BLOCK.findall(text):
+        items.append({
+            "title": strip_html(_field(block, "title")),
+            "link": html.unescape(_field(block, "link")),
+            "summary": strip_html(_field(block, "description", "summary", "content"))[:1500],
+            "published": _parse_date(_field(block, "pubDate", "published", "updated")),
+            "categories": [strip_html(_CDATA.sub(lambda x: x.group(1), c)) for c in re.findall(r"<category\b[^>]*>(.*?)</category>", block, re.S)],
         })
     return items

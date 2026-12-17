@@ -124,3 +124,27 @@ def test_blurb():
     b = collect.blurb(long)
     assert len(b) <= 240 and b.endswith(".")
     assert collect.blurb("Short dek. The post X appeared first on Y.") == "Short dek."
+
+
+def test_headline_releases_and_pending(monkeypatch):
+    from parse import release_from_headline as f
+    assert f("Hot Joy Announce Debut Album Passing Day: Hear “Mean Again”")[:2] == ("Hot Joy", "Passing Day")
+    assert f("Fontaines D.C. announce new album ‘Dopamine Chamber,’ share ‘Marianne’")[1] == "Dopamine Chamber"
+    assert f("Oren Ambarchi – Prophetic Perfect Tense") == ("Oren Ambarchi", "Prophetic Perfect Tense", "dash")
+    assert f("2hollis – “Bounce”") is None
+    assert f("The 10 Best Country Albums Of 2026") is None
+    import deezer
+    from datetime import date
+    store = collect.Store([])
+    pending = {}
+    news = [{"title": "Oren Ambarchi – Prophetic Perfect Tense", "url": "u1", "source": "The Quietus", "published": "2026-12-15T00:00:00+00:00"},
+            {"title": "Fine – Sometimes i rush", "url": "u2", "source": "GvB", "published": "2026-12-15T00:00:00+00:00"}]
+    assert collect.find_blog_releases(news, pending) == 2
+    answers = {"Prophetic Perfect Tense": {"record_type": "album", "release_date": "2026-12-12", "fans": 3000, "cover": "c", "genres": []},
+               "Sometimes i rush": {"record_type": "single", "release_date": "2026-12-12"}}
+    monkeypatch.setattr(deezer, "find_album", lambda a, t, i=None: answers.get(t))
+    status = []
+    collect.confirm_pending(store, pending, {}, status, date(2026, 12, 16))
+    r = store.by_key[collect.release_key("Oren Ambarchi", "Prophetic Perfect Tense")]
+    assert r["date"] == "2026-12-12" and r["buzz"][0]["source"] == "The Quietus"
+    assert len(store.all()) == 1 and status[0]["used"] == 1
