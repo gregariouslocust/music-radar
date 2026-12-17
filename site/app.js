@@ -1,17 +1,19 @@
-// Music Radar: new releases ranked by critics' backing, plus a Coming soon calendar.
-// The view lives in the URL hash so any view can be shared as a link.
+// Music Radar: a calendar of new albums, each with our critic score, the
+// outlets' reviews and links to listen. The view lives in the URL hash.
 (() => {
-  const PAGE = 40;
-  const state = { tab: "out", period: "month", order: "ranked", genre: "", sub: "", outlet: "", shown: PAGE };
+  const PAGE = 60;
+  const state = { tab: "out", period: "week", sort: "date", show: "all", genre: "", sub: "", shown: PAGE };
+  const KEYS = ["tab", "period", "sort", "show", "genre", "sub"];
   let data = { releases: [], genres: {}, upcoming: [] };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const KEYS = ["tab", "period", "order", "genre", "sub", "outlet"];
+  const ext = (url, text, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     for (const k of KEYS) if (p.has(k)) state[k] = p.get(k);
+    if (state.sort === "ranked") state.sort = "top";
   }
   function writeHash() {
     const p = new URLSearchParams();
@@ -28,17 +30,24 @@
     const d = dayOf(r);
     if (d.length < 10) return false;
     if (state.period === "today" && r.date_source === "review") return false;
-    const days = { today: 0, week: 6, month: 29, quarter: 89 }[state.period] ?? 29;
+    const days = { today: 0, week: 6, month: 29, quarter: 89 }[state.period] ?? 6;
     const start = new Date(); start.setDate(start.getDate() - days);
     return d >= localIso(start) && d <= localIso(new Date());
   }
+  function dayHeading(d) {
+    const today = localIso(new Date());
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const name = fmtDay(d, { weekday: "long", month: "long", day: "numeric" });
+    return d === today ? `Today · ${name}` : d === localIso(y) ? `Yesterday · ${name}` : name;
+  }
 
-  // ---- outlets ------------------------------------------------------------
+  // ---- data helpers ---------------------------------------------------------
   const outletsOf = (r) => r.outlets || [];
-  const outletOk = (r) => !state.outlet || outletsOf(r).some((o) => o.name === state.outlet);
-  const playable = (r) => Boolean(r.deezer_url || r.apple_url || outletsOf(r).length);
+  const reviewed = (r) => outletsOf(r).length > 0;
+  const playable = (r) => Boolean(r.deezer_url || r.apple_url || reviewed(r));
+  const scoreClass = (s) => (s == null ? "none" : s >= 80 ? "high" : s >= 65 ? "mid" : "low");
 
-  // ---- cards --------------------------------------------------------------
+  // ---- pieces of a card -----------------------------------------------------
   function cover(r, cls = "") {
     const src = r.cover || (r.musicbrainz_id ? `https://coverartarchive.org/release-group/${r.musicbrainz_id}/front-500` : "");
     const hue = [...(r.artist + r.title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
@@ -46,165 +55,162 @@
     return `<div class="cover ${cls}">${ph}${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>`;
   }
 
-  function links(r) {
+  function scoreBox(r) {
+    const n = (r.reviews || []).filter((x) => x.score != null).length;
+    if (r.score == null) return `<div class="scorebox none"><b>–</b><span>No score yet</span></div>`;
+    return `<div class="scorebox ${scoreClass(r.score)}" title="Weighted average of ${n} critic score${n === 1 ? "" : "s"}, out of 100"><b>${Math.round(r.score)}</b><span>${n} score${n === 1 ? "" : "s"}</span></div>`;
+  }
+
+  function reviewList(r) {
+    const rows = [];
+    const seen = new Set();
+    const picksByUrl = {};
+    for (const p of r.picks || []) picksByUrl[p.url] = p;
+    const reviews = [...(r.reviews || [])];
+    for (const p of r.picks || []) if (!reviews.some((x) => x.url === p.url)) reviews.unshift({ source: p.outlet, url: p.url });
+    for (const x of reviews) {
+      if (seen.has(x.url)) continue;
+      seen.add(x.url);
+      const outlet = (outletsOf(r).find((o) => o.url === x.url) || {}).name || x.source;
+      const pick = picksByUrl[x.url];
+      rows.push(`<li><span class="outlet">${esc(outlet)}</span><span class="rscore">${x.raw ? esc(x.raw) : pick ? "" : "Review"}</span>` +
+        `<span class="q">${pick ? `<span class="pick">${esc(pick.badge)}</span> ` : ""}${x.blurb ? "“" + esc(x.blurb) + "”" : ""}</span>${ext(x.url, "Read")}</li>`);
+    }
+    const mentions = outletsOf(r).filter((o) => o.kind === "mention" && !seen.has(o.url));
+    const also = mentions.length ? `<p class="also">Also covered by ${mentions.map((o) => ext(o.url, esc(o.name))).join(", ")}</p>` : "";
+    return (rows.length ? `<ul class="reviews">${rows.join("")}</ul>` : "") + also;
+  }
+
+  function listenLinks(r) {
     const q = encodeURIComponent(`${r.artist} ${r.title}`);
     const out = [
       ["Spotify", `https://open.spotify.com/search/${q}`],
       ["Apple Music", r.apple_url || `https://music.apple.com/us/search?term=${q}`],
+      ["YouTube Music", `https://music.youtube.com/search?q=${q}`],
       ["Bandcamp", `https://bandcamp.com/search?q=${q}&item_type=a`],
-      ["YouTube", `https://music.youtube.com/search?q=${q}`],
     ];
     if (r.deezer_url) out.push(["Deezer", r.deezer_url]);
-    return out.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
-  }
-
-  // One-click lookups on rating sites (links only: none of them offer a feed or API we can use).
-  function ratingLinks(r) {
-    const q = encodeURIComponent(`${r.artist} ${r.title}`);
-    const a = encodeURIComponent(r.artist);
-    const out = [
+    const rate = [
       ["Album of the Year", `https://www.albumoftheyear.org/search/?q=${q}`],
       ["Rate Your Music", `https://rateyourmusic.com/search?searchterm=${q}&searchtype=l`],
       ["Metacritic", `https://www.metacritic.com/search/${q}/`],
-      ["Sputnikmusic", `https://www.sputnikmusic.com/search_results.php?genreid=0&search_in=Bands&search_text=${a}`],
     ];
-    return `<span class="lbl">Ratings</span>` + out.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
+    return `<div class="links"><span class="lbl">Listen</span>${out.map(([n, u]) => ext(u, n)).join("")}</div>` +
+      `<div class="links"><span class="lbl">Ratings</span>${rate.map(([n, u]) => ext(u, n)).join("")}</div>`;
   }
 
-  function badges(r) {
-    return (r.picks || []).map((p) =>
-      `<a class="badge" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.outlet)}</b> ${esc(p.badge)}</a>`).join("");
-  }
-
-  function critics(r) {
-    const scored = r.reviews.filter((x) => x.score != null);
-    const parts = [];
-    if (r.score != null) parts.push(`<span class="score">${(r.score / 10).toFixed(1)}</span> critics' average from ${scored.length} score${scored.length === 1 ? "" : "s"}`);
-    const os = outletsOf(r);
-    if (os.length) parts.push(`<b>${os.length} outlet${os.length === 1 ? "" : "s"}</b>: ` +
-      os.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.kind)}">${esc(o.name)}</a>`).join(", "));
-    return parts.length ? `<p class="critics">${parts.join(" · ")}</p>` : "";
-  }
-
-  function quote(r) {
-    const x = r.reviews.find((v) => v.blurb);
-    if (!x) return "";
-    return `<blockquote>“${esc(x.blurb)}” <cite><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>${x.raw ? `, ${esc(x.raw)}` : ""}</cite></blockquote>`;
-  }
-
-  function row(r, i) {
-    const meta = [
-      esc(r.type),
-      r.date_source === "review" ? `reviewed ${esc(fmtDay(dayOf(r)))}` : `out ${esc(fmtDay(dayOf(r)))}`,
-      ...r.genres.slice(0, 2).map(esc),
-    ].filter(Boolean).join(" · ");
-    return `<li class="item">
-      <div class="num">${state.order === "ranked" ? i + 1 : ""}</div>
+  function card(r) {
+    const meta = [esc(r.type || "Album"), r.date_source === "review" ? `reviewed ${esc(fmtDay(dayOf(r)))}` : `out ${esc(fmtDay(dayOf(r)))}`,
+      ...(r.genres || []).slice(0, 2).map(esc), r.label ? esc(r.label) : ""].filter(Boolean).join(" · ");
+    return `<li class="album">
       ${cover(r)}
-      <div class="info">
-        <h2>${esc(r.title)}</h2>
-        <p class="artist">${esc(r.artist)}</p>
-        <p class="meta">${meta}</p>
-        ${badges(r) ? `<div class="badges">${badges(r)}</div>` : ""}
-        ${critics(r)}
-        ${quote(r)}
-        <div class="links">${links(r)}</div>
-        <div class="links ratings">${ratingLinks(r)}</div>
+      <div class="body">
+        <div class="head">
+          <div><h3>${esc(r.title)}</h3><p class="artist">${esc(r.artist)}</p><p class="meta">${meta}</p></div>
+          ${scoreBox(r)}
+        </div>
+        ${reviewList(r)}
+        ${listenLinks(r)}
       </div>
     </li>`;
   }
 
   function soonCard(u) {
-    const m = (u.mentions || [])[0];
-    return `<li class="soon">
+    const ms = u.mentions || [];
+    return `<li class="album soon">
       ${cover(u, "small")}
-      <div class="info">
+      <div class="body">
         <p class="date">${esc(fmtDay(u.date, { weekday: "short", month: "short", day: "numeric" }))}</p>
-        <h2>${esc(u.title)}</h2>
-        <p class="artist">${esc(u.artist)}</p>
-        <p class="meta">${esc(u.type || "Album")}${m ? ` · announced via <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc((u.outlets || [m.source])[0])}</a>` : ""}</p>
-        <div class="links">${u.apple_url ? `<a href="${esc(u.apple_url)}" target="_blank" rel="noopener">Pre-save on Apple Music</a>` : ""}${u.deezer_url ? `<a href="${esc(u.deezer_url)}" target="_blank" rel="noopener">Deezer</a>` : ""}</div>
+        <h3>${esc(u.title)}</h3><p class="artist">${esc(u.artist)}</p>
+        <p class="meta">${esc(u.type || "Album")}${ms.length ? ` · announced via ${ms.slice(0, 3).map((m, i) => ext(m.url, esc((u.outlets || [])[i] || m.source))).join(", ")}` : ""}</p>
+        <div class="links">${u.apple_url ? ext(u.apple_url, "Pre-save on Apple Music") : ""}${u.deezer_url ? ext(u.deezer_url, "Deezer") : ""}</div>
       </div>
     </li>`;
   }
 
-  // ---- filters ------------------------------------------------------------
-  function pill(label, value, count, on, key, title = "") {
-    return `<button class="${on ? "on" : ""}" data-k="${key}" data-v="${esc(value)}"${title ? ` title="${esc(title)}"` : ""}>${esc(label)}${count != null ? `<span>${count}</span>` : ""}</button>`;
-  }
+  // ---- filters and rendering -------------------------------------------------
+  const pill = (label, value, count, on, key) =>
+    `<button class="${on ? "on" : ""}" data-k="${key}" data-v="${esc(value)}">${esc(label)}${count != null ? `<span>${count}</span>` : ""}</button>`;
 
   function render() {
     writeHash();
     document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
-    document.querySelectorAll("#period button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.period));
-    document.querySelectorAll("#order button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.order));
-    $("periodRow").hidden = state.tab !== "out";
-
+    for (const k of ["period", "sort", "show"]) document.querySelectorAll(`#${k} button`).forEach((b) => b.classList.toggle("on", b.dataset.v === state[k]));
+    $("outControls").hidden = state.tab !== "out";
     if (state.tab === "soon") return renderSoon();
 
-    // Ranked shows only what critics or blogs backed; Newest shows every playable release.
-    const pool = data.releases.filter((r) => playable(r) && inPeriod(r) && (state.order !== "ranked" || outletsOf(r).length));
-    const sized = pool.filter(outletOk);
-
+    const pool = data.releases.filter((r) => playable(r) && inPeriod(r) && (state.show === "all" || reviewed(r)));
     const gCount = {};
-    sized.forEach((r) => r.genres.forEach((g) => (gCount[g] = (gCount[g] || 0) + 1)));
-    $("genres").innerHTML = pill("All", "", sized.length, !state.genre, "genre") +
+    pool.forEach((r) => (r.genres || []).forEach((g) => (gCount[g] = (gCount[g] || 0) + 1)));
+    $("genres").innerHTML = pill("All", "", pool.length, !state.genre, "genre") +
       Object.keys(data.genres).filter((g) => gCount[g]).map((g) => pill(g, g, gCount[g], state.genre === g, "genre")).join("");
-
-    let list = state.genre ? sized.filter((r) => r.genres.includes(state.genre)) : sized;
+    let list = state.genre ? pool.filter((r) => (r.genres || []).includes(state.genre)) : pool;
     $("subRow").hidden = !state.genre;
     if (state.genre) {
       const sc = {};
-      list.forEach((r) => r.subgenres.forEach((s) => (sc[s] = (sc[s] || 0) + 1)));
+      list.forEach((r) => (r.subgenres || []).forEach((s) => (sc[s] = (sc[s] || 0) + 1)));
       $("subgenres").innerHTML = pill("All " + state.genre, "", null, !state.sub, "sub") +
         (data.genres[state.genre] || []).filter((s) => sc[s]).map((s) => pill(s, s, sc[s], state.sub === s, "sub")).join("");
     }
-    if (state.sub) list = list.filter((r) => r.subgenres.includes(state.sub));
+    if (state.sub) list = list.filter((r) => (r.subgenres || []).includes(state.sub));
 
-    const genreOk = (r) => (!state.genre || r.genres.includes(state.genre)) && (!state.sub || r.subgenres.includes(state.sub));
-    const oCount = {};
-    pool.filter(genreOk).forEach((r) => outletsOf(r).forEach((o) => (oCount[o.name] = (oCount[o.name] || 0) + 1)));
-    const names = (data.outlets || Object.keys(oCount)).filter((n) => oCount[n] || n === state.outlet);
-    names.sort((x, y) => (oCount[y] || 0) - (oCount[x] || 0) || x.localeCompare(y));
-    $("outlets").innerHTML = pill("All outlets", "", pool.filter(genreOk).length, !state.outlet, "outlet") +
-      names.map((n) => pill(n, n, oCount[n] || 0, state.outlet === n, "outlet")).join("");
-
-    list = [...list].sort(state.order === "ranked"
-      ? (a, b) => b.rank - a.rank || (b.score ?? 0) - (a.score ?? 0) || dayOf(b).localeCompare(dayOf(a))
-      : (a, b) => dayOf(b).localeCompare(dayOf(a)) || b.rank - a.rank);
+    const covered = (r) => outletsOf(r).length;
+    const byDate = (a, b) => dayOf(b).localeCompare(dayOf(a)) || covered(b) - covered(a) || (b.score ?? -1) - (a.score ?? -1);
+    const sorters = {
+      date: byDate,
+      top: (a, b) => (b.score ?? -1) - (a.score ?? -1) || covered(b) - covered(a) || byDate(a, b),
+      covered: (a, b) => (b.rank || 0) - (a.rank || 0) || byDate(a, b),
+    };
+    list = [...list].sort(sorters[state.sort] || byDate);
 
     const when = { today: "today", week: "this week", month: "this month", quarter: "in the last 3 months" }[state.period];
+    const nRev = list.filter(reviewed).length;
     $("summary").textContent = list.length
-      ? `${list.length} release${list.length === 1 ? "" : "s"} ${when}${state.order === "ranked" ? ", ranked by how many outlets cover them" : ", every new album and EP, newest first"}`
-      : `Nothing ${when} matches these filters yet. Try a longer time range or another outlet.`;
-    $("list").className = "ranked";
-    $("list").innerHTML = list.slice(0, state.shown).map(row).join("");
+      ? `${list.length} release${list.length === 1 ? "" : "s"} ${when} · ${nRev} reviewed or covered by critics`
+      : `Nothing ${when} matches these filters yet. Try a longer time range.`;
+
+    const shown = list.slice(0, state.shown);
+    let html = "";
+    if (state.sort === "date") {
+      let day = "";
+      for (const r of shown) {
+        const d = dayOf(r);
+        if (d !== day) {
+          day = d;
+          const n = list.filter((x) => dayOf(x) === d).length;
+          html += `<li class="dayhead"><h2>${esc(dayHeading(d))}</h2><span>${n} release${n === 1 ? "" : "s"}</span></li>`;
+        }
+        html += card(r);
+      }
+    } else {
+      html = shown.map(card).join("");
+    }
+    $("list").innerHTML = html;
     $("more").hidden = list.length <= state.shown;
   }
 
   function renderSoon() {
     const today = localIso(new Date());
     const items = (data.upcoming || []).filter((u) => u.date >= today);
-    $("genres").innerHTML = ""; $("outlets").innerHTML = ""; $("subRow").hidden = true;
     $("summary").textContent = items.length
-      ? `${items.length} announced album${items.length === 1 ? "" : "s"} with release dates`
-      : "No announced release dates yet. Albums named in blog announcements show up here once a store lists their date.";
+      ? `${items.length} announced album${items.length === 1 ? "" : "s"} with a release date`
+      : "No announced release dates yet. Albums named in announcements show up here once a store lists their date.";
     let html = "", month = "";
     for (const u of items) {
       const m = fmtDay(u.date, { month: "long", year: "numeric" });
-      if (m !== month) { html += `<li class="month">${esc(m)}</li>`; month = m; }
+      if (m !== month) { html += `<li class="dayhead"><h2>${esc(m)}</h2></li>`; month = m; }
       html += soonCard(u);
     }
-    $("list").className = "soonlist";
     $("list").innerHTML = html;
     $("more").hidden = true;
   }
 
   function bind() {
     $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; state.shown = PAGE; render(); } });
-    $("period").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.period = b.dataset.v; state.shown = PAGE; render(); } });
-    $("order").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.order = b.dataset.v; state.shown = PAGE; render(); } });
-    $("controls").addEventListener("click", (e) => {
+    for (const k of ["period", "sort", "show"]) {
+      $(k).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state[k] = b.dataset.v; state.shown = PAGE; render(); } });
+    }
+    $("outControls").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-k]"); if (!b) return;
       state[b.dataset.k] = b.dataset.v;
       if (b.dataset.k === "genre") state.sub = "";
@@ -221,10 +227,8 @@
     } catch (err) {
       $("summary").textContent = "Couldn't load the release data.";
     }
-    const un = data.unavailable || [];
-    $("following").innerHTML = (data.outlets || []).length
-      ? `Following: ${data.outlets.map(esc).join(", ")}.` + (un.length ? ` Not connected yet: ${un.map((u) => `<span title="${esc(u.why)}">${esc(u.outlet)}</span>`).join(", ")}.` : "")
-      : "";
+    $("following").textContent = (data.outlets || []).length ? `Reviews and coverage from: ${data.outlets.join(", ")}.` : "";
+    if (data.generated_at) $("updated").textContent = `Updated ${new Date(data.generated_at).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
     render();
   }
   init();
