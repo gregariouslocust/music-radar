@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:22:20+00:00",
+  "generated_at": "2026-12-17T01:36:54+00:00",
   "buzz_matches": 7,
   "sources": [
     {
@@ -111,9 +111,9 @@
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 35,
-      "used": 0,
-      "apple_covers": 3
+      "items": 32,
+      "used": 2,
+      "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
