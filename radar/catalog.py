@@ -192,5 +192,28 @@ def musicbrainz_day(day: date) -> list[dict]:
     return out
 
 
+def listenbrainz_fresh(days: int = 35) -> list[dict]:
+    """New releases from ListenBrainz (MetaBrainz's open listening service), with how many
+    times ListenBrainz users have played each: https://listenbrainz.readthedocs.io/"""
+    data = net.get_json("https://api.listenbrainz.org/1/explore/fresh-releases/",
+                        {"days": days, "past": "true", "future": "false", "sort": "release_date"}, tries=3, timeout=60)
+    out = []
+    for r in (data.get("payload") or {}).get("releases", []):
+        ptype = (r.get("release_group_primary_type") or "").lower()
+        sec = (r.get("release_group_secondary_type") or "").lower()
+        if ptype not in ("album", "ep") or (sec and sec in SKIP_SECONDARY):
+            continue
+        artist, title = (r.get("artist_credit_name") or "").strip(), (r.get("release_name") or "").strip()
+        if not artist or not title or artist.lower() in {"various artists", "[unknown]"}:
+            continue
+        cover = None
+        if r.get("caa_id") and r.get("caa_release_mbid"):
+            cover = f"https://coverartarchive.org/release/{r['caa_release_mbid']}/{r['caa_id']}-500.jpg"
+        out.append({"artist": artist, "title": title, "type": "EP" if ptype == "ep" else "Album",
+                    "release_date": (r.get("release_date") or "")[:10], "mbid": r.get("release_group_mbid"),
+                    "tags": r.get("release_tags") or [], "listens": r.get("listen_count") or 0, "caa_cover": cover})
+    return out
+
+
 def recent_days(today: date, back: int) -> list[date]:
     return [today - timedelta(days=i) for i in range(back + 1)]

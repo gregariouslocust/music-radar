@@ -40,7 +40,8 @@ STATE = HERE / "state"
 WINDOW_DAYS = 35          # how far back releases and reviews are shown
 REVIEW_KEEP_DAYS = 70     # how long review records are kept
 MB_REFRESH_DAYS = 10      # MusicBrainz fills in late: re-read the newest days every run
-REISSUE_DAYS = 180        # reviewed album released this long before the review = reissue / look-back
+REISSUE_DAYS = 180        # reviewed album released this long before the review = reissue
+CLASSIC_DAYS = 365        # ...and this long before = a look back at an old album: left out
 LIMITS = {"deezer_lookups": 2500, "apple_lookups": 120, "page_reads": 300, "wikipedia": 120, "lastfm": 1200}
 RUN_MINUTES = 22          # stop new lookups after this; the next run carries on
 
@@ -256,12 +257,13 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
         elif src.get("score_from_category"):
             score = outlets.category_score(it, src["score_from_category"])
         if not score:
-            score = score_in_text(it.get("title", ""))
+            score = score_in_text(it.get("title", ""), it.get("summary", "")[:400])
         if score:
             rec["score"], rec["raw"] = score
         keywords = " ".join(page.get("keywords") or []).lower()
-        if "sunday review" in keywords:
-            rec["sunday"] = True
+        pub = it.get("published")
+        if "sunday review" in keywords or (src["name"] == "Pitchfork" and pub and (pub - timedelta(hours=5)).weekday() == 6):
+            rec["sunday"] = True  # Pitchfork's Sunday Review looks back at a classic
         cands = outlets.candidates(src, it, page)
         found = None
         for i, (a, t, how) in enumerate(cands):
@@ -281,7 +283,8 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
                 albums.lookups[lk] = {"key": found, "on": date.today().isoformat()}
             if found:
                 rec["how"] = "address"
-        if not found and cands and cands[0][2] in ("page data", "headline"):
+        major = src["name"] in ("Pitchfork", "The Guardian", "Rolling Stone", "NME", "Stereogum")
+        if not found and major and cands and cands[0][2] in ("page data", "headline") and clean_pair(*cands[0][:2]):
             a, t, _ = cands[0]
             found = albums.add({"artist": a, "title": t}, confirmed=False)
             rec["how"] = "unconfirmed"
@@ -301,19 +304,46 @@ def collect_reviews(albums: Albums, budget: Budget, status: list) -> dict:
     return reviews
 
 
+def clean_pair(artist: str, title: str) -> bool:
+    """Is this a believable artist and album name (used only when no store has the album)?"""
+    if ":" in artist or len(norm(title)) < 2 or norm(title) in {"the", "a", "album", "review", "live"}:
+        return False
+    return not re.search(r"\b(?:story|book|film|documentary|soundtrack to|grand theft auto|tour|live at)\b", f"{artist} {title}", re.I)
+
+
 # ---------------------------------------------------------------- releases
 
 def collect_releases(albums: Albums, budget: Budget, status: list, today: date) -> None:
     days = load("mb_days.json", {})
-    for d in catalog.recent_days(today, WINDOW_DAYS):
+    try:
+        fresh = catalog.listenbrainz_fresh(WINDOW_DAYS)
+        status.append({"source": "ListenBrainz fresh releases", "ok": True, "releases": len(fresh)})
+        log(f"ListenBrainz: {len(fresh)} releases")
+        lb: dict[str, list] = {}
+        for r in fresh:
+            if r["release_date"]:
+                lb.setdefault(r["release_date"], []).append(r)
+        for ds, rows in lb.items():
+            have = {key(x["artist"], x["title"]): x for x in days.get(ds, [])}
+            for r in rows:
+                have[key(r["artist"], r["title"])] = {**have.get(key(r["artist"], r["title"]), {}), **r}
+            days[ds] = list(have.values())
+    except Exception as exc:  # noqa: BLE001
+        status.append({"source": "ListenBrainz fresh releases", "ok": False, "error": repr(exc)[:150]})
+        log(f"ListenBrainz failed: {exc!r}"[:200])
+    mb_fail = 0
+    for d in catalog.recent_days(today, 4):
         ds = d.isoformat()
-        back = (today - d).days
-        if ds in days and back > MB_REFRESH_DAYS:
-            continue
+        if mb_fail >= 2:
+            break
         t0 = time.monotonic()
         try:
-            days[ds] = catalog.musicbrainz_day(d)
+            have = {key(x["artist"], x["title"]): x for x in days.get(ds, [])}
+            for r in catalog.musicbrainz_day(d):
+                have.setdefault(key(r["artist"], r["title"]), r)
+            days[ds] = list(have.values())
         except Exception as exc:  # noqa: BLE001
+            mb_fail += 1
             log(f"MusicBrainz {ds}: {exc!r}"[:160])
         log(f"MusicBrainz {ds}: {len(days.get(ds, []))} releases, {time.monotonic() - t0:.0f}s")
     oldest = (today - timedelta(days=WINDOW_DAYS + 2)).isoformat()
@@ -327,9 +357,15 @@ def collect_releases(albums: Albums, budget: Budget, status: list, today: date) 
         if time.monotonic() > budget.deadline:
             log(f"releases: time limit reached at {ds}; the next run carries on")
             break
-        for r in days[ds]:
+        for r in sorted(days[ds], key=lambda x: -(x.get("listens") or 0)):
             k = albums.confirm(r["artist"], r["title"], budget, retry_days=3, apple=False)
+            if not k and (r.get("listens") or 0) >= 25:
+                # Not in Deezer yet, but people are already playing it: keep it with its archive cover.
+                k = albums.add({"artist": r["artist"], "title": r["title"], "type": r["type"], "cover": r.get("caa_cover")},
+                               date_from="musicbrainz", release_date=ds)
             if k:
+                if r.get("listens"):
+                    albums.data[k]["listens"] = r["listens"]
                 confirmed += 1
                 a = albums.data[k]
                 a.setdefault("mbid", r.get("mbid"))
@@ -339,7 +375,7 @@ def collect_releases(albums: Albums, budget: Budget, status: list, today: date) 
                 if not sd or abs((date.fromisoformat(sd) - date.fromisoformat(ds)).days) > 3:
                     a["release_date"], a["date_from"] = ds, "musicbrainz"
                 a["in_releases"] = True
-    log(f"releases: {total} from MusicBrainz, {confirmed} confirmed in a store")
+    log(f"releases: {total} from ListenBrainz/MusicBrainz, {confirmed} kept")
 
 
 def collect_charts(albums: Albums, status: list, today: date) -> None:
@@ -472,6 +508,10 @@ def radar_signals(a: dict, blogs: list[dict], picks: list[dict]) -> tuple[float,
     if lf >= 2000:
         pts += min(45, 12 * math.log10(lf / 1000))
         why.append(f"{lf:,} Last.fm listeners")
+    lb = a.get("listens") or 0
+    if lb >= 25:
+        pts += min(40, 14 * math.log10(lb / 10))
+        why.append(f"{lb:,} plays on ListenBrainz")
     fans = a.get("album_fans") or 0
     if fans >= 50:
         pts += min(30, 10 * math.log10(fans / 10))
@@ -504,13 +544,15 @@ def build_output(albums: Albums, reviews: dict, blogs: dict, today: date) -> dic
         revs = sorted(by_album.get(k, []), key=lambda r: r["date"])
         rd = a.get("release_date")
         reissue = bool(rd and revs and (date.fromisoformat(revs[0]["date"][:10]) - date.fromisoformat(rd)).days > REISSUE_DAYS)
-        if reissue and all(r.get("sunday") for r in revs):
+        if revs and all(r.get("sunday") for r in revs) and (reissue or not rd):
             continue  # Pitchfork's Sunday Review looks back at a classic
+        if rd and revs and (date.fromisoformat(revs[0]["date"][:10]) - date.fromisoformat(rd)).days > CLASSIC_DAYS:
+            continue  # an old album, not new music
         major = [r for r in revs if r["outlet"] != "Bandcamp Daily"]
         picks = [{"badge": r["badge"], "outlet": r["outlet"], "url": r["url"]} for r in revs if r.get("badge")]
         recent_review = any(r["date"][:10] >= start for r in major)
         recent_release = bool(rd and start <= rd <= (today + timedelta(days=1)).isoformat())
-        if not (recent_review or (recent_release and a.get("confirmed"))):
+        if not (recent_review or (recent_release and (a.get("confirmed") or a.get("listens")))):
             continue
         a_blogs = blogs.get(k, [])
         radar, why = radar_signals(a, a_blogs, [p for p in picks if p["outlet"] == "Bandcamp Daily"])
@@ -535,7 +577,8 @@ def build_output(albums: Albums, reviews: dict, blogs: dict, today: date) -> dic
             "blogs": a_blogs,
             "radar": radar, "radar_why": why,
             "first_review": major[0]["date"] if major else None,
-            "confirmed": bool(a.get("confirmed")),
+            "confirmed": bool(a.get("confirmed") or a.get("listens")),
+            "on_streaming": bool(a.get("confirmed")),
             "listeners": (a.get("lastfm") or {}).get("listeners"),
         })
     out.sort(key=lambda x: (x["release_date"] or "", x["radar"]), reverse=True)

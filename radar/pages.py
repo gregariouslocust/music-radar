@@ -9,6 +9,9 @@ import re
 _LD = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
 _META = re.compile(r'<meta\b[^>]*>', re.I)
 _ATTR = re.compile(r'([\w:-]+)\s*=\s*(["\'])(.*?)\2', re.S)
+_STAR_BLOCK = re.compile(r'class="[^"]*\b[\w-]*stars?\b[^"]*"', re.I)
+_STAR = re.compile(r'class="[^"]*\b[\w-]*star(--active|--half|--full|--empty|-full|-half|-empty|-filled)?\b', re.I)
+_STARS_TEXT = re.compile(r'(?<![\d.])([0-5](?:\.5)?)\s*(?:/|out of)\s*5\s*stars?', re.I)
 _ARIA = re.compile(r'aria-label="(?:Rated\s+)?(\d+(?:\.\d+)?)\s+(?:out of|/)\s+(\d+)(?:\s+stars?)?"', re.I)
 
 
@@ -83,4 +86,18 @@ def read(page: str, score_pattern: str | None = None, score_scale: float = 10) -
             value, best = float(m.group(1)), float(m.group(2))
             if 0 < best <= 100 and 0 <= value <= best:
                 out["score"], out["raw"] = round(value / best * 100, 1), f"{m.group(1)}/{m.group(2)}"
+    if "score" not in out:
+        m = _STARS_TEXT.search(page)
+        if m and 0 < float(m.group(1)) <= 5:
+            out["score"], out["raw"] = round(float(m.group(1)) / 5 * 100, 1), f"{m.group(1)}/5"
+    if "score" not in out:
+        m = _STAR_BLOCK.search(page)
+        if m:
+            stars = _STAR.findall(page[m.end(): m.end() + 6000])[:5]
+            if len(stars) == 5 and any(stars):
+                full = sum(1 for s in stars if s.lower() in ("--active", "--full", "-full", "-filled"))
+                half = sum(1 for s in stars if "half" in s.lower())
+                v = full + 0.5 * half
+                if v > 0:
+                    out["score"], out["raw"] = round(v / 5 * 100, 1), f"{v:g}/5"
     return out
