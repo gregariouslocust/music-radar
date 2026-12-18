@@ -481,5 +481,57 @@
 }
 ],
 "checked": "2026-12-18"
+},
+"mike::hang in there": {
+"artist": "MIKE",
+"title": "Hang in There",
+"kind": "named",
+"first_seen": "2026-12-18T15:01:12+00:00",
+"mentions": [
+{
+"source": "Pitchfork news",
+"url": "https://pitchfork.com/story/mike-announces-new-album-hang-in-there-it-gets-worse/",
+"title": "MIKE Announces New Album Hang in There, It Gets Worse",
+"published": "2026-12-18T15:01:12+00:00"
+}
+],
+"checked": "2026-12-18",
+"upcoming": {
+"deezer_url": "https://www.deezer.com/album/1150792091",
+"fans": 6615,
+"label": "10k",
+"date": "2026-12-21",
+"type": "Album"
+}
+},
+"taahliya::soul ties": {
+"artist": "Taahliya",
+"title": "Soul Ties",
+"kind": "dash",
+"first_seen": "2026-12-18T17:28:18+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/taahliya-soul-ties/",
+"title": "Taahliya – Soul Ties",
+"published": "2026-12-18T17:28:18+00:00"
+}
+],
+"checked": "2026-12-18"
+},
+"sunrom::lostfound": {
+"artist": "Sunrom",
+"title": "Lostfound",
+"kind": "dash",
+"first_seen": "2026-12-18T12:29:22+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/sunrom-lostfound/",
+"title": "Sunrom – Lostfound",
+"published": "2026-12-18T12:29:22+00:00"
+}
+],
+"checked": "2026-12-18"
 }
 }

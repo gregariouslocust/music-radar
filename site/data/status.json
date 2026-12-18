@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-12-18T07:35:58+00:00",
-  "buzz_matches": 32,
+  "generated_at": "2026-12-18T19:12:08+00:00",
+  "buzz_matches": 31,
   "dropped_reviewed": [
     "not an album: \u043d\u0430\u0439\u0442\u0438\u0432\u044b\u0445\u043e\u0434 - \u044f \u0443\u0435\u0434\u0443 \u0436\u0438\u0442\u044c \u0432 \u043f\u043e\u0434\u043f\u043e\u043b",
+    "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
     "not an album: ONE LOVE ONE HEART - \u62dd\u5553 \u5927\u4eba\u306e\u5c11\u5e74\u305f\u3061\u3088 / \u904b\u547d\u97ff\u540c\u4f53",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
@@ -55,19 +56,19 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 195
+      "items": 199
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 4,
-      "page_hits": 4,
       "skipped": [
         "retrospective: Ralf & Florian"
       ],
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 30,
-      "used": 4,
-      "scored": 4
+      "used": 1,
+      "scored": 1
     },
     {
       "name": "Rolling Stone",
@@ -128,10 +129,8 @@
     {
       "name": "The Quietus",
       "ok": true,
-      "page_reads": 1,
-      "page_hits": 1,
       "items": 32,
-      "used": 20,
+      "used": 19,
       "scored": 0
     },
     {
@@ -177,8 +176,8 @@
         "no artist/album: Placebo review \u2013 indie veterans roll back the years with spine-tingling \u201830th bi <https://www.theguardian.com/music/2026/nov/29/placebo-review-motorpoint-arena-nottingham>",
         "no artist/album: Bob Dylan review \u2013 at 85, he is in finer voice now than he was 40 years ago <https://www.theguardian.com/music/2026/nov/26/bob-dylan-review-bournemouth-international-centre-uk-tour>"
       ],
-      "items": 30,
-      "used": 27,
+      "items": 29,
+      "used": 26,
       "scored": 0
     },
     {
@@ -301,8 +300,8 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 11,
-      "page_hits": 11,
+      "page_reads": 10,
+      "page_hits": 10,
       "skipped": [
         "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
         "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>",
@@ -313,11 +312,10 @@
         "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti <https://atwoodmagazine.com/lboh-the-linda-lindas-blood-on-our-hands-song-review/>",
         "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti <https://atwoodmagazine.com/ncsh-neomi-crunchy-sad-and-strangely-happy-ep-interview-music-feature/>",
         "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt <https://atwoodmagazine.com/krhg-konradsen-hunt-gather-album-interview-music-feature/>",
-        "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea <https://atwoodmagazine.com/maht-mark-ambor-east-houston-tapes-ep-interview-music-feature/>",
-        "no artist/album: \u201cIt\u2019s Not Like That, but Let\u2019s Pretend\u201d: London\u2019s Szou Revel in the Thrill of Fa <https://atwoodmagazine.com/szwt-szou-will-they-wont-they-song-review-music-interview/>"
+        "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea <https://atwoodmagazine.com/maht-mark-ambor-east-houston-tapes-ep-interview-music-feature/>"
       ],
       "items": 15,
-      "used": 3,
+      "used": 4,
       "scored": 0
     },
     {
@@ -335,28 +333,28 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 9,
-      "used": 1,
-      "upcoming": 3,
-      "waiting": 31
+      "items": 3,
+      "used": 0,
+      "upcoming": 1,
+      "waiting": 34
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 89,
+      "items": 88,
       "used": 41,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 6,
-      "used": 4
+      "items": 4,
+      "used": 3
     },
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 29,
+      "items": 25,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
