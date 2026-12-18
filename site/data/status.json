@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T19:22:51+00:00",
+  "generated_at": "2026-12-18T07:35:58+00:00",
   "buzz_matches": 32,
   "dropped_reviewed": [
+    "not an album: \u043d\u0430\u0439\u0442\u0438\u0432\u044b\u0445\u043e\u0434 - \u044f \u0443\u0435\u0434\u0443 \u0436\u0438\u0442\u044c \u0432 \u043f\u043e\u0434\u043f\u043e\u043b",
     "not an album: ONE LOVE ONE HEART - \u62dd\u5553 \u5927\u4eba\u306e\u5c11\u5e74\u305f\u3061\u3088 / \u904b\u547d\u97ff\u540c\u4f53",
-    "not an album: \u05d1\u05d9\u05d5\u05dc\u05d5\u05d2\u05d9\u05d4 \u05d9\u05de\u05d9\u05ea - \u05d0\u05d9\u05df \u05d0\u05d9\u05ea\u05da \u05d0\u05e3 \u05d0\u05d7\u05d3",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Various Artists - Grand Theft Auto VI: The Album",
@@ -55,24 +55,19 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 165,
-      "busy_days": [
-        "2026-12-17",
-        "2026-12-15",
-        "2026-12-14"
-      ]
+      "items": 195
     },
     {
       "name": "Pitchfork",
       "ok": true,
+      "page_reads": 4,
+      "page_hits": 4,
       "skipped": [
         "retrospective: Ralf & Florian"
       ],
-      "page_reads": 1,
-      "page_hits": 1,
       "items": 30,
-      "used": 1,
-      "scored": 1
+      "used": 4,
+      "scored": 4
     },
     {
       "name": "Rolling Stone",
@@ -120,7 +115,7 @@
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
       ],
       "items": 200,
-      "used": 190,
+      "used": 188,
       "scored": 0
     },
     {
@@ -133,6 +128,8 @@
     {
       "name": "The Quietus",
       "ok": true,
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 32,
       "used": 20,
       "scored": 0
@@ -304,8 +301,8 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 12,
-      "page_hits": 12,
+      "page_reads": 11,
+      "page_hits": 11,
       "skipped": [
         "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
         "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>",
@@ -317,11 +314,10 @@
         "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti <https://atwoodmagazine.com/ncsh-neomi-crunchy-sad-and-strangely-happy-ep-interview-music-feature/>",
         "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt <https://atwoodmagazine.com/krhg-konradsen-hunt-gather-album-interview-music-feature/>",
         "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea <https://atwoodmagazine.com/maht-mark-ambor-east-houston-tapes-ep-interview-music-feature/>",
-        "no artist/album: \u201cIt\u2019s Not Like That, but Let\u2019s Pretend\u201d: London\u2019s Szou Revel in the Thrill of Fa <https://atwoodmagazine.com/szwt-szou-will-they-wont-they-song-review-music-interview/>",
-        "no artist/album: \u201cDissonance Without Decision\u201d: Brooklyn\u2019s Camp Bedford Unpack Generations of Sel <https://atwoodmagazine.com/cpbf-camp-bedford-sos-polaroids-on-your-wall-ep-interview-music-video-premiere/>"
+        "no artist/album: \u201cIt\u2019s Not Like That, but Let\u2019s Pretend\u201d: London\u2019s Szou Revel in the Thrill of Fa <https://atwoodmagazine.com/szwt-szou-will-they-wont-they-song-review-music-interview/>"
       ],
       "items": 15,
-      "used": 2,
+      "used": 3,
       "scored": 0
     },
     {
@@ -339,28 +335,28 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 0,
-      "used": 0,
-      "upcoming": 0,
-      "waiting": 30
+      "items": 9,
+      "used": 1,
+      "upcoming": 3,
+      "waiting": 31
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 87,
-      "used": 38,
+      "items": 89,
+      "used": 41,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 4,
-      "used": 3
+      "items": 6,
+      "used": 4
     },
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 27,
+      "items": 29,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }

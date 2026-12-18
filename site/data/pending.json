@@ -12,7 +12,7 @@
 "published": "2026-12-16T18:13:31+00:00"
 }
 ],
-"checked": "2026-12-17"
+"checked": "2026-12-18"
 },
 "allison lorenzen::vessyl": {
 "artist": "Allison Lorenzen",
@@ -27,7 +27,7 @@
 "published": "2026-12-15T15:46:44+00:00"
 }
 ],
-"checked": "2026-12-17",
+"checked": "2026-12-18",
 "upcoming": {
 "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/21/da/db21da80-91ad-6cc2-c352-d0e6ba73d270/769152434803.jpg/600x600bb.jpg",
 "apple_url": "https://music.apple.com/us/album/vessyl/6822036380?uo=4",
@@ -48,7 +48,7 @@
 "published": "2026-12-08T15:26:04+00:00"
 }
 ],
-"checked": "2026-12-17"
+"checked": "2026-12-18"
 },
 "crys cole::testing the waters": {
 "artist": "Crys Cole",
@@ -198,7 +198,7 @@
 "published": "2026-12-16T20:00:52+00:00"
 }
 ],
-"checked": "2026-12-17"
+"checked": "2026-12-18"
 },
 "placebo review::indie veterans roll back the years with spine tingling 30th birthday party": {
 "artist": "Placebo review",
@@ -245,21 +245,6 @@
 ],
 "checked": "2026-12-17"
 },
-"jeezy and metro boomin::abominable": {
-"artist": "Jeezy & Metro Boomin",
-"title": "Abominable",
-"kind": "named",
-"first_seen": "2026-12-16T23:32:43+00:00",
-"mentions": [
-{
-"source": "Billboard",
-"url": "https://www.billboard.com/music/rb-hip-hop/jeezy-metro-boomin-abominable-mixtape-date-track-list-1236408160/",
-"title": "Jeezy & Metro Boomin Announce ‘Abominable’ Mixtape Release Date & Track List",
-"published": "2026-12-16T23:32:43+00:00"
-}
-],
-"checked": "2026-12-17"
-},
 "beabadoobee::bananas 4 cats": {
 "artist": "beabadoobee",
 "title": "Bananas 4 Cats",
@@ -273,7 +258,7 @@
 "published": "2026-11-20T14:01:07+00:00"
 }
 ],
-"checked": "2026-12-17",
+"checked": "2026-12-18",
 "upcoming": {
 "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/c9/72/15c972cc-fa4a-e889-dd2b-c2cf55c0d809/823375583615_Cover.jpg/600x600bb.jpg",
 "apple_url": "https://music.apple.com/us/album/bananas-4-cats/6831309055?uo=4",
@@ -429,7 +414,7 @@
 "published": "2026-12-10T07:25:30+00:00"
 }
 ],
-"checked": "2026-12-17",
+"checked": "2026-12-18",
 "upcoming": {
 "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ad/c3/15/adc315ff-c65d-ecd3-c146-4fbd8a3eb9f1/5221.jpg/600x600bb.jpg",
 "apple_url": "https://music.apple.com/us/album/thedj/6839346729?uo=4",
@@ -466,5 +451,35 @@
 }
 ],
 "checked": "2026-12-17"
+},
+"vante kay::take one": {
+"artist": "VANTÉ KAY",
+"title": "take one",
+"kind": "dash",
+"first_seen": "2026-12-17T19:55:25+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/vante-kay-take-one/",
+"title": "VANTÉ KAY – take one",
+"published": "2026-12-17T19:55:25+00:00"
+}
+],
+"checked": "2026-12-18"
+},
+"cotton duck::selfish": {
+"artist": "Cotton Duck",
+"title": "Selfish",
+"kind": "dash",
+"first_seen": "2026-12-17T19:15:18+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/cotton-duck-selfish/",
+"title": "Cotton Duck – Selfish",
+"published": "2026-12-17T19:15:18+00:00"
+}
+],
+"checked": "2026-12-18"
 }
 }
