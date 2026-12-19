@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T19:12:08+00:00",
-  "buzz_matches": 31,
+  "generated_at": "2026-12-19T07:20:53+00:00",
+  "buzz_matches": 32,
   "dropped_reviewed": [
     "not an album: \u043d\u0430\u0439\u0442\u0438\u0432\u044b\u0445\u043e\u0434 - \u044f \u0443\u0435\u0434\u0443 \u0436\u0438\u0442\u044c \u0432 \u043f\u043e\u0434\u043f\u043e\u043b",
     "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
@@ -56,19 +56,19 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 199
+      "items": 107
     },
     {
       "name": "Pitchfork",
       "ok": true,
+      "page_reads": 2,
+      "page_hits": 2,
       "skipped": [
         "retrospective: Ralf & Florian"
       ],
-      "page_reads": 1,
-      "page_hits": 1,
       "items": 30,
-      "used": 1,
-      "scored": 1
+      "used": 2,
+      "scored": 2
     },
     {
       "name": "Rolling Stone",
@@ -311,11 +311,10 @@
         "no artist/album: \u201cI Went Back to Being This Dude from Ohio\u201d: Knox on \u2018My Midwest Best,\u2019 Rediscove <https://atwoodmagazine.com/kxmb-knox-my-midwest-best-album-interview-music-feature/>",
         "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti <https://atwoodmagazine.com/lboh-the-linda-lindas-blood-on-our-hands-song-review/>",
         "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti <https://atwoodmagazine.com/ncsh-neomi-crunchy-sad-and-strangely-happy-ep-interview-music-feature/>",
-        "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt <https://atwoodmagazine.com/krhg-konradsen-hunt-gather-album-interview-music-feature/>",
-        "no artist/album: \u201cI Had Forgotten What Mattered\u201d: Mark Ambor Finds His Way Back to Himself on \u2018Ea <https://atwoodmagazine.com/maht-mark-ambor-east-houston-tapes-ep-interview-music-feature/>"
+        "no artist/album: \u201cWe Make Hopeful Noise\u201d: Norway\u2019s Konradsen Find Beauty in the Everyday on \u2018Hunt <https://atwoodmagazine.com/krhg-konradsen-hunt-gather-album-interview-music-feature/>"
       ],
       "items": 15,
-      "used": 4,
+      "used": 5,
       "scored": 0
     },
     {
@@ -333,16 +332,16 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 3,
+      "items": 10,
       "used": 0,
-      "upcoming": 1,
-      "waiting": 34
+      "upcoming": 4,
+      "waiting": 37
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 88,
-      "used": 41,
+      "items": 90,
+      "used": 42,
       "apple_covers": 0
     },
     {
@@ -354,7 +353,7 @@
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 25,
+      "items": 27,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
