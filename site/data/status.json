@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T08:05:12+00:00",
-  "buzz_matches": 36,
+  "generated_at": "2026-12-21T19:21:16+00:00",
+  "buzz_matches": 27,
   "dropped_reviewed": [
     "not an album: \u05e1\u05d0\u05dc \u05d7\u05e8\u05d3\u05dc\u05d9 - \u05d0\u05d1\u05df \u05e2\u05e0\u05e7",
     "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
@@ -60,15 +60,15 @@
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 2,
-      "page_hits": 2,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 30,
-      "used": 2,
-      "scored": 2
+      "used": 1,
+      "scored": 1
     },
     {
       "name": "Rolling Stone",
@@ -91,11 +91,9 @@
     {
       "name": "musicOMH",
       "ok": true,
-      "page_reads": 5,
-      "page_hits": 5,
-      "items": 20,
-      "used": 5,
-      "scored": 5
+      "items": 0,
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Beats Per Minute",
@@ -108,7 +106,8 @@
       "name": "PopMatters",
       "ok": true,
       "page_reads": 15,
-      "page_hits": 15,
+      "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
+      "page_hits": 1,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
@@ -127,8 +126,10 @@
     {
       "name": "The Quietus",
       "ok": true,
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 32,
-      "used": 20,
+      "used": 23,
       "scored": 0
     },
     {
@@ -257,8 +258,10 @@
     },
     {
       "name": "Drowned in Sound",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Stereofox",
@@ -276,17 +279,13 @@
     },
     {
       "name": "HighClouds",
-      "ok": true,
-      "items": 8,
-      "used": 8,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 415: Unsupported Media Type | "
     },
     {
       "name": "We All Want Someone to Shout For",
-      "ok": true,
-      "items": 10,
-      "used": 10,
-      "scored": 0
+      "ok": false,
+      "error": "The read operation timed out"
     },
     {
       "name": "Indie Music Filter",
@@ -330,10 +329,10 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 7,
-      "used": 1,
-      "upcoming": 3,
-      "waiting": 36
+      "items": 2,
+      "used": 0,
+      "upcoming": 0,
+      "waiting": 38
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
@@ -344,15 +343,16 @@
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": true,
+      "ok": false,
       "items": 3,
-      "used": 2
+      "used": 1,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     },
     {
       "name": "Wikipedia descriptions",
       "ok": false,
       "items": 25,
-      "used": 1,
+      "used": 0,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
   ]

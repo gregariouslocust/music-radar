@@ -556,5 +556,35 @@
 }
 ],
 "checked": "2026-12-19"
+},
+"petals of carrion::if only once more": {
+"artist": "Petals Of Carrion",
+"title": "If Only Once More",
+"kind": "named",
+"first_seen": "2026-12-21T17:50:34+00:00",
+"mentions": [
+{
+"source": "Stereogum",
+"url": "https://stereogum.com/2575593/petals-of-carrion-announce-debut-album-if-only-once-more-make-it-last-forever-hear-if-only-once-more/music/",
+"title": "Petals Of Carrion Announce Debut Album If Only Once More, Make It Last Forever: Hear “If Only Once More”",
+"published": "2026-12-21T17:50:34+00:00"
+}
+],
+"checked": "2026-12-21"
+},
+"how much art::public relations": {
+"artist": "How Much Art",
+"title": "Public Relations",
+"kind": "named",
+"first_seen": "2026-12-21T16:09:20+00:00",
+"mentions": [
+{
+"source": "Stereogum",
+"url": "https://stereogum.com/2575508/how-much-art-announce-debut-ep-public-relations-hear-how-much-art-ii/music/",
+"title": "How Much Art Announce Debut EP Public Relations: Hear “How Much Art (II)”",
+"published": "2026-12-21T16:09:20+00:00"
+}
+],
+"checked": "2026-12-21"
 }
 }
