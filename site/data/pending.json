@@ -586,5 +586,35 @@
 }
 ],
 "checked": "2026-12-22"
+},
+"kim petras and frost children surprise::fc vs kp": {
+"artist": "Kim Petras and Frost Children surprise",
+"title": "FC vs. KP",
+"kind": "named",
+"first_seen": "2026-12-22T18:11:51+00:00",
+"mentions": [
+{
+"source": "The FADER",
+"url": "https://www.thefader.com/2026/12/22/kim-petras-frost-children-surprise-ep-fc-vs-kp",
+"title": "Kim Petras and Frost Children surprise drop new EP FC vs. KP",
+"published": "2026-12-22T18:11:51+00:00"
+}
+],
+"checked": "2026-12-22"
+},
+"deadxbeat::jack fruit": {
+"artist": "deadxbeat",
+"title": "Jack Fruit",
+"kind": "dash",
+"first_seen": "2026-12-17T11:23:44+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/deadxbeat-jack-fruit/",
+"title": "deadxbeat – Jack Fruit",
+"published": "2026-12-17T11:23:44+00:00"
+}
+],
+"checked": "2026-12-22"
 }
 }

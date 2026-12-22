@@ -1,10 +1,9 @@
 {
-  "generated_at": "2026-12-22T07:50:31+00:00",
-  "buzz_matches": 32,
+  "generated_at": "2026-12-22T19:30:39+00:00",
+  "buzz_matches": 35,
   "dropped_reviewed": [
     "not an album: \u05e1\u05d0\u05dc \u05d7\u05e8\u05d3\u05dc\u05d9 - \u05d0\u05d1\u05df \u05e2\u05e0\u05e7",
     "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
-    "not an album: ONE LOVE ONE HEART - \u62dd\u5553 \u5927\u4eba\u306e\u5c11\u5e74\u305f\u3061\u3088 / \u904b\u547d\u97ff\u540c\u4f53",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -55,23 +54,24 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 137,
+      "items": 107,
       "busy_days": [
-        "2026-12-22"
+        "2026-12-21",
+        "2026-12-16"
       ]
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 2,
-      "page_hits": 2,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 30,
-      "used": 2,
-      "scored": 2
+      "used": 1,
+      "scored": 1
     },
     {
       "name": "Rolling Stone",
@@ -111,7 +111,7 @@
       "name": "PopMatters",
       "ok": true,
       "page_reads": 15,
-      "page_hits": 15,
+      "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
@@ -130,8 +130,6 @@
     {
       "name": "The Quietus",
       "ok": true,
-      "page_reads": 1,
-      "page_hits": 1,
       "items": 32,
       "used": 22,
       "scored": 0
@@ -303,8 +301,8 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 8,
-      "page_hits": 8,
+      "page_reads": 7,
+      "page_hits": 7,
       "skipped": [
         "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
         "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>",
@@ -312,11 +310,10 @@
         "no artist/album: \u201cBecoming a Baddie Was Easy\u201d: Norway\u2019s \u201cEvil Boyband\u201d The Real Jobs Reckon with  <https://atwoodmagazine.com/trjb-the-real-jobs-becoming-a-baddie-ep-interview-music-feature/>",
         "no artist/album: \u201cLife Is Far Too Beautiful and Far Too Short\u201d: Tennessee\u2019s Lily Hooten Cherishes <https://atwoodmagazine.com/lhpl-lily-hooten-promised-land-album-interview-music-feature/>",
         "no artist/album: \u201cI Went Back to Being This Dude from Ohio\u201d: Knox on \u2018My Midwest Best,\u2019 Rediscove <https://atwoodmagazine.com/kxmb-knox-my-midwest-best-album-interview-music-feature/>",
-        "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti <https://atwoodmagazine.com/lboh-the-linda-lindas-blood-on-our-hands-song-review/>",
-        "no artist/album: \u201cYou Don\u2019t Have to Be a 10 Every Day\u201d: n\u00e9om\u00ed Embraces Love in All Its Imperfecti <https://atwoodmagazine.com/ncsh-neomi-crunchy-sad-and-strangely-happy-ep-interview-music-feature/>"
+        "no artist/album: \u201cWhere do you stand?\u201d: The Linda Lindas Confront Political Violence and Collecti <https://atwoodmagazine.com/lboh-the-linda-lindas-blood-on-our-hands-song-review/>"
       ],
       "items": 15,
-      "used": 5,
+      "used": 6,
       "scored": 0
     },
     {
@@ -334,28 +331,29 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 8,
+      "items": 2,
       "used": 0,
-      "upcoming": 3,
-      "waiting": 38
+      "upcoming": 0,
+      "waiting": 40
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 93,
-      "used": 47,
+      "items": 92,
+      "used": 46,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": true,
-      "items": 3,
-      "used": 2
+      "ok": false,
+      "items": 2,
+      "used": 0,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     },
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 26,
+      "items": 24,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
