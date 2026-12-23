@@ -623,5 +623,20 @@
 }
 ],
 "checked": "2026-12-22"
+},
+"hoffmeister::this evening": {
+"artist": "Hoffmeister",
+"title": "This Evening (ft. una corda)",
+"kind": "dash",
+"first_seen": "2026-12-23T09:07:37+00:00",
+"mentions": [
+{
+"source": "Stereofox",
+"url": "https://www.stereofox.com/hoffmeister-this-evening-ft-una-corda/",
+"title": "Hoffmeister – This Evening (ft. una corda)",
+"published": "2026-12-23T09:07:37+00:00"
+}
+],
+"checked": "2026-12-23"
 }
 }
