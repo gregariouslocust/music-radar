@@ -638,5 +638,26 @@
 }
 ],
 "checked": "2026-12-23"
+},
+"dj sabrina the teenage dj::mystic": {
+"artist": "DJ Sabrina The Teenage DJ",
+"title": "Mystic",
+"kind": "named",
+"first_seen": "2026-12-24T15:40:09+00:00",
+"mentions": [
+{
+"source": "Stereogum",
+"url": "https://stereogum.com/2641804/dj-sabrina-the-teenage-dj-releases-new-album-mystic/music/",
+"title": "DJ Sabrina The Teenage DJ Releases New Album Mystic",
+"published": "2026-12-24T15:40:09+00:00"
+}
+],
+"checked": "2026-12-24",
+"upcoming": {
+"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/5a/6b/225a6b3b-2c32-b444-10dd-86231575f944/717400198052_cover.jpg/600x600bb.jpg",
+"apple_url": "https://music.apple.com/us/album/mystic/6851202625?uo=4",
+"date": "2026-12-30",
+"type": "Album"
+}
 }
 }
