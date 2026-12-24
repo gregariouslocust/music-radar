@@ -1,11 +1,8 @@
 {
-  "generated_at": "2026-12-23T19:49:53+00:00",
-  "buzz_matches": 32,
+  "generated_at": "2026-12-24T07:53:47+00:00",
+  "buzz_matches": 35,
   "dropped_reviewed": [
     "not an album: \u05e1\u05d0\u05dc \u05d7\u05e8\u05d3\u05dc\u05d9 - \u05d0\u05d1\u05df \u05e2\u05e0\u05e7",
-    "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
-    "not an album: MaiSequence Music - \u307e\u3060\u76f4\u305b\u308b\u97f3",
-    "not an album: ONE LOVE ONE HEART - \u62dd\u5553 \u5927\u4eba\u306e\u5c11\u5e74\u305f\u3061\u3088 / \u904b\u547d\u97ff\u540c\u4f53",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -56,11 +53,11 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 144,
+      "items": 52,
       "busy_days": [
-        "2026-12-22",
-        "2026-12-21",
-        "2026-12-19"
+        "2026-12-23",
+        "2026-12-18",
+        "2026-12-17"
       ]
     },
     {
@@ -202,7 +199,7 @@
       "name": "Rolling Stone news",
       "ok": true,
       "items": 10,
-      "used": 9,
+      "used": 10,
       "scored": 0
     },
     {
@@ -235,15 +232,15 @@
     },
     {
       "name": "Nialler9",
-      "ok": false,
-      "error": "The read operation timed out"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Aquarium Drunkard",
-      "ok": true,
-      "items": 15,
-      "used": 15,
-      "scored": 0
+      "ok": false,
+      "error": "<urlopen error timed out>"
     },
     {
       "name": "Gorilla vs. Bear",
@@ -302,8 +299,8 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 4,
-      "page_hits": 4,
+      "page_reads": 5,
+      "page_hits": 5,
       "skipped": [
         "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
         "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>",
@@ -311,7 +308,7 @@
         "no artist/album: \u201cBecoming a Baddie Was Easy\u201d: Norway\u2019s \u201cEvil Boyband\u201d The Real Jobs Reckon with  <https://atwoodmagazine.com/trjb-the-real-jobs-becoming-a-baddie-ep-interview-music-feature/>"
       ],
       "items": 15,
-      "used": 7,
+      "used": 8,
       "scored": 0
     },
     {
@@ -329,31 +326,29 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 1,
+      "items": 9,
       "used": 0,
-      "upcoming": 0,
+      "upcoming": 4,
       "waiting": 41
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 97,
-      "used": 51,
+      "items": 132,
+      "used": 52,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": false,
+      "ok": true,
       "items": 3,
-      "used": 0,
-      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
+      "used": 2
     },
     {
       "name": "Wikipedia descriptions",
-      "ok": false,
-      "items": 24,
-      "used": 1,
-      "error": "HTTP Error 500: Internal Server Error | {\"status\":500,\"type\":\"Internal error\"}"
+      "ok": true,
+      "items": 80,
+      "used": 1
     }
   ]
 }
