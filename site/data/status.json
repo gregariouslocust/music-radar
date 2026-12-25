@@ -1,7 +1,8 @@
 {
-  "generated_at": "2026-12-24T19:15:47+00:00",
-  "buzz_matches": 34,
+  "generated_at": "2026-12-25T07:42:25+00:00",
+  "buzz_matches": 35,
   "dropped_reviewed": [
+    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
     "not an album: \u05e1\u05d0\u05dc \u05d7\u05e8\u05d3\u05dc\u05d9 - \u05d0\u05d1\u05df \u05e2\u05e0\u05e7",
     "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
     "not an album: MaiSequence Music - \u307e\u3060\u76f4\u305b\u308b\u97f3",
@@ -109,6 +110,7 @@
       "ok": true,
       "page_reads": 15,
       "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
+      "page_hits": 1,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
@@ -325,29 +327,29 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 1,
+      "items": 11,
       "used": 0,
-      "upcoming": 1,
-      "waiting": 42
+      "upcoming": 5,
+      "waiting": 43
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 99,
-      "used": 53,
+      "items": 100,
+      "used": 54,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 4,
+      "items": 3,
       "used": 2
     },
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 79,
-      "used": 3,
+      "items": 28,
+      "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
   ]
