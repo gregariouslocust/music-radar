@@ -1,11 +1,8 @@
 {
-  "generated_at": "2026-12-25T19:11:50+00:00",
+  "generated_at": "2026-12-26T07:39:36+00:00",
   "buzz_matches": 35,
   "dropped_reviewed": [
     "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
-    "not an album: \u05e1\u05d0\u05dc \u05d7\u05e8\u05d3\u05dc\u05d9 - \u05d0\u05d1\u05df \u05e2\u05e0\u05e7",
-    "not an album: Craig Armstrong, Calum Martin, Cecilia Weston & Scottish Ensemble - Towards Daylight - Orchestral Music",
-    "not an album: MaiSequence Music - \u307e\u3060\u76f4\u305b\u308b\u97f3",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -56,20 +53,25 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 186
+      "items": 101,
+      "busy_days": [
+        "2026-12-26",
+        "2026-12-22",
+        "2026-12-20"
+      ]
     },
     {
       "name": "Pitchfork",
       "ok": true,
+      "page_reads": 2,
+      "page_hits": 2,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
-      "page_reads": 1,
-      "page_hits": 1,
       "items": 30,
-      "used": 1,
-      "scored": 1
+      "used": 2,
+      "scored": 2
     },
     {
       "name": "Rolling Stone",
@@ -326,16 +328,16 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 0,
+      "items": 11,
       "used": 0,
-      "upcoming": 0,
+      "upcoming": 5,
       "waiting": 43
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 101,
-      "used": 55,
+      "items": 103,
+      "used": 56,
       "apple_covers": 0
     },
     {
@@ -347,7 +349,7 @@
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 24,
+      "items": 27,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
