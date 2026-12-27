@@ -1,8 +1,7 @@
 {
-  "generated_at": "2026-12-27T07:44:08+00:00",
-  "buzz_matches": 33,
+  "generated_at": "2026-12-27T19:17:00+00:00",
+  "buzz_matches": 32,
   "dropped_reviewed": [
-    "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
     "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
     "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
@@ -55,10 +54,9 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 118,
+      "items": 130,
       "busy_days": [
-        "2026-12-27",
-        "2026-12-20"
+        "2026-12-26"
       ]
     },
     {
@@ -329,23 +327,24 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 12,
-      "used": 1,
-      "upcoming": 5,
+      "items": 0,
+      "used": 0,
+      "upcoming": 0,
       "waiting": 42
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 103,
-      "used": 56,
+      "items": 105,
+      "used": 58,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": true,
-      "items": 3,
-      "used": 2
+      "ok": false,
+      "items": 2,
+      "used": 0,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     },
     {
       "name": "Wikipedia descriptions",
