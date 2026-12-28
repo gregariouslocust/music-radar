@@ -1,7 +1,10 @@
 {
-  "generated_at": "2026-12-28T08:27:02+00:00",
-  "buzz_matches": 32,
+  "generated_at": "2026-12-28T19:18:26+00:00",
+  "buzz_matches": 34,
   "dropped_reviewed": [
+    "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
+    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
+    "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -52,25 +55,20 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 55,
-      "busy_days": [
-        "2026-12-26",
-        "2026-12-25",
-        "2026-12-23"
-      ]
+      "items": 143
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 2,
-      "page_hits": 2,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
+      "page_reads": 1,
+      "page_hits": 1,
       "items": 30,
-      "used": 2,
-      "scored": 2
+      "used": 1,
+      "scored": 1
     },
     {
       "name": "Rolling Stone",
@@ -93,9 +91,11 @@
     {
       "name": "musicOMH",
       "ok": true,
-      "items": 0,
-      "used": 0,
-      "scored": 0
+      "page_reads": 5,
+      "page_hits": 5,
+      "items": 20,
+      "used": 5,
+      "scored": 5
     },
     {
       "name": "Beats Per Minute",
@@ -325,28 +325,28 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 11,
+      "items": 2,
       "used": 0,
-      "upcoming": 5,
-      "waiting": 42
+      "upcoming": 0,
+      "waiting": 44
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 106,
-      "used": 59,
+      "items": 105,
+      "used": 58,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
       "ok": true,
-      "items": 4,
-      "used": 3
+      "items": 3,
+      "used": 2
     },
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 27,
+      "items": 24,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }

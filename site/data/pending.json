@@ -665,5 +665,35 @@
 }
 ],
 "checked": "2026-12-28"
+},
+"blackpink s jisoo::blur": {
+"artist": "BLACKPINK’s Jisoo",
+"title": "Blur",
+"kind": "named",
+"first_seen": "2026-12-28T12:11:32+00:00",
+"mentions": [
+{
+"source": "NME news",
+"url": "https://www.nme.com/news/music/blackpinks-jisoo-announces-debut-solo-album-blur-3979962",
+"title": "BLACKPINK’s Jisoo announces debut solo album ‘Blur’",
+"published": "2026-12-28T12:11:32+00:00"
+}
+],
+"checked": "2026-12-28"
+},
+"shoegaze rippers raw gay anthems::and is this dexys last stand five star albums you may have missed this year": {
+"artist": "Shoegaze rippers, raw gay anthems",
+"title": "and is this Dexys’ last stand? Five-star albums you may have missed this year",
+"kind": "dash",
+"first_seen": "2026-12-28T14:00:23+00:00",
+"mentions": [
+{
+"source": "The Guardian Music",
+"url": "https://www.theguardian.com/music/2026/dec/28/five-star-albums-2026-dexys-star-moles-alewya",
+"title": "Shoegaze rippers, raw gay anthems – and is this Dexys’ last stand? Five-star albums you may have missed this year",
+"published": "2026-12-28T14:00:23+00:00"
+}
+],
+"checked": "2026-12-28"
 }
 }
