@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T19:18:26+00:00",
+  "generated_at": "2026-12-29T08:08:12+00:00",
   "buzz_matches": 34,
   "dropped_reviewed": [
     "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
-    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
     "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
+    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -55,17 +55,21 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 143
+      "items": 106,
+      "busy_days": [
+        "2026-12-29",
+        "2026-12-24"
+      ]
     },
     {
       "name": "Pitchfork",
       "ok": true,
+      "page_reads": 1,
+      "page_hits": 1,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
-      "page_reads": 1,
-      "page_hits": 1,
       "items": 30,
       "used": 1,
       "scored": 1
@@ -301,10 +305,10 @@
       "page_reads": 4,
       "page_hits": 4,
       "skipped": [
+        "no artist/album: \u201cIt\u2019s Worth It to Just Feel Everything\u201d: lucky break Takes a Chance on Herself w <https://atwoodmagazine.com/lbmi-lucky-break-made-it-album-interview-music-feature/>",
         "no artist/album: \u201cHow Dare You Say This to a Kid\u201d: Oskar Haag Answers Cruelty with Love on \u2018Lost  <https://atwoodmagazine.com/ohlc-oskar-haag-lost-cause-album-interview-music-feature/>",
         "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
-        "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>",
-        "no artist/album: \u201cTears Can Make the Flowers Bloom\u201d: Jordan Frye Bottles the Joy of Being Alive o <https://atwoodmagazine.com/jfdy-jordan-frye-daydreaming-album-interview-music-feature/>"
+        "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>"
       ],
       "items": 15,
       "used": 7,
@@ -325,16 +329,16 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 2,
+      "items": 17,
       "used": 0,
-      "upcoming": 0,
-      "waiting": 44
+      "upcoming": 5,
+      "waiting": 49
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 105,
-      "used": 58,
+      "items": 106,
+      "used": 59,
       "apple_covers": 0
     },
     {
@@ -346,7 +350,7 @@
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 24,
+      "items": 27,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
