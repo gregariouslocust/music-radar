@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T08:08:12+00:00",
+  "generated_at": "2026-12-29T19:28:07+00:00",
   "buzz_matches": 34,
   "dropped_reviewed": [
     "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
-    "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
     "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
+    "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -55,24 +55,18 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 106,
-      "busy_days": [
-        "2026-12-29",
-        "2026-12-24"
-      ]
+      "items": 135
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 1,
-      "page_hits": 1,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
       "items": 30,
-      "used": 1,
-      "scored": 1
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Rolling Stone",
@@ -113,6 +107,7 @@
       "ok": true,
       "page_reads": 15,
       "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
+      "page_hits": 6,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
@@ -329,16 +324,16 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 17,
+      "items": 0,
       "used": 0,
-      "upcoming": 5,
+      "upcoming": 0,
       "waiting": 49
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 106,
-      "used": 59,
+      "items": 105,
+      "used": 58,
       "apple_covers": 0
     },
     {
@@ -350,7 +345,7 @@
     {
       "name": "Wikipedia descriptions",
       "ok": false,
-      "items": 27,
+      "items": 24,
       "used": 1,
       "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
     }
