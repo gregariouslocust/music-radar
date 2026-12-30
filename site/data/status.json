@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T14:47:01+00:00",
-  "buzz_matches": 41,
+  "generated_at": "2026-12-30T23:57:32+00:00",
+  "buzz_matches": 42,
   "dropped_reviewed": [
     "not an album: HOYO-MiX - \u539f\u795e - \u96ea\u843d",
     "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
@@ -56,20 +56,18 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 142
+      "items": 155
     },
     {
       "name": "Pitchfork",
       "ok": true,
-      "page_reads": 1,
-      "page_hits": 1,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
       "items": 30,
-      "used": 1,
-      "scored": 1
+      "used": 0,
+      "scored": 0
     },
     {
       "name": "Rolling Stone",
@@ -110,7 +108,6 @@
       "ok": true,
       "page_reads": 15,
       "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
-      "page_hits": 1,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
@@ -176,8 +173,8 @@
         "no artist/album: Placebo review \u2013 indie veterans roll back the years with spine-tingling \u201830th bi <https://www.theguardian.com/music/2026/nov/29/placebo-review-motorpoint-arena-nottingham>",
         "no artist/album: Bob Dylan review \u2013 at 85, he is in finer voice now than he was 40 years ago <https://www.theguardian.com/music/2026/nov/26/bob-dylan-review-bournemouth-international-centre-uk-tour>"
       ],
-      "items": 30,
-      "used": 27,
+      "items": 29,
+      "used": 26,
       "scored": 0
     },
     {
@@ -231,8 +228,10 @@
     },
     {
       "name": "Nialler9",
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+      "ok": true,
+      "items": 20,
+      "used": 20,
+      "scored": 0
     },
     {
       "name": "Aquarium Drunkard",
@@ -324,30 +323,29 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 14,
-      "used": 1,
-      "upcoming": 5,
+      "items": 0,
+      "used": 0,
+      "upcoming": 0,
       "waiting": 50
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
       "items": 108,
-      "used": 59,
+      "used": 60,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": false,
+      "ok": true,
       "items": 3,
-      "used": 1,
-      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
+      "used": 2
     },
     {
       "name": "Wikipedia descriptions",
       "ok": true,
       "items": 80,
-      "used": 10
+      "used": 8
     }
   ]
 }
