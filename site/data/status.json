@@ -1,7 +1,8 @@
 {
-  "generated_at": "2026-12-29T19:28:07+00:00",
-  "buzz_matches": 34,
+  "generated_at": "2026-12-30T14:47:01+00:00",
+  "buzz_matches": 41,
   "dropped_reviewed": [
+    "not an album: HOYO-MiX - \u539f\u795e - \u96ea\u843d",
     "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
     "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
     "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
@@ -55,18 +56,20 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 135
+      "items": 142
     },
     {
       "name": "Pitchfork",
       "ok": true,
+      "page_reads": 1,
+      "page_hits": 1,
       "skipped": [
         "retrospective: Veedon Fleece",
         "retrospective: Ralf & Florian"
       ],
       "items": 30,
-      "used": 0,
-      "scored": 0
+      "used": 1,
+      "scored": 1
     },
     {
       "name": "Rolling Stone",
@@ -107,7 +110,7 @@
       "ok": true,
       "page_reads": 15,
       "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
-      "page_hits": 6,
+      "page_hits": 1,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
@@ -187,8 +190,8 @@
     {
       "name": "Alternative Press",
       "ok": true,
-      "items": 9,
-      "used": 9,
+      "items": 30,
+      "used": 30,
       "scored": 0
     },
     {
@@ -228,10 +231,8 @@
     },
     {
       "name": "Nialler9",
-      "ok": true,
-      "items": 20,
-      "used": 20,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
     },
     {
       "name": "Aquarium Drunkard",
@@ -297,16 +298,15 @@
     {
       "name": "Atwood Magazine",
       "ok": true,
-      "page_reads": 4,
-      "page_hits": 4,
+      "page_reads": 3,
+      "page_hits": 3,
       "skipped": [
+        "no artist/album: \u201cAll Things Beautiful and Macabre\u201d: DC\u2019s Flowers for the Dead Stare Down Self-De <https://atwoodmagazine.com/fdlb-flowers-for-the-dead-ladybug-song-review-music-interview/>",
         "no artist/album: \u201cIt\u2019s Worth It to Just Feel Everything\u201d: lucky break Takes a Chance on Herself w <https://atwoodmagazine.com/lbmi-lucky-break-made-it-album-interview-music-feature/>",
-        "no artist/album: \u201cHow Dare You Say This to a Kid\u201d: Oskar Haag Answers Cruelty with Love on \u2018Lost  <https://atwoodmagazine.com/ohlc-oskar-haag-lost-cause-album-interview-music-feature/>",
-        "no artist/album: \u201cFrom the Pulpit to the Stage\u201d: Jamison Wake Builds a New Sanctuary on \u2018The Whee <https://atwoodmagazine.com/jwtw-jamison-wake-the-wheel-album-interview-music-feature/>",
-        "no artist/album: \u201cRelease All the Art\u201d: Krewella\u2019s Yasmine Yousaf Embraces Creative Freedom and H <https://atwoodmagazine.com/ysaf-yyousaf-music-interview-2026/>"
+        "no artist/album: \u201cHow Dare You Say This to a Kid\u201d: Oskar Haag Answers Cruelty with Love on \u2018Lost  <https://atwoodmagazine.com/ohlc-oskar-haag-lost-cause-album-interview-music-feature/>"
       ],
       "items": 15,
-      "used": 7,
+      "used": 8,
       "scored": 0
     },
     {
@@ -324,30 +324,30 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 0,
-      "used": 0,
-      "upcoming": 0,
-      "waiting": 49
+      "items": 14,
+      "used": 1,
+      "upcoming": 5,
+      "waiting": 50
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 105,
-      "used": 58,
+      "items": 108,
+      "used": 59,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": true,
+      "ok": false,
       "items": 3,
-      "used": 2
+      "used": 1,
+      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
     },
     {
       "name": "Wikipedia descriptions",
-      "ok": false,
-      "items": 24,
-      "used": 1,
-      "error": "HTTP Error 400: Bad Request | {\"status\":400,\"type\":\"Internal error\"}"
+      "ok": true,
+      "items": 80,
+      "used": 10
     }
   ]
 }
