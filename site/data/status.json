@@ -1,7 +1,32 @@
 {
-  "generated_at": "2026-12-31T15:33:47+00:00",
-  "buzz_matches": 39,
+  "generated_at": "2027-01-01T00:24:00+00:00",
+  "buzz_matches": 41,
   "dropped_reviewed": [
+    "unconfirmed name: Jim Kweskin - Songsters Journey",
+    "unconfirmed name: Cross - Roads",
+    "unconfirmed name: Fabian Almazan - World of Wound",
+    "unconfirmed name: Marianne Faithfull - Eye Communication",
+    "unconfirmed name: Alan Vega - Live at Maxs",
+    "unconfirmed name: Buddy Miller - Self Titled",
+    "unconfirmed name: The Body - Cel Genesis Whole Wide",
+    "unconfirmed name: The Zolephants - March of",
+    "unconfirmed name: Matthew Shipp - William Parker 2026",
+    "unconfirmed name: James Brandon - Lewis",
+    "unconfirmed name: Wishy - Natures Pill",
+    "unconfirmed name: Ayanna Witter-Johnson - Roots",
+    "unconfirmed name: Brody Price - Leaf Miners",
+    "unconfirmed name: The Leaf - Body of Voices",
+    "unconfirmed name: AmericanaFest - 2026",
+    "unconfirmed name: The Sick Man of Europe - Intermittent",
+    "unconfirmed name: Branford Marsalis - Dianne Reeves",
+    "unconfirmed name: Oasis\u2019 - Dont Look Back in Anger",
+    "unconfirmed name: Cold Court - Hands Up",
+    "unconfirmed name: Loudon Wainwright at - 80",
+    "unconfirmed name: The Fierce and the Dead - Regional",
+    "unconfirmed name: Henry Threadgill - Zooid Cut You",
+    "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
+    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
+    "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
     "not an album: \u2018Grand Theft Auto VI - Soundtrack",
     "not an album: Justice - Grand Theft Auto 6: Original Score",
     "not an album: Pretty Lights - Concert 2026",
@@ -11,6 +36,13 @@
     "not an album: BALTHVS - Concert 2026",
     "not an album: Billy Strings - Concert 2026",
     "not an album: Jack White Takes San Francisco With A Dynamic Double - Feature",
+    "unconfirmed name: Tedeschi Trucks Band - 2026",
+    "unconfirmed name: Garage Flower - Indie Poo",
+    "unconfirmed name: \u2018A Strange Light From the - East",
+    "unconfirmed name: T\u00f6nky H\u00f6nk - The Ep",
+    "unconfirmed name: Lee Scratch Perry - Flashing Echo",
+    "unconfirmed name: Charli XCX - Music Fashion 2 2",
+    "unconfirmed name: Linda May Han Oh - Melissa Aldana",
     "not an album: Five we missed - A circumcision mass, a toy piano and a can of worms",
     "not an album: From the sublime to the meticulous - the year in classical recordings",
     "not an album: King Gizzard and the Lizard Wizard are famously versatile - but they stumble on this foray into rave",
@@ -23,11 +55,10 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 1,
+      "items": 80,
       "busy_days": [
         "2026-12-31",
         "2026-12-30",
-        "2026-12-29",
         "2026-12-28",
         "2026-12-27",
         "2026-12-26",
@@ -85,13 +116,13 @@
       "ok": true,
       "page_reads": 15,
       "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
-      "page_hits": 5,
+      "page_hits": 4,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
       ],
       "items": 200,
-      "used": 188,
+      "used": 187,
       "scored": 0
     },
     {
@@ -111,14 +142,14 @@
     {
       "name": "The Guardian album reviews",
       "ok": true,
-      "page_reads": 12,
-      "page_hits": 12,
+      "page_reads": 11,
+      "page_hits": 11,
       "skipped": [
         "no artist/album: Lumi\u00e8re album review \u2013 finding solace in the rich, lyrical world of French cello <https://www.theguardian.com/music/2026/nov/26/lumiere-album-review-laura-van-der-heijden-jams-coleman>",
         "no artist/album: Flottiana album review \u2013 10-cd collection celebrates a very, very great Dame <https://www.theguardian.com/music/2026/nov/19/flottiana-album-review-dame-felicity-lott>"
       ],
       "items": 20,
-      "used": 10,
+      "used": 9,
       "scored": 0
     },
     {
@@ -234,10 +265,8 @@
     },
     {
       "name": "Drowned in Sound",
-      "ok": true,
-      "items": 20,
-      "used": 20,
-      "scored": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden | <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
     },
     {
       "name": "Stereofox",
@@ -255,13 +284,17 @@
     },
     {
       "name": "HighClouds",
-      "ok": false,
-      "error": "HTTP Error 415: Unsupported Media Type | "
+      "ok": true,
+      "items": 8,
+      "used": 8,
+      "scored": 0
     },
     {
       "name": "We All Want Someone to Shout For",
-      "ok": false,
-      "error": "HTTP Error 415: Unsupported Media Type | <html>\r\n<head><title>415 Unsupported Media Type</title></head>\r\n<body>\r\n<center><h1>415 Unsupported Media Type</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.inne"
+      "ok": true,
+      "items": 10,
+      "used": 10,
+      "scored": 0
     },
     {
       "name": "Indie Music Filter",
@@ -299,18 +332,17 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 13,
+      "items": 14,
       "used": 0,
-      "upcoming": 1,
+      "upcoming": 5,
       "waiting": 50
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
-      "ok": false,
-      "items": 140,
-      "used": 0,
-      "apple_covers": 1,
-      "error": "HTTP Error 403: Forbidden | <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;api&#46;deezer&#46;com&#47;search&#47;album&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;cd37cb17&#46;1798730604&#46;123db871\n<P>https&#58;&#47;&#47;errors&#"
+      "ok": true,
+      "items": 137,
+      "used": 60,
+      "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",

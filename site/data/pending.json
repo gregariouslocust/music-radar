@@ -12,7 +12,7 @@
 "published": "2026-12-16T18:13:31+00:00"
 }
 ],
-"checked": "2026-12-30",
+"checked": "2027-01-01",
 "upcoming": {
 "deezer_url": "https://www.deezer.com/album/1175939931",
 "fans": 20,
@@ -34,8 +34,10 @@
 "published": "2026-12-15T15:46:44+00:00"
 }
 ],
-"checked": "2026-12-31",
+"checked": "2027-01-01",
 "upcoming": {
+"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/21/da/db21da80-91ad-6cc2-c352-d0e6ba73d270/769152434803.jpg/600x600bb.jpg",
+"apple_url": "https://music.apple.com/us/album/vessyl/6822036380?uo=4",
 "date": "2027-03-05",
 "type": "Album"
 }
@@ -53,7 +55,7 @@
 "published": "2026-12-08T15:26:04+00:00"
 }
 ],
-"checked": "2026-12-31"
+"checked": "2027-01-01"
 },
 "crys cole::testing the waters": {
 "artist": "Crys Cole",
@@ -145,21 +147,6 @@
 ],
 "checked": "2026-12-17"
 },
-"fine::everything in the shade": {
-"artist": "Fine",
-"title": "Everything in the shade",
-"kind": "dash",
-"first_seen": "2026-09-02T12:08:46+00:00",
-"mentions": [
-{
-"source": "Gorilla vs. Bear",
-"url": "https://www.gorillavsbear.net/fine-everything-in-the-shade/",
-"title": "Fine – Everything in the shade",
-"published": "2026-09-02T12:08:46+00:00"
-}
-],
-"checked": "2026-12-17"
-},
 "milk n cookies::song by coi leray featuring lucky daye": {
 "artist": "Milk N Cookies",
 "title": "Song by Coi Leray featuring Lucky Daye",
@@ -188,7 +175,7 @@
 "published": "2026-12-16T20:00:52+00:00"
 }
 ],
-"checked": "2026-12-30"
+"checked": "2027-01-01"
 },
 "placebo review::indie veterans roll back the years with spine tingling 30th birthday party": {
 "artist": "Placebo review",
@@ -248,7 +235,7 @@
 "published": "2026-11-20T14:01:07+00:00"
 }
 ],
-"checked": "2026-12-30",
+"checked": "2027-01-01",
 "upcoming": {
 "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/c9/72/15c972cc-fa4a-e889-dd2b-c2cf55c0d809/823375583615_Cover.jpg/600x600bb.jpg",
 "apple_url": "https://music.apple.com/us/album/bananas-4-cats/6831309055?uo=4",
@@ -404,7 +391,7 @@
 "published": "2026-12-10T07:25:30+00:00"
 }
 ],
-"checked": "2026-12-30",
+"checked": "2027-01-01",
 "upcoming": {
 "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ad/c3/15/adc315ff-c65d-ecd3-c146-4fbd8a3eb9f1/5221.jpg/600x600bb.jpg",
 "apple_url": "https://music.apple.com/us/album/thedj/6839346729?uo=4",
@@ -560,7 +547,7 @@
 "published": "2026-12-21T17:50:34+00:00"
 }
 ],
-"checked": "2026-12-30"
+"checked": "2027-01-01"
 },
 "how much art::public relations": {
 "artist": "How Much Art",
@@ -575,7 +562,7 @@
 "published": "2026-12-21T16:09:20+00:00"
 }
 ],
-"checked": "2026-12-31"
+"checked": "2027-01-01"
 },
 "deadxbeat::jack fruit": {
 "artist": "deadxbeat",
@@ -620,7 +607,7 @@
 "published": "2026-12-24T21:43:58+00:00"
 }
 ],
-"checked": "2026-12-31"
+"checked": "2027-01-01"
 },
 "doja cat::girljunk": {
 "artist": "Doja Cat",
@@ -641,7 +628,7 @@
 "published": "2026-12-27T14:39:56+00:00"
 }
 ],
-"checked": "2026-12-30"
+"checked": "2027-01-01"
 },
 "blackpink s jisoo::blur": {
 "artist": "BLACKPINK’s Jisoo",
@@ -656,7 +643,7 @@
 "published": "2026-12-28T12:11:32+00:00"
 }
 ],
-"checked": "2026-12-30"
+"checked": "2027-01-01"
 },
 "shoegaze rippers raw gay anthems::and is this dexys last stand five star albums you may have missed this year": {
 "artist": "Shoegaze rippers, raw gay anthems",
@@ -761,7 +748,7 @@
 "published": "2026-12-09T15:50:56+00:00"
 }
 ],
-"checked": "2026-12-30",
+"checked": "2027-01-01",
 "upcoming": {
 "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/da/ac/dadaacca-86b8-61a7-209d-7d52180e7fef/823375636748_Cover.jpg/600x600bb.jpg",
 "apple_url": "https://music.apple.com/us/album/the-new-contender/6842067534?uo=4",
@@ -782,6 +769,21 @@
 "published": "2026-12-02T16:05:56+00:00"
 }
 ],
-"checked": "2026-12-30"
+"checked": "2027-01-01"
+},
+"grouper s liz harris surprise::engine": {
+"artist": "Grouper’s Liz Harris Surprise",
+"title": "Engine",
+"kind": "named",
+"first_seen": "2026-12-31T17:07:08+00:00",
+"mentions": [
+{
+"source": "Pitchfork news",
+"url": "https://pitchfork.com/story/groupers-liz-harris-surprise-releases-new-album-engine/",
+"title": "Grouper’s Liz Harris Surprise Releases New Album Engine",
+"published": "2026-12-31T17:07:08+00:00"
+}
+],
+"checked": "2027-01-01"
 }
 }
