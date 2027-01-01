@@ -1,18 +1,30 @@
 {
-  "generated_at": "2027-01-01T00:24:00+00:00",
-  "buzz_matches": 41,
+  "generated_at": "2027-01-01T15:17:33+00:00",
+  "buzz_matches": 40,
   "dropped_reviewed": [
+    "not an album: \u7aa6\u552f - \u4e19\u5348\u4e01\u672a \u4e2d",
+    "not an album: HOYO-MiX - \u539f\u795e - \u96ea\u843d",
+    "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
+    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
+    "not an album: \u2018Grand Theft Auto VI - Soundtrack",
+    "not an album: Justice - Grand Theft Auto 6: Original Score",
+    "not an album: Pretty Lights - Concert 2026",
     "unconfirmed name: Jim Kweskin - Songsters Journey",
-    "unconfirmed name: Cross - Roads",
+    "not an album: Jesse Welles - Concert 2026 2",
     "unconfirmed name: Fabian Almazan - World of Wound",
     "unconfirmed name: Marianne Faithfull - Eye Communication",
+    "not an album: Galactic - Concert 2026",
+    "not an album: Interpol - Berlin Concert 2026",
+    "not an album: BALTHVS - Concert 2026",
     "unconfirmed name: Alan Vega - Live at Maxs",
     "unconfirmed name: Buddy Miller - Self Titled",
     "unconfirmed name: The Body - Cel Genesis Whole Wide",
     "unconfirmed name: The Zolephants - March of",
     "unconfirmed name: Matthew Shipp - William Parker 2026",
     "unconfirmed name: James Brandon - Lewis",
+    "not an album: Billy Strings - Concert 2026",
     "unconfirmed name: Wishy - Natures Pill",
+    "not an album: Jack White Takes San Francisco With A Dynamic Double - Feature",
     "unconfirmed name: Ayanna Witter-Johnson - Roots",
     "unconfirmed name: Brody Price - Leaf Miners",
     "unconfirmed name: The Leaf - Body of Voices",
@@ -24,18 +36,6 @@
     "unconfirmed name: Loudon Wainwright at - 80",
     "unconfirmed name: The Fierce and the Dead - Regional",
     "unconfirmed name: Henry Threadgill - Zooid Cut You",
-    "not an album: Valified Fawn - i\u2764\ufe0e \u2764\ufe0e\u2764\ufe0e feel like a crazy person\u2605 thats onto something but no \u2605 one wants to hear me out",
-    "not an album: \u99ac\u9023\u2461-\u2467 - \u30e1\u30a4\u30af\u30c7\u30d3\u30e5\u30fc",
-    "not an album: \u05de\u05d8\u05d0\u05d8\u05d0 \u05d4\u05e9\u05de\u05d3 - \u05e2\u05de\u05d1\u05d4 \u05d2\u05d5\u05dc\u05d3",
-    "not an album: \u2018Grand Theft Auto VI - Soundtrack",
-    "not an album: Justice - Grand Theft Auto 6: Original Score",
-    "not an album: Pretty Lights - Concert 2026",
-    "not an album: Jesse Welles - Concert 2026 2",
-    "not an album: Galactic - Concert 2026",
-    "not an album: Interpol - Berlin Concert 2026",
-    "not an album: BALTHVS - Concert 2026",
-    "not an album: Billy Strings - Concert 2026",
-    "not an album: Jack White Takes San Francisco With A Dynamic Double - Feature",
     "unconfirmed name: Tedeschi Trucks Band - 2026",
     "unconfirmed name: Garage Flower - Indie Poo",
     "unconfirmed name: \u2018A Strange Light From the - East",
@@ -46,6 +46,7 @@
     "not an album: Five we missed - A circumcision mass, a toy piano and a can of worms",
     "not an album: From the sublime to the meticulous - the year in classical recordings",
     "not an album: King Gizzard and the Lizard Wizard are famously versatile - but they stumble on this foray into rave",
+    "unconfirmed name: Cross - Roads",
     "not an album: The month\u2019s best folk album - Lizabett Russo confronts her roots on an odyssey through Transylvania",
     "not an album: Novelist\u2019s first album in eight years has Skepta, skits and soul - and showcases a true British original",
     "not an album: Grand Theft Auto VI - The",
@@ -55,16 +56,7 @@
     {
       "name": "MusicBrainz",
       "ok": true,
-      "items": 80,
-      "busy_days": [
-        "2026-12-31",
-        "2026-12-30",
-        "2026-12-28",
-        "2026-12-27",
-        "2026-12-26",
-        "2026-12-25",
-        "2026-12-24"
-      ]
+      "items": 211
     },
     {
       "name": "Pitchfork",
@@ -116,13 +108,12 @@
       "ok": true,
       "page_reads": 15,
       "page_error": "https://www.popmatters.com/pretty-lights-concert-2026: HTTP Error 403: Forbidden | <!DOCTYPE html>\n<html>\n<head>\n    <title>Establishing a secure connection ...</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=0.8\">\n    <link href=\"/.bunny-shield/assets/challenge-styles.css\" rel=\"stylesheet\" />\n    <script src=\"/.bunny-shield/assets/shield-challenge.js\"",
-      "page_hits": 4,
       "skipped": [
         "no artist/album: Bacht\u2019n de Vulle Moane\u2019s Verdwazing der dwazen <https://www.popmatters.com/bachtn-de-vulle-moane-verdwazing-der-dwazen>",
         "no artist/album: The Jazz Organ Trio Lives on Thanks to Larry Goldings et al. <https://www.popmatters.com/rhombus-organ-trio-2026>"
       ],
       "items": 200,
-      "used": 187,
+      "used": 188,
       "scored": 0
     },
     {
@@ -142,14 +133,14 @@
     {
       "name": "The Guardian album reviews",
       "ok": true,
-      "page_reads": 11,
-      "page_hits": 11,
+      "page_reads": 12,
+      "page_hits": 12,
       "skipped": [
         "no artist/album: Lumi\u00e8re album review \u2013 finding solace in the rich, lyrical world of French cello <https://www.theguardian.com/music/2026/nov/26/lumiere-album-review-laura-van-der-heijden-jams-coleman>",
         "no artist/album: Flottiana album review \u2013 10-cd collection celebrates a very, very great Dame <https://www.theguardian.com/music/2026/nov/19/flottiana-album-review-dame-felicity-lott>"
       ],
       "items": 20,
-      "used": 9,
+      "used": 10,
       "scored": 0
     },
     {
@@ -332,30 +323,29 @@
     {
       "name": "Blog-named albums",
       "ok": true,
-      "items": 14,
+      "items": 1,
       "used": 0,
-      "upcoming": 5,
-      "waiting": 50
+      "upcoming": 1,
+      "waiting": 51
     },
     {
       "name": "Deezer + Apple (covers, dates, audience)",
       "ok": true,
-      "items": 137,
+      "items": 109,
       "used": 60,
       "apple_covers": 0
     },
     {
       "name": "MusicBrainz artist genres",
-      "ok": false,
-      "items": 1,
-      "used": 0,
-      "error": "HTTP Error 503: Service Temporarily Unavailable | {\"error\": \"The MusicBrainz web server is currently busy. Please try again later.\"}\n"
+      "ok": true,
+      "items": 3,
+      "used": 2
     },
     {
       "name": "Wikipedia descriptions",
       "ok": true,
       "items": 80,
-      "used": 2
+      "used": 12
     }
   ]
 }

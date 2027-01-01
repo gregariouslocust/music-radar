@@ -785,5 +785,27 @@
 }
 ],
 "checked": "2027-01-01"
+},
+"lainey wilson::golden west": {
+"artist": "Lainey Wilson",
+"title": "Golden West",
+"kind": "named",
+"first_seen": "2027-01-01T02:11:01+00:00",
+"mentions": [
+{
+"source": "Billboard",
+"url": "https://www.billboard.com/music/country/lainey-wilson-ride-all-night-golden-west-album-release-date-1236415841/",
+"title": "Lainey Wilson Announces New Album ‘Golden West’ & Single ‘Ride All Night’ Ahead of New Year’s Eve Performance",
+"published": "2027-01-01T02:11:01+00:00"
+}
+],
+"checked": "2027-01-01",
+"upcoming": {
+"deezer_url": "https://www.deezer.com/album/1167671232",
+"fans": 59806,
+"label": "Broken Bow Records",
+"date": "2027-03-05",
+"type": "Album"
+}
 }
 }
